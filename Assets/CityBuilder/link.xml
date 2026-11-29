@@ -1,0 +1,8 @@
+<linker>
+  <!-- MediaPipe task graphs and generated protobuf descriptors use reflection. -->
+  <assembly fullname="Mediapipe.Runtime" preserve="all" />
+  <assembly fullname="Google.Protobuf" preserve="all" />
+  <assembly fullname="Assembly-CSharp">
+    <type fullname="MonumentRender.MonumentPalette" preserve="all" />
+  </assembly>
+</linker>

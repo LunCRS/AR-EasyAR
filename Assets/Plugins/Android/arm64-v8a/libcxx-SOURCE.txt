@@ -1,0 +1,9 @@
+Android ARM64 libc++ runtime
+Source: Google Android NDK r26b (26.1.10909125)
+URL: https://dl.google.com/android/repository/android-ndk-r26b-linux.zip
+Entry: android-ndk-r26b/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so
+SHA256: 4e843755cda12ed65cd2b450be720b122d6657b24b690bf32de74fdc3f529447
+License: libcxx-NOTICE.txt
+Required by the OpenCV library in mediapipe_android.aar.
+NDK r23 supplied with Unity 2022 lacks required OpenCV C++ symbols.
+Verified on nova 12 Pro: libc++, OpenCV, MediaPipe load with RTLD_NOW; MediaPipe entrypoint resolves.

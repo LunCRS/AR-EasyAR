@@ -1,0 +1,46 @@
+{
+  "models": [
+    {
+      "id": "manhole_barrier",
+      "sourceZip": "井盖路障等.zip",
+      "tflite": "manhole_barrier.tflite",
+      "labelsFile": "manhole_barrier_labels.txt",
+      "labels": ["井盖", "救生圈", "水泥路", "路障", "石礅"]
+    },
+    {
+      "id": "chuangyi_indoor",
+      "sourceZip": "创艺部分.zip",
+      "tflite": "chuangyi_indoor.tflite",
+      "labelsFile": "chuangyi_indoor_labels.txt",
+      "labels": ["室内地面", "室内地面指示", "垃圾桶", "电梯地面", "键盘", "座椅1", "售卖机", "木桌2", "座椅3", "平白桌", "座椅4"]
+    },
+    {
+      "id": "library",
+      "sourceZip": "图书馆部分.zip",
+      "tflite": "library.tflite",
+      "labelsFile": "library_labels.txt",
+      "labels": ["台灯1", "书架1", "地毯1", "红木桌1", "小沙发1", "白圆桌1", "小绿植1", "平滑地面1", "红木墙1", "小沙发2"]
+    },
+    {
+      "id": "hydrant_plants",
+      "sourceZip": "消防栓架加植物等.zip",
+      "tflite": "hydrant_plants.tflite",
+      "labelsFile": "hydrant_plants_labels.txt",
+      "labels": ["消防栓", "草地", "灌木丛", "细长草地", "小路灯", "小灌木", "石头", "树2"]
+    },
+    {
+      "id": "flowers_stump",
+      "sourceZip": "花、树桩等.zip",
+      "tflite": "flowers_stump.tflite",
+      "labelsFile": "flowers_stump_labels.txt",
+      "labels": ["小木桩", "方石头路面2", "花1", "花2", "花3"]
+    },
+    {
+      "id": "road_water",
+      "sourceZip": "路面水等.zip",
+      "tflite": "road_water.tflite",
+      "labelsFile": "road_water_labels.txt",
+      "labels": ["石头地面", "长石块地面", "树底", "栏杆", "树皮", "树", "物质塔", "长石块地面2", "水面", "黑天鹅", "方石块地面"]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ab42b107f3b4206b1baa03de8544465, type: 3}
+  m_Name: Palette
+  m_EditorClassIdentifier: 
+  architecture: {r: 0.9607843, g: 0.83137256, b: 0.72156864, a: 1}
+  accent: {r: 0.9019608, g: 0.43137255, b: 0.45882353, a: 1}
+  foundation: {r: 0.45882353, g: 0.6509804, b: 0.6784314, a: 1}
+  water: {r: 0.36078432, g: 0.7019608, b: 0.7411765, a: 1}
+  ornament: {r: 0.96862745, g: 0.7294118, b: 0.38039216, a: 1}
+  topTint: {r: 1, g: 1, b: 1, a: 1}
+  sideXTint: {r: 0.9098039, g: 0.83137256, b: 0.9098039, a: 1}
+  sideZTint: {r: 0.65882355, g: 0.72156864, b: 0.8392157, a: 1}
+  bottomTint: {r: 0.45882353, g: 0.5019608, b: 0.6509804, a: 1}
+  faceStrength: 0.8
+  heightTint: {r: 0.6509804, g: 0.72156864, b: 0.83137256, a: 1}
+  heightBottom: 0
+  heightTop: 7
+  heightStrength: 0.18
+  occlusionTint: {r: 0.32156864, g: 0.36078432, b: 0.5294118, a: 1}
+  occlusionStrength: 0.7
+  realtimeShadowStrength: 0.15
+  background: {r: 0.7607843, g: 0.8509804, b: 0.85882354, a: 1}
+  overlayBottom: {r: 0.47058824, g: 0.6392157, b: 0.78039217, a: 1}
+  overlayTop: {r: 1, g: 0.85882354, b: 0.7411765, a: 1}
+  overlayStrength: 0.12
+  saturation: 0.92
+  exposure: 0
+  vignetteColor: {r: 0.23137255, g: 0.2784314, b: 0.4117647, a: 1}
+  vignetteStrength: 0.16
+  vignetteSoftness: 0.65
+  surfaceShader: {fileID: 4800000, guid: f3bd4b48964f21f4e8f40423d358f514, type: 3}
+  compositeShader: {fileID: 4800000, guid: ec6f8869a8254e0e9bf24cdc4e865ab4, type: 3}
+  materials:
+  - {fileID: 2100000, guid: 71e324c074dd1fb45988876131dcc50e, type: 2}
+  - {fileID: 2100000, guid: 599cc06c465a76d499947afdf8fb96ae, type: 2}
+  - {fileID: 2100000, guid: 6b64427907535654080469e37078666f, type: 2}
+  - {fileID: 2100000, guid: 4dc5e5a3a244ea44d83007e5a873f902, type: 2}
+  - {fileID: 2100000, guid: e97353504f2c1014db7867550ded4afd, type: 2}

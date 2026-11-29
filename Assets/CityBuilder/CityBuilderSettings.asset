@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba9f8a125be95884ba9ca7aaeec9a2b9, type: 3}
+  m_Name: CityBuilderSettings
+  m_EditorClassIdentifier: 
+  BuildingPrefabs:
+  - {fileID: 3900283240170486302, guid: 83bd02a28d842804a9ea68acd6cfe83b, type: 3}
+  - {fileID: 3446328975795575796, guid: d520d9de145cbb44c9eb0bff34836b7b, type: 3}
+  - {fileID: 878668898230964896, guid: 74b32782effeb0540b6da9aa8e28dfc8, type: 3}
+  BuildingCatalog: {fileID: 11400000, guid: dc6aae05848fdde4c8fe56c02498fc04, type: 2}
+  ResidentPrefabs:
+  - {fileID: 305076815162255929, guid: b5c247bf1d2cb744f9384e7e1564ed1b, type: 3}
+  - {fileID: 7703514513986509005, guid: 76203520e98cfd5478889bcc324871e2, type: 3}
+  - {fileID: 5664488468113476289, guid: bdd5e545c2b81374e840b0cf405c9fcc, type: 3}
+  - {fileID: 3523063608232936792, guid: 3c828db67f76c2345a1490069a22b8ae, type: 3}
+  - {fileID: 1270310962254586876, guid: d276d6c6db66fe74fa6a2de7455878bc, type: 3}
+  - {fileID: 1701152990090415114, guid: c98ea109469ed3745ae7e864d88180d7, type: 3}
+  BaseFountainPrefab: {fileID: 779085075233811011, guid: 130b0dbb87e02954e924f73e02e5b722, type: 3}
+  ArchitectureMaterial: {fileID: 2100000, guid: 71e324c074dd1fb45988876131dcc50e, type: 2}
+  AccentMaterial: {fileID: 2100000, guid: 599cc06c465a76d499947afdf8fb96ae, type: 2}
+  FoundationMaterial: {fileID: 2100000, guid: 6b64427907535654080469e37078666f, type: 2}
+  MonumentPalette: {fileID: 11400000, guid: 6046ea071eafd134bab5c3726ac89496, type: 2}
+  CellSize: 0.048905864
+  CollectionCount: 6
+  RandomSeed: 20261026
+  CollectionMinRadius: 1.6
+  CollectionMaxRadius: 3.2
+  SnapRadiusInCells: 1.35
+  SnapDuration: 0.18
+  InventoryDuration: 0.35
+  InventoryScale: 0.72
+  PinchStart: 0.35
+  PinchRelease: 0.48
+  ConfirmFrames: 2
+  LostHandGrace: 0.2
+  LandmarkSmoothing: 0.04
+  DragSmoothing: 0.06
+  RayDistance: 20
+  GrabRadius: 0.02
+  ColorOpenDelay: 2
+  ColorConfirmDelay: 1
+  ColorTimeout: 8
+  ColorCooldown: 0.6
+  MinimumBuildingAreaScale: 0.1
+  AreaScaleSmoothing: 0.12
+  RevealFistHoldSeconds: 1
+  PalmUpMinimumAlignment: 0.35
+  HandFramesPerSecond: 20
+  HandImageMaxDimension: 640
+  ShowHandDebug: 1

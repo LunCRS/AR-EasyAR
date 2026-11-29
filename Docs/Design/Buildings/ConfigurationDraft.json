@@ -1,0 +1,2008 @@
+{
+  "schemaVersion": 1,
+  "status": "DesignDraft_NotLoadedByUnity",
+  "activeInProject": false,
+  "recognitionProfile": {
+    "profileId": "companion72-v1",
+    "sourceOfAlgorithm": "Loose Assets scripts; unitypackage scripts are older",
+    "sourceModelPath": "C:\\Users\\Administrator\\xwechat_files\\wxid_dxu5znh2i9mf22_e1e6\\msg\\file\\2026-11\\ARRecognition_ARTest_完整包(1)\\Assets\\StreamingAssets\\Classifier\\model_unquant.tflite",
+    "modelSha256": "f0877bc2b24783245f656eb36308a467ee7c2a323a7083e406a9fc80a142b3e1",
+    "labelsSha256": "21fed70f62f1bc3d06e0c3a970d12964caf4971d1dbe4f8bee18242cf0d05a9e",
+    "plannedModelRelativePath": "Classifier/Profiles/companion72-v1/model_unquant.tflite",
+    "plannedLabelsRelativePath": "Classifier/Profiles/companion72-v1/labels.txt",
+    "inputShape": [
+      1,
+      224,
+      224,
+      3
+    ],
+    "inputType": "Float32",
+    "outputShape": [
+      1,
+      72
+    ],
+    "outputType": "Float32",
+    "preprocessProposal": {
+      "pixelLayout": "UprightTopLeftRGBA",
+      "rotationAlreadyAppliedByEasyARAdapter": true,
+      "inferenceMirror": false,
+      "rgbScale": 0.00392156862745098,
+      "trainingNormalizationVerified": false,
+      "gridSize": 3,
+      "tileAggregation": "MaxPerClassAcrossTiles"
+    },
+    "samplingProposal": {
+      "continuousIntervalSeconds": 0.6,
+      "realtimeBudgetAndMinimumSamples": "Measure on target device before choosing final values",
+      "planeLockWindow": "Preserve previous one second mode as separate policy",
+      "explicitSummonWindow": "Separate request-based mode; initially disabled",
+      "minimumSamples": null,
+      "freshnessUsesCapturedAndCompletedTimes": true,
+      "rejectPaddingBelowThreshold": true
+    },
+    "labels": [
+      {
+        "outputIndex": 0,
+        "modelLabel": "操场椅子",
+        "labelId": "companion72.00",
+        "enabled": true,
+        "poolId": "chairs",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 1,
+        "modelLabel": "草地",
+        "labelId": "companion72.01",
+        "enabled": true,
+        "poolId": "plants",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 2,
+        "modelLabel": "草地2",
+        "labelId": "companion72.02",
+        "enabled": true,
+        "poolId": "plants",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 3,
+        "modelLabel": "地砖（尚科二楼）",
+        "labelId": "companion72.03",
+        "enabled": true,
+        "poolId": "brick",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 4,
+        "modelLabel": "电梯按键",
+        "labelId": "companion72.04",
+        "enabled": true,
+        "poolId": "indoor-props",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 5,
+        "modelLabel": "电梯地毯",
+        "labelId": "companion72.05",
+        "enabled": true,
+        "poolId": "gray-floor",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 6,
+        "modelLabel": "管道1",
+        "labelId": "companion72.06",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 7,
+        "modelLabel": "管道2",
+        "labelId": "companion72.07",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 8,
+        "modelLabel": "灌木",
+        "labelId": "companion72.08",
+        "enabled": true,
+        "poolId": "plants",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 9,
+        "modelLabel": "红地毯",
+        "labelId": "companion72.09",
+        "enabled": true,
+        "poolId": "gray-floor",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 10,
+        "modelLabel": "红木桌",
+        "labelId": "companion72.10",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 11,
+        "modelLabel": "红色跑道",
+        "labelId": "companion72.11",
+        "enabled": true,
+        "poolId": "track",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 12,
+        "modelLabel": "花2",
+        "labelId": "companion72.12",
+        "enabled": true,
+        "poolId": "flowers",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 13,
+        "modelLabel": "花3",
+        "labelId": "companion72.13",
+        "enabled": true,
+        "poolId": "flowers",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 14,
+        "modelLabel": "花4",
+        "labelId": "companion72.14",
+        "enabled": true,
+        "poolId": "flowers",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 15,
+        "modelLabel": "花5",
+        "labelId": "companion72.15",
+        "enabled": true,
+        "poolId": "flowers",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 16,
+        "modelLabel": "黄浅黄饭桌（尚科1楼）",
+        "labelId": "companion72.16",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 17,
+        "modelLabel": "灰地（科道庭院）",
+        "labelId": "companion72.17",
+        "enabled": true,
+        "poolId": "gray-floor",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 18,
+        "modelLabel": "灰地毯（蒋介石办公室）",
+        "labelId": "companion72.18",
+        "enabled": true,
+        "poolId": "gray-floor",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 19,
+        "modelLabel": "井盖",
+        "labelId": "companion72.19",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 20,
+        "modelLabel": "栏杆1",
+        "labelId": "companion72.20",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 21,
+        "modelLabel": "栏杆2",
+        "labelId": "companion72.21",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 22,
+        "modelLabel": "栏杆3",
+        "labelId": "companion72.22",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 23,
+        "modelLabel": "栏杆4",
+        "labelId": "companion72.23",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 24,
+        "modelLabel": "蓝色垃圾桶",
+        "labelId": "companion72.24",
+        "enabled": false,
+        "poolId": null,
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 25,
+        "modelLabel": "蓝塑料椅",
+        "labelId": "companion72.25",
+        "enabled": true,
+        "poolId": "chairs",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 26,
+        "modelLabel": "楼下小红花",
+        "labelId": "companion72.26",
+        "enabled": true,
+        "poolId": "flowers",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 27,
+        "modelLabel": "路面",
+        "labelId": "companion72.27",
+        "enabled": false,
+        "poolId": null,
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 28,
+        "modelLabel": "绿植（蒋介石办公室）",
+        "labelId": "companion72.28",
+        "enabled": true,
+        "poolId": "plants",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 29,
+        "modelLabel": "绿植2",
+        "labelId": "companion72.29",
+        "enabled": true,
+        "poolId": "plants",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 30,
+        "modelLabel": "绿植块",
+        "labelId": "companion72.30",
+        "enabled": true,
+        "poolId": "plants",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 31,
+        "modelLabel": "木地板",
+        "labelId": "companion72.31",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 32,
+        "modelLabel": "木纹餐桌（尚科2楼）",
+        "labelId": "companion72.32",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 33,
+        "modelLabel": "木桩栅栏",
+        "labelId": "companion72.33",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 34,
+        "modelLabel": "浅木纹方桌（科道1楼）",
+        "labelId": "companion72.34",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 35,
+        "modelLabel": "浅木纹椭圆桌（科道1楼）",
+        "labelId": "companion72.35",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 36,
+        "modelLabel": "浅棕灰色地毯（科道1楼）",
+        "labelId": "companion72.36",
+        "enabled": true,
+        "poolId": "gray-floor",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 37,
+        "modelLabel": "软椅子蓝",
+        "labelId": "companion72.37",
+        "enabled": true,
+        "poolId": "chairs",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 38,
+        "modelLabel": "沙发蓝（科道1楼）",
+        "labelId": "companion72.38",
+        "enabled": true,
+        "poolId": "chairs",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 39,
+        "modelLabel": "石墩",
+        "labelId": "companion72.39",
+        "enabled": true,
+        "poolId": "stone",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 40,
+        "modelLabel": "石头",
+        "labelId": "companion72.40",
+        "enabled": true,
+        "poolId": "stone",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 41,
+        "modelLabel": "石头2",
+        "labelId": "companion72.41",
+        "enabled": true,
+        "poolId": "stone",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 42,
+        "modelLabel": "石头横阶",
+        "labelId": "companion72.42",
+        "enabled": true,
+        "poolId": "stone",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 43,
+        "modelLabel": "石头路",
+        "labelId": "companion72.43",
+        "enabled": true,
+        "poolId": "stone-path",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 44,
+        "modelLabel": "石头路2",
+        "labelId": "companion72.44",
+        "enabled": true,
+        "poolId": "stone-path",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 45,
+        "modelLabel": "石头路3",
+        "labelId": "companion72.45",
+        "enabled": true,
+        "poolId": "stone-path",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 46,
+        "modelLabel": "石头纹路地面",
+        "labelId": "companion72.46",
+        "enabled": true,
+        "poolId": "stone-path",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 47,
+        "modelLabel": "书架",
+        "labelId": "companion72.47",
+        "enabled": true,
+        "poolId": "indoor-props",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 48,
+        "modelLabel": "树",
+        "labelId": "companion72.48",
+        "enabled": true,
+        "poolId": "trees",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 49,
+        "modelLabel": "树底1",
+        "labelId": "companion72.49",
+        "enabled": true,
+        "poolId": "trees",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 50,
+        "modelLabel": "树底2",
+        "labelId": "companion72.50",
+        "enabled": true,
+        "poolId": "trees",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 51,
+        "modelLabel": "树底3",
+        "labelId": "companion72.51",
+        "enabled": true,
+        "poolId": "trees",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 52,
+        "modelLabel": "树底4",
+        "labelId": "companion72.52",
+        "enabled": true,
+        "poolId": "trees",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 53,
+        "modelLabel": "树底白栅栏",
+        "labelId": "companion72.53",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 54,
+        "modelLabel": "树干",
+        "labelId": "companion72.54",
+        "enabled": true,
+        "poolId": "trees",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 55,
+        "modelLabel": "水",
+        "labelId": "companion72.55",
+        "enabled": true,
+        "poolId": "water",
+        "scoreThreshold": 0.42
+      },
+      {
+        "outputIndex": 56,
+        "modelLabel": "水（红豆汤）",
+        "labelId": "companion72.56",
+        "enabled": true,
+        "poolId": "water",
+        "scoreThreshold": 0.42
+      },
+      {
+        "outputIndex": 57,
+        "modelLabel": "宿舍门口路",
+        "labelId": "companion72.57",
+        "enabled": false,
+        "poolId": null,
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 58,
+        "modelLabel": "宿舍门口石头",
+        "labelId": "companion72.58",
+        "enabled": true,
+        "poolId": "stone",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 59,
+        "modelLabel": "宿舍走廊地",
+        "labelId": "companion72.59",
+        "enabled": false,
+        "poolId": null,
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 60,
+        "modelLabel": "塑料半透明墙",
+        "labelId": "companion72.60",
+        "enabled": false,
+        "poolId": null,
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 61,
+        "modelLabel": "台灯（蒋介石办公室）",
+        "labelId": "companion72.61",
+        "enabled": true,
+        "poolId": "indoor-props",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 62,
+        "modelLabel": "梯形浅木纹方桌（科道1楼）",
+        "labelId": "companion72.62",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 63,
+        "modelLabel": "体育馆木地板",
+        "labelId": "companion72.63",
+        "enabled": true,
+        "poolId": "wood",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 64,
+        "modelLabel": "消防栓",
+        "labelId": "companion72.64",
+        "enabled": true,
+        "poolId": "utility",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 65,
+        "modelLabel": "小石子路",
+        "labelId": "companion72.65",
+        "enabled": true,
+        "poolId": "stone-path",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 66,
+        "modelLabel": "叶子",
+        "labelId": "companion72.66",
+        "enabled": true,
+        "poolId": "plants",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 67,
+        "modelLabel": "硬椅子红",
+        "labelId": "companion72.67",
+        "enabled": true,
+        "poolId": "chairs",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 68,
+        "modelLabel": "邮箱",
+        "labelId": "companion72.68",
+        "enabled": false,
+        "poolId": null,
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 69,
+        "modelLabel": "砖路",
+        "labelId": "companion72.69",
+        "enabled": true,
+        "poolId": "brick",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 70,
+        "modelLabel": "砖墙",
+        "labelId": "companion72.70",
+        "enabled": true,
+        "poolId": "brick",
+        "scoreThreshold": 0.18
+      },
+      {
+        "outputIndex": 71,
+        "modelLabel": "自动贩卖机",
+        "labelId": "companion72.71",
+        "enabled": true,
+        "poolId": "indoor-props",
+        "scoreThreshold": 0.18
+      }
+    ]
+  },
+  "normalizationProfiles": [
+    {
+      "profileId": "monument-plot-3m-v1",
+      "method": "DeclaredCellWithBoundsValidation",
+      "sourceCellSize": [
+        3,
+        3,
+        3
+      ],
+      "sourcePivot": [
+        0,
+        0,
+        0
+      ],
+      "sourcePivotMeaning": "BottomCenter",
+      "sourceUpAxis": "Y",
+      "sourceForwardAxis": "Z",
+      "targetCellSize": [
+        1,
+        1,
+        1
+      ],
+      "expectedUniformScale": 0.3333333333333333,
+      "groundSelection": "ExplicitSourceLocalFileIds; exact names only for suggestions",
+      "heightOverflowPolicy": "FailAndReview",
+      "includeDisabledRenderers": false,
+      "sourceWritePolicy": "NeverWriteSourceOrSourceMeta"
+    },
+    {
+      "profileId": "monument-flat-2x1x2-v1",
+      "method": "FitMeasuredLocalBoundsWithinUnitCell",
+      "sourceCellSizeHint": [
+        2,
+        1,
+        2
+      ],
+      "preserveAspectRatio": true,
+      "targetCellSize": [
+        1,
+        1,
+        1
+      ],
+      "scaleFormula": "min(1/size.x, 1/size.z, 1/size.y)",
+      "positionFormula": "Translate source-local bottom center to origin after orientation, then uniformly scale",
+      "groundSelection": "ExplicitSourceLocalFileIds; Base is only a reviewed candidate",
+      "sourceWritePolicy": "NeverWriteSourceOrSourceMeta"
+    }
+  ],
+  "catalog": {
+    "catalogId": "monument-building-catalog-v1",
+    "plannedAssetPath": "Assets/CityBuilder/Buildings/Configuration/CityBuildingCatalog.asset",
+    "sourceRoot": "Assets/MonumentRender/Generated",
+    "plannedOutputRoot": "Assets/CityBuilder/Buildings/Normalized",
+    "buildingCount": 18,
+    "sourceVariantCount": 25,
+    "entries": [
+      {
+        "buildingId": "monument.bin-altar",
+        "displayName": "垃圾桶祭坛",
+        "poolId": null,
+        "proposedPoolEligible": false,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "d58a1488c5c15634fb115729bfdfd8ff",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_BinAltar_01_1997964087/Bld_BinAltar_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.bin-altar/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "5269068436670430635",
+                "name": "Plot foundation"
+              },
+              {
+                "sourceGameObjectFileId": "7224344881772108011",
+                "name": "Paving"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ],
+        "excludedReason": "新版对应类未入池或已禁用；保留目录，不参与识别发放。"
+      },
+      {
+        "buildingId": "monument.black-cat",
+        "displayName": "黑猫",
+        "poolId": null,
+        "proposedPoolEligible": false,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "175c85856ef6d8845b3c7172568e2275",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_BlackCat_01_-815358758/Bld_BlackCat_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.black-cat/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "821754562515803415",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "8833085200036349774",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ],
+        "excludedReason": "新版没有黑猫标签；保留作其他玩法资源。"
+      },
+      {
+        "buildingId": "monument.bookshelf",
+        "displayName": "书架",
+        "poolId": "indoor-props",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "书架"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "f5eaf9a9f60050745afb88e993e23019",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_Bookshelf_01_-1545007805/Bld_Bookshelf_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.bookshelf/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "3299663238806054316",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "5730653672507738203",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.brick-hall",
+        "displayName": "砖墙建筑",
+        "poolId": "brick",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "砖墙"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "97ba9b670b500a54099d0a8eb3b455c4",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_Brick_01_-1859025626/Bld_Brick_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.brick-hall/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "644585507301404368",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "2726241971313050460",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          },
+          {
+            "variantId": "batch-plot",
+            "sourceGuid": "c0c1f8c1d45cb724287e05e332483e51",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_-1987171826/Bld_Brick_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.brick-hall/batch-plot.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "3336850406983794206",
+                "name": "Plot foundation"
+              },
+              {
+                "sourceGameObjectFileId": "7654825475445935755",
+                "name": "Paving"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          },
+          {
+            "variantId": "batch-flat",
+            "sourceGuid": "19f16796f3b877943b4f282c28454599",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_799016252/Bld_Brick_01.prefab",
+            "normalizationProfileId": "monument-flat-2x1x2-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.brick-hall/batch-flat.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "371064468939753696",
+                "name": "Base"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.desk-lamp",
+        "displayName": "台灯建筑",
+        "poolId": "indoor-props",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "台灯（蒋介石办公室）"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "51fa13c78278af241836c62d67b10ba2",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_台灯 蒋介石办公室_01_-2011633546/Bld_台灯 蒋介石办公室_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.desk-lamp/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "435187241409891037",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "4016086504972113972",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.floor-tile",
+        "displayName": "地砖建筑",
+        "poolId": "brick",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "地砖（尚科二楼）"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "91a155da797a17c4c80fd19b0ec0de40",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_地砖（尚科2楼）_01_167522062/Bld_地砖（尚科2楼）_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.floor-tile/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "5549012438105465184",
+                "name": "Plot foundation"
+              },
+              {
+                "sourceGameObjectFileId": "8804934407738225376",
+                "name": "Paving"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.hydrant-house",
+        "displayName": "消防栓建筑",
+        "poolId": "utility",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "消防栓"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "7cbbe804b8667ea4283619c3ce7341c3",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_HydrantHouse_01_1681456338/Bld_HydrantHouse_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.hydrant-house/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "1300673954821982571",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "5475088174550157772",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.leaf",
+        "displayName": "叶子建筑",
+        "poolId": "plants",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "叶子"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "c260a3224176c0b4994f12cdba22313d",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_叶子_01_-495295757/Bld_叶子_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.leaf/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "4093627474539173852",
+                "name": "Plot foundation"
+              },
+              {
+                "sourceGameObjectFileId": "4491142528224560683",
+                "name": "Paving"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.manhole-pavilion",
+        "displayName": "井盖圆亭",
+        "poolId": "utility",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "井盖"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "c8e63e09ebb8e5d44877153d306dcb2b",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_Manhole_01_-1604916082/Bld_Manhole_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.manhole-pavilion/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "122113663658896973",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "4689477851976149614",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          },
+          {
+            "variantId": "batch-plot",
+            "sourceGuid": "8d416bac29bf36d4d90e2b0969fd65c2",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_-1987171826/Bld_Manhole_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.manhole-pavilion/batch-plot.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "118414933461896259",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "8960885978987739167",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          },
+          {
+            "variantId": "batch-flat",
+            "sourceGuid": "229ec322ca0a4c24d9b4466ed34f027c",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_799016252/Bld_Manhole_01.prefab",
+            "normalizationProfileId": "monument-flat-2x1x2-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.manhole-pavilion/batch-flat.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "7837714996782123612",
+                "name": "Base"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.pebble-house",
+        "displayName": "石子屋",
+        "poolId": "stone-path",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "小石子路"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "12031c78831b8c1419bde29e4ccd5921",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_PebbleHouse_01_2033469458/Bld_PebbleHouse_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.pebble-house/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "4828771645921072310",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "8169204482867884055",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.planter",
+        "displayName": "绿植块",
+        "poolId": "plants",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "绿植块"
+        ],
+        "preferredVariantId": "batch-plot",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "batch-plot",
+            "sourceGuid": "ff226cd9c47302d4ab8f42e0f60beb60",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_-1987171826/Bld_Planter_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.planter/batch-plot.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "6487292942460659601",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "6780564250731339259",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          },
+          {
+            "variantId": "batch-flat",
+            "sourceGuid": "92711a360c8253d4db6b1486f2db8763",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_799016252/Bld_Planter_01.prefab",
+            "normalizationProfileId": "monument-flat-2x1x2-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.planter/batch-flat.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "6502049262610950930",
+                "name": "Base"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.plastic-wall",
+        "displayName": "塑料半透明墙",
+        "poolId": null,
+        "proposedPoolEligible": false,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "05732b366fd92ab4f8f61cdd99654e8d",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_塑料半透明墙_01_1104097128/Bld_塑料半透明墙_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.plastic-wall/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "4686389398677574940",
+                "name": "Plot foundation"
+              },
+              {
+                "sourceGameObjectFileId": "8551918304020559579",
+                "name": "Paving"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ],
+        "excludedReason": "新版对应类未入池或已禁用；保留目录，不参与识别发放。"
+      },
+      {
+        "buildingId": "monument.rail-4",
+        "displayName": "栏杆4",
+        "poolId": "utility",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "栏杆4"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "58d36a5d6aabf3046bf00726b744d594",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_栏杆4_01_-943966903/Bld_栏杆4_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.rail-4/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "1027961341201862199",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "4711938345860134992",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.red-flower-park",
+        "displayName": "小红花公园",
+        "poolId": "flowers",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "楼下小红花"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "2c42dc7d676983546a412a4853c1176f",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_RedFlowerPark_01_193371332/Bld_RedFlowerPark_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.red-flower-park/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "2471019561302708022",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "5004784917125077210",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.stone-step",
+        "displayName": "石头横阶",
+        "poolId": "stone",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "石头横阶"
+        ],
+        "preferredVariantId": "batch-plot",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "batch-plot",
+            "sourceGuid": "b53fc8d30af821e4384f9bc9e85ddb54",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_-1987171826/Bld_StoneStep_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.stone-step/batch-plot.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "1333955754117119020",
+                "name": "Plot foundation"
+              },
+              {
+                "sourceGameObjectFileId": "5603956712512424381",
+                "name": "Paving"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          },
+          {
+            "variantId": "batch-flat",
+            "sourceGuid": "d8e5c876baf3aca4d9848849e6e9d1eb",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_799016252/Bld_StoneStep_01.prefab",
+            "normalizationProfileId": "monument-flat-2x1x2-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.stone-step/batch-flat.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "8402014808440451771",
+                "name": "Base"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.track",
+        "displayName": "红色跑道",
+        "poolId": "track",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "红色跑道"
+        ],
+        "preferredVariantId": "batch-plot",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "batch-plot",
+            "sourceGuid": "7e12e001c38d7cb429e1c8dddc824acb",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_-1987171826/Bld_Track_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.track/batch-plot.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "1235220296469916691",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "2648347941347797296",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          },
+          {
+            "variantId": "batch-flat",
+            "sourceGuid": "88229ed5c4bcb4a47b268a31df822ad4",
+            "sourcePath": "Assets/MonumentRender/Generated/ModuleBatch_799016252/Bld_Track_01.prefab",
+            "normalizationProfileId": "monument-flat-2x1x2-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.track/batch-flat.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "4519720906258045910",
+                "name": "Base"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.tree-fence",
+        "displayName": "树底白栅栏",
+        "poolId": "utility",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "树底白栅栏"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "0775522f7acbdfc4fb825e9a0ed8540d",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_树底白栅栏_01_-1247262144/Bld_树底白栅栏_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.tree-fence/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "1294674959239762503",
+                "name": "Paving"
+              },
+              {
+                "sourceGameObjectFileId": "3311486747514449703",
+                "name": "Plot foundation"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      },
+      {
+        "buildingId": "monument.tree-park",
+        "displayName": "树公园",
+        "poolId": "trees",
+        "proposedPoolEligible": true,
+        "reviewStatus": "PendingNormalizationAndVisualReview",
+        "exactModelLabelAliases": [
+          "树"
+        ],
+        "preferredVariantId": "plot-01",
+        "footprintCells": [
+          1,
+          1
+        ],
+        "logicalHeightCells": 1,
+        "geometryScalePolicy": "UniformPreserveProportions",
+        "defaultColorPolicy": "PreserveImported",
+        "placementCapabilities": {
+          "compatibilityMode": "ExistingLogicalUnitCell",
+          "canPlaceOnGround": true,
+          "canPlaceElevated": true,
+          "canSupportAbove": true,
+          "canSupportSide": true,
+          "note": "Future runtime adapter must explicitly consume these flags. They do not change current CityModel."
+        },
+        "variants": [
+          {
+            "variantId": "plot-01",
+            "sourceGuid": "3dd48e24ba1b8a443b815f30b257e47d",
+            "sourcePath": "Assets/MonumentRender/Generated/Bld_TreePark_01_723105364/Bld_TreePark_01.prefab",
+            "normalizationProfileId": "monument-plot-3m-v1",
+            "plannedOutputPath": "Assets/CityBuilder/Buildings/Normalized/monument.tree-park/plot-01.prefab",
+            "generated": false,
+            "explicitGroundCandidates": [
+              {
+                "sourceGameObjectFileId": "971743275454100821",
+                "name": "Plot foundation"
+              },
+              {
+                "sourceGameObjectFileId": "4949876703015097701",
+                "name": "Paving"
+              }
+            ],
+            "surfaceDefault": "PreserveImportedPerMaterialSlot",
+            "selectionWeight": 1
+          }
+        ]
+      }
+    ]
+  },
+  "pools": [
+    {
+      "poolId": "plants",
+      "displayName": "绿植池",
+      "modelOutputIndices": [
+        1,
+        2,
+        8,
+        28,
+        29,
+        30,
+        66
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.leaf",
+          "weight": 1
+        },
+        {
+          "buildingId": "monument.planter",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "chairs",
+      "displayName": "椅子池",
+      "modelOutputIndices": [
+        0,
+        25,
+        37,
+        38,
+        67
+      ],
+      "proposedMembers": [],
+      "availability": "NoGeneratedPrefabYet",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "wood",
+      "displayName": "木纹池",
+      "modelOutputIndices": [
+        10,
+        16,
+        31,
+        32,
+        34,
+        35,
+        62,
+        63
+      ],
+      "proposedMembers": [],
+      "availability": "NoGeneratedPrefabYet",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "trees",
+      "displayName": "树木池",
+      "modelOutputIndices": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        54
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.tree-park",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "track",
+      "displayName": "跑道池",
+      "modelOutputIndices": [
+        11
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.track",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "flowers",
+      "displayName": "花池",
+      "modelOutputIndices": [
+        12,
+        13,
+        14,
+        15,
+        26
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.red-flower-park",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "gray-floor",
+      "displayName": "灰地地毯池",
+      "modelOutputIndices": [
+        5,
+        9,
+        17,
+        18,
+        36
+      ],
+      "proposedMembers": [],
+      "availability": "NoGeneratedPrefabYet",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "utility",
+      "displayName": "栏杆管道消防池",
+      "modelOutputIndices": [
+        6,
+        7,
+        19,
+        20,
+        21,
+        22,
+        23,
+        33,
+        53,
+        64
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.hydrant-house",
+          "weight": 1
+        },
+        {
+          "buildingId": "monument.manhole-pavilion",
+          "weight": 1
+        },
+        {
+          "buildingId": "monument.rail-4",
+          "weight": 1
+        },
+        {
+          "buildingId": "monument.tree-fence",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "stone",
+      "displayName": "石头池",
+      "modelOutputIndices": [
+        39,
+        40,
+        41,
+        42,
+        58
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.stone-step",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "stone-path",
+      "displayName": "石头路池",
+      "modelOutputIndices": [
+        43,
+        44,
+        45,
+        46,
+        65
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.pebble-house",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "water",
+      "displayName": "水池",
+      "modelOutputIndices": [
+        55,
+        56
+      ],
+      "proposedMembers": [],
+      "availability": "NoGeneratedPrefabYet",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "indoor-props",
+      "displayName": "室内道具池",
+      "modelOutputIndices": [
+        4,
+        47,
+        61,
+        71
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.bookshelf",
+          "weight": 1
+        },
+        {
+          "buildingId": "monument.desk-lamp",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    },
+    {
+      "poolId": "brick",
+      "displayName": "砖池",
+      "modelOutputIndices": [
+        3,
+        69,
+        70
+      ],
+      "proposedMembers": [
+        {
+          "buildingId": "monument.brick-hall",
+          "weight": 1
+        },
+        {
+          "buildingId": "monument.floor-tile",
+          "weight": 1
+        }
+      ],
+      "availability": "HasCandidateSources",
+      "drawPolicyProposal": {
+        "algorithm": "WeightedShuffleBag",
+        "selectLogicalBuildingBeforeVariant": true,
+        "emptyPoolPolicy": "ReturnNoAvailableModel",
+        "activeInProject": false
+      }
+    }
+  ],
+  "legacySaveMigrationProposal": {
+    "fromVersion": 1,
+    "toVersion": 2,
+    "mapping": [
+      {
+        "legacyDefinitionIndex": 0,
+        "buildingId": "legacy.clock-house",
+        "variantId": "legacy",
+        "existingPrefabPath": "Assets/CityBuilder/Buildings/Prefabs/BuildingPrototype_House_A.prefab"
+      },
+      {
+        "legacyDefinitionIndex": 1,
+        "buildingId": "legacy.market-hall",
+        "variantId": "legacy",
+        "existingPrefabPath": "Assets/CityBuilder/Buildings/Prefabs/BuildingPrototype_House_B.prefab"
+      },
+      {
+        "legacyDefinitionIndex": 2,
+        "buildingId": "legacy.temple",
+        "variantId": "legacy",
+        "existingPrefabPath": "Assets/CityBuilder/Buildings/Prefabs/BuildingPrototype_House_C.prefab"
+      }
+    ],
+    "basePrefab": "Assets/CityBuilder/Buildings/Prefabs/CityFountain_Base.prefab",
+    "autoReplaceOldSavedBuildings": false,
+    "unknownIdPolicy": "Keep record and report missing model; do not wipe city",
+    "writeNewVersionOnlyAfterSuccessfulMigration": true
+  }
+}
