@@ -22,8 +22,8 @@ namespace CityBuilder
         private float shownAt, holdingAt = -1;
         private Sprite placeSprite;
         private Sprite originalPlaceSprite;
-        private static readonly Color Ink = new Color(.09f, .09f, .16f);
-        private static readonly Color Pink = new Color(.98f, .15f, .34f);
+        private static Color Ink => CityTheme.Ink;
+        private static Color Pink => CityTheme.Accent;
         private static readonly string[] CollectionCards = { "collection_card1", "collection_card2", "collection_card3" };
         private static readonly string[] BuildCards = { "build_card", "build_card2", "build_card3" };
 
@@ -45,7 +45,11 @@ namespace CityBuilder
             root.transform.SetParent(transform, false);
             var canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 1300;
             var scaler = root.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1080, 1920); scaler.matchWidthOrHeight = .5f;
+            // The Figma mobile frames are 2010 x 4370 (the same aspect ratio as the
+            // onboarding UI's 1080 x 2340 reference canvas).  Keeping this canvas on
+            // that ratio prevents the placement controls and tutorial cards from being
+            // vertically cropped on the target phones.
+            scaler.referenceResolution = new Vector2(1080, 2340); scaler.matchWidthOrHeight = .5f;
             if (!FindObjectOfType<EventSystem>())
             {
                 var events = new GameObject("Mode EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
@@ -84,7 +88,7 @@ namespace CityBuilder
             tutorial = new GameObject("Mode tutorial", typeof(RectTransform)); tutorial.transform.SetParent(safe, false);
             var tutorialRect = (RectTransform)tutorial.transform; tutorialRect.anchorMin = Vector2.zero; tutorialRect.anchorMax = Vector2.one;
             tutorialRect.offsetMin = tutorialRect.offsetMax = Vector2.zero;
-            var shade = tutorial.AddComponent<UnityEngine.UI.Image>(); shade.color = new Color(0, 0, 0, .55f); shade.raycastTarget = true;
+            var shade = tutorial.AddComponent<UnityEngine.UI.Image>(); shade.color = CityTheme.Overlay; shade.raycastTarget = true;
             card = Image("Tutorial card", tutorial.transform, "build_card", new Vector2(.5f, .55f), Vector2.zero, new Vector2(460, 580));
             counter = Label("Tutorial page", tutorial.transform, new Vector2(.5f, .55f), new Vector2(0, -330), new Vector2(180, 40), 26);
             var close = TextButton("Close tutorial", tutorial.transform, "X", new Vector2(.5f, .55f), new Vector2(250, 275), new Vector2(68, 68), Pink);
@@ -194,9 +198,8 @@ namespace CityBuilder
         }
         private void ShowPage()
         {
-            var cards = tutorialCollection ? CollectionCards : BuildCards;
-            card.texture = Resources.Load<Texture2D>("CityModes/" + cards[page]);
-            counter.text = (page + 1) + " / " + cards.Length;
+            card.texture = Resources.Load<Texture2D>("CityModes/" + (tutorialCollection ? CollectionCards[page] : BuildCards[page]));
+            counter.text = (page + 1) + " / " + (tutorialCollection ? CollectionCards.Length : BuildCards.Length);
             shownAt = Time.unscaledTime; holdingAt = -1; lastHand = -1; needsRelease = true;
         }
         private void NextPage()
@@ -237,6 +240,8 @@ namespace CityBuilder
         {
             var rect = Rect(name, parent, anchor, anchor, pos, size); var text = rect.gameObject.AddComponent<Text>();
             text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"); text.fontSize = fontSize; text.alignment = TextAnchor.MiddleCenter;
+            // These labels sit on top of camera imagery and coloured controls in both
+            // themes, so they retain the high-contrast foreground colour.
             text.color = Color.white; text.raycastTarget = false; return text;
         }
         private static Button TextButton(string name, Transform parent, string caption, Vector2 anchor, Vector2 pos, Vector2 size, Color color)
