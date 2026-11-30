@@ -1,4 +1,6 @@
 <linker>
+  <!-- QR decoder factories and format readers must survive Android IL2CPP stripping. -->
+  <assembly fullname="zxing" preserve="all" />
   <!-- MediaPipe task graphs and generated protobuf descriptors use reflection. -->
   <assembly fullname="Mediapipe.Runtime" preserve="all" />
   <assembly fullname="Google.Protobuf" preserve="all" />

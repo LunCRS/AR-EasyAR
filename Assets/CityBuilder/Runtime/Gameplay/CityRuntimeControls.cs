@@ -199,7 +199,7 @@ namespace CityBuilder
 
         public void Refresh()
         {
-            if (canvas && bridge && bridge.Game) canvas.gameObject.SetActive(!bridge.Game.QuickCollectionActive);
+            if (canvas && bridge && bridge.Game) canvas.gameObject.SetActive(!bridge.Game.QuickCollectionActive && !(bridge.Community && bridge.Community.Active));
             if (!canvas || !bridge || !bridge.Game || !bridge.Placement) return;
             resetButton.gameObject.SetActive(!bridge.Placement.IsPlaced);
             scaleResetButton.gameObject.SetActive(bridge.Game.CanInteractWithCity && bridge.Game.HasCustomAreaScale);

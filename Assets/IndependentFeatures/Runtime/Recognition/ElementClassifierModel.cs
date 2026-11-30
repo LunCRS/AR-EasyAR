@@ -49,12 +49,30 @@ namespace IndependentFeatures.Recognition
             if (interpreter == null) throw new ObjectDisposedException(nameof(ElementClassifierModel));
             // Reuse these exact arrays: upstream Interpreter pins arrays by tensor index.
             interpreter.SetInputTensorData(0, Input); interpreter.Invoke(); interpreter.GetOutputTensorData(0, Scores);
+            NormalizeScores(Scores);
             BestIndex = 0;
             for (int i = 0; i < Scores.Length; i++)
             {
                 if (float.IsNaN(Scores[i]) || float.IsInfinity(Scores[i])) throw new InvalidOperationException("Non-finite classifier score.");
                 if (Scores[i] > Scores[BestIndex]) BestIndex = i;
             }
+        }
+        // New delivery may emit logits. Publish finite probabilities to both UI and reward gates.
+        public static void NormalizeScores(float[] scores)
+        {
+            if (scores == null || scores.Length == 0) throw new ArgumentException("Empty model scores.");
+            float sum = 0, max = float.NegativeInfinity;
+            bool probabilities = true;
+            foreach (float value in scores)
+            {
+                if (float.IsNaN(value) || float.IsInfinity(value)) throw new InvalidOperationException("Non-finite classifier score.");
+                sum += value; max = Math.Max(max, value);
+                probabilities &= value >= 0 && value <= 1;
+            }
+            if (probabilities && sum > .95f && sum < 1.05f) return;
+            sum = 0;
+            for (int i = 0; i < scores.Length; i++) { scores[i] = (float)Math.Exp(Math.Max(-80, scores[i] - max)); sum += scores[i]; }
+            for (int i = 0; i < scores.Length; i++) scores[i] /= sum;
         }
         public void Dispose() { if (interpreter == null) return; interpreter.Dispose(); interpreter = null; }
     }

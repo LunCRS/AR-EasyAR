@@ -12,13 +12,17 @@ namespace CityBuilder
     [Serializable]
     public sealed class CitySaveData
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
         public int Version = CurrentVersion;
         public bool HasCity;
         public bool TutorialCompleted;
         public int LifetimePlayerPlacements;
         public int PopulationHighestBuildingCount;
         public float BuildingAreaScale = 1f;
+        public bool HasCitySeed;
+        public int CitySeed;
+        public int CollectionSequence;
+        public float CellSize;
         public List<BuildingSaveData> Buildings = new List<BuildingSaveData>();
         public List<int> InventorySlots = new List<int>();
         public List<int> Overflow = new List<int>();
@@ -70,6 +74,9 @@ namespace CityBuilder
         public Vector3 CollectionPosition;
         public int Slot = -1;
         public bool PopulationAwarded;
+        public bool HasGenerationSeed;
+        public int GenerationSeed;
+        public int GeneratorVersion;
     }
 
     [Serializable]
@@ -79,6 +86,7 @@ namespace CityBuilder
         public int Expression;
         public int ColorIndex;
         public string Name;
+        public string Kind;
     }
 
     /// <summary>
@@ -90,8 +98,32 @@ namespace CityBuilder
         public const string FileName = "city_save.json";
         private static CitySaveData cached;
         private static bool loaded;
+        private static string scope;
+        public static string LastLoadError { get; private set; }
+        public static event Action<string> Saved;
+        public static string UserId { get; private set; }
+        public static string CityId { get; private set; }
 
-        public static string FilePath => Path.Combine(Application.persistentDataPath, "CityBuilder", FileName);
+        public static string FilePath => string.IsNullOrEmpty(scope)
+            ? Path.Combine(Application.persistentDataPath, "CityBuilder", FileName)
+            : Path.Combine(Application.persistentDataPath, "CityBuilder", "Accounts", scope, FileName);
+
+        // The unscoped legacy save is retained and never silently assigned to an online account.
+        public static void UseScope(string userId, string cityId)
+        {
+            string next = null;
+            if (userId != null || cityId != null)
+            {
+                if (!Guid.TryParse(userId, out var user) || !Guid.TryParse(cityId, out var city))
+                    throw new ArgumentException("Account and city IDs must be UUIDs.");
+                next = Path.Combine(user.ToString("N"), city.ToString("N"));
+            }
+            if (scope == next) return;
+            scope = next;
+            UserId = userId;
+            CityId = cityId;
+            ResetCacheForEditor();
+        }
 
         public static CitySaveData Load()
         {
@@ -106,6 +138,7 @@ namespace CityBuilder
                 var data = JsonUtility.FromJson<CitySaveData>(json);
                 if (data == null || data.Version <= 0 || data.Version > CitySaveData.CurrentVersion)
                 {
+                    LastLoadError = "Unsupported city save version. The existing file has been retained.";
                     Debug.LogWarning("[CityBuilder] Ignoring an unsupported city save version.");
                     return cached;
                 }
@@ -114,6 +147,7 @@ namespace CityBuilder
             }
             catch (Exception exception)
             {
+                LastLoadError = "Could not read the existing save. The file has been retained.";
                 Debug.LogWarning("[CityBuilder] Failed to read city save; starting with a fresh city. " + exception.Message);
             }
             return cached;
@@ -121,7 +155,7 @@ namespace CityBuilder
 
         public static bool Save(CitySaveData data)
         {
-            if (data == null) return false;
+            if (data == null || LastLoadError != null) return false;
             Normalize(data);
             data.Version = CitySaveData.CurrentVersion;
             var path = FilePath;
@@ -142,6 +176,7 @@ namespace CityBuilder
                 }
                 else File.Move(temporary, path);
                 cached = data; loaded = true;
+                Saved?.Invoke(path);
                 return true;
             }
             catch (Exception exception)
@@ -169,6 +204,7 @@ namespace CityBuilder
         {
             cached = null;
             loaded = false;
+            LastLoadError = null;
         }
 
         private static void Normalize(CitySaveData data)

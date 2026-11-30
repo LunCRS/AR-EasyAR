@@ -28,7 +28,7 @@ namespace CityBuilder.Editor
         internal static void Finish(bool success,string detail)
         {
             SessionState.SetBool(Key,false);
-            Directory.CreateDirectory("Docs/Validation");File.WriteAllText("Docs/Validation/PlaySmoke.txt",(success?"PASS: ":"FAIL: ")+detail);
+            Directory.CreateDirectory("Docs/Validation");File.WriteAllText("Docs/Validation/Update20261130-PlaySmoke.txt",(success?"PASS: ":"FAIL: ")+detail);
             Debug.Log("[RecognitionPlaySmoke] "+(success?"PASS: ":"FAIL: ")+detail);
             EditorApplication.Exit(success?0:1);
         }
@@ -52,7 +52,7 @@ namespace CityBuilder.Editor
                 if(!next) break;
                 yield return current;
             }
-            RecognitionPlaySmoke.Finish(true,"actual 37-class coroutine inference, owned frame copy, cancellation/recovery, quick UI entry/exit, common inventory commit; no camera/ground/device.");
+            RecognitionPlaySmoke.Finish(true,"actual 40-class coroutine inference, owned frame copy, cancellation/recovery, quick UI entry/exit, common inventory commit; no camera/ground/device.");
         }
         private IEnumerator Run()
         {
@@ -66,7 +66,7 @@ namespace CityBuilder.Editor
             Assert(service.TryClassify(frame),"start grid job");borrowed[0]=0;borrowed[1]=0;
             deadline=Time.realtimeSinceStartup+10;
             while(service.Latest==null && Time.realtimeSinceStartup<deadline) yield return null;
-            Assert(service.Latest!=null && service.Latest.Scores.Count==37,"publishes 37 owned scores");
+            Assert(service.Latest!=null && service.Latest.Scores.Count==40,"publishes 40 owned scores");
             Assert(Mathf.Abs(service.ModelInputPreview.GetPixel(0,0).r-60/255f)<.01f,"grid job copied borrowed camera frame");
             Assert(service.Latest.Palette.Count>0 && service.Latest.CompletedAt>=service.Latest.CapturedAt,"palette and timestamps");
             service.ResetResults();frame.Id=2;frame.Timestamp=Time.realtimeSinceStartupAsDouble;

@@ -14,7 +14,8 @@ namespace CityBuilder.Editor
         {
             public string buildingId,variantId,displayName,poolId,sourceGuid,output;
             public string[] poolIds;
-            public bool flat;
+            public bool flat, autoFit;
+            public string[] recognitionLabels;
             public string[] groundIds;
         }
         [MenuItem("Tools/City Builder/Buildings/Regenerate Normalized Catalog (Preserve Art)")]
@@ -43,7 +44,7 @@ namespace CityBuilder.Editor
                     if(renderers.Length==0) throw new InvalidOperationException("Empty source: "+source.name);
                     var bounds=renderers[0].bounds;
                     foreach(var renderer in renderers) bounds.Encapsulate(renderer.bounds);
-                    float scale=item.flat ? 1/Mathf.Max(bounds.size.x,bounds.size.y,bounds.size.z) : 1/3f;
+                    float scale=item.flat || item.autoFit ? 1/Mathf.Max(bounds.size.x,bounds.size.y,bounds.size.z) : 1/3f;
                     if(bounds.size.x*scale>1.025f || bounds.size.y*scale>1.025f || bounds.size.z*scale>1.025f)
                         throw new InvalidOperationException("Declared unit-cell overflow: "+source.name+" "+bounds.size);
                     var bottom=new Vector3(bounds.center.x,bounds.min.y,bounds.center.z);
@@ -57,13 +58,19 @@ namespace CityBuilder.Editor
                         var original=PrefabUtility.GetCorrespondingObjectFromSource(renderer.gameObject);
                         if(original && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(original,out string guid,out long id) && item.groundIds.Contains(id.ToString())) ground.Add(renderer);
                     }
-                    if(ground.Count!=item.groundIds.Length) throw new InvalidOperationException("Ground identity changed: "+source.name);
+                    if (item.autoFit)
+                    {
+                        ground.AddRange(renderers.Where(renderer => renderer.name.StartsWith("Foundation") ||
+                            renderer.name == "Paving" || renderer.name == "Courtyard flagstone"));
+                        if (ground.Count == 0) ground.Add(renderers.OrderBy(renderer => renderer.bounds.center.y).First());
+                    }
+                    if(!item.autoFit && ground.Count!=item.groundIds.Length) throw new InvalidOperationException("Ground identity changed: "+source.name);
                     metadata.Ground=ground.ToArray();
                     var collider=wrapper.AddComponent<BoxCollider>();collider.center=new Vector3(0,.5f,0);collider.size=Vector3.one;
                     Directory.CreateDirectory(Path.GetDirectoryName(item.output));
                     var prefab=PrefabUtility.SaveAsPrefabAsset(wrapper,item.output);
                     entries.Add(new CityBuildingEntry {BuildingId=item.buildingId,VariantId=item.variantId,DisplayName=item.displayName,
-                        PoolId=item.poolId,PoolIds=item.poolIds ?? Array.Empty<string>(),SourceGuid=item.sourceGuid,Prefab=prefab});
+                        PoolId=item.poolId,PoolIds=item.poolIds ?? Array.Empty<string>(),RecognitionLabels=item.recognitionLabels ?? Array.Empty<string>(),SourceGuid=item.sourceGuid,Prefab=prefab});
                     report.Add(item.buildingId+"/"+item.variantId+" size="+bounds.size+" scale="+scale+" ground="+ground.Count);
                 }
                 finally {UnityEngine.Object.DestroyImmediate(wrapper);}

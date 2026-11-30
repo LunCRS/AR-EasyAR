@@ -25,6 +25,12 @@ namespace CityBuilder.Editor
             assertions = 0; Data(); Images(); FrozenLifecycle(); ServiceInference(); SceneReferences();
             Debug.Log($"[CityRecognitionChecks] PASS: {assertions} assertions. No camera or device test.");
         }
+        // Current classifier regressions do not instantiate the retired result-sign/reveal UI.
+        public static void RunCurrentClassifierChecks()
+        {
+            assertions = 0; Data(); Images(); ServiceInference(); SceneReferences();
+            Debug.Log($"[CityRecognitionChecks] PASS current classifier: {assertions} assertions.");
+        }
         private static void Data()
         {
             var scores = new float[] { .2f, .8f, .8f, .9f, .1f, .1f, .1f, .1f, .1f, .1f };
@@ -71,7 +77,7 @@ namespace CityBuilder.Editor
             var bad = new float[10]; bad[0] = float.NaN;
             Check(!window.Add(Sample(2, 10.1, bad, 2)), "invalid scores rejected");
             Check(!window.Add(Sample(2, 10.1, new float[3], 2)), "wrong result count rejected");
-            Check(CityRecognitionWindow.LabelsMatch(ClassifierPreprocess.Labels(File.ReadAllText("Assets/StreamingAssets/Classifier/labels.txt"))), "exact ten labels");
+            Check(CityRecognitionWindow.LabelsMatch(ClassifierPreprocess.Labels(File.ReadAllText("Assets/StreamingAssets/Classifier/Profiles/legacy10-v1/labels.txt"))), "exact ten labels");
         }
         private static void Images()
         {
@@ -162,8 +168,8 @@ namespace CityBuilder.Editor
                 var recognition = components.OfType<CityRecognitionController>().Single();
                 var bridge = components.OfType<EasyARCityBridge>().Single();
                 Check(recognition.InputSource == components.OfType<HandTrackingService>().Single().InputSource, "shared converted CPU stream");
-                Check(recognition.Classifier.ModelFile == "Classifier/Profiles/companion37-v2/model_unquant.tflite" &&
-                    !recognition.Classifier.RequireCityModel && recognition.Classifier.GridSize == 1, "city companion37 profile configuration");
+                Check(recognition.Classifier.ModelFile == "Classifier/model_unquant.tflite" &&
+                    !recognition.Classifier.RequireCityModel && recognition.Classifier.GridSize == 1, "city jhyx40 profile configuration");
                 Check(recognition.Placement == bridge.Placement && bridge.Recognition == recognition && recognition.ResultSign.Game == bridge.Game, "lock bridge and sign wired");
                 Check(components.OfType<CityBuilderDiagnostics>().Single().Recognition == recognition, "latest Top3 HUD wired");
                 Check(bridge.Game.HintFont && bridge.Game.WorldRoot.parent == bridge.Placement.ContentRoot && bridge.Game.WorldRoot != bridge.Placement.Square, "existing Chinese font and unscaled world");
@@ -179,8 +185,8 @@ namespace CityBuilder.Editor
             {
                 var service = host.AddComponent<ElementClassifierService>(); service.StopAllCoroutines(); service.IntervalSeconds = .15f;
                 var type = typeof(ElementClassifierService);
-                var model = new ElementClassifierModel(File.ReadAllBytes("Assets/StreamingAssets/Classifier/model_unquant.tflite"),
-                    File.ReadAllText("Assets/StreamingAssets/Classifier/labels.txt"));
+                var model = new ElementClassifierModel(File.ReadAllBytes("Assets/StreamingAssets/Classifier/Profiles/legacy10-v1/model_unquant.tflite"),
+                    File.ReadAllText("Assets/StreamingAssets/Classifier/Profiles/legacy10-v1/labels.txt"));
                 type.GetField("model", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(service, model);
                 type.GetField("preview", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(service, new Color32[224 * 224]);
                 var preview = new Texture2D(224, 224, TextureFormat.RGBA32, false);

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using System.Collections;
 using UnityEngine.UI;
 
 namespace CityBuilder
@@ -28,6 +29,14 @@ namespace CityBuilder
         private static readonly string[] BuildCards = { "build_card", "build_card2", "build_card3" };
 
         public void Bind(EasyARCityBridge owner) { bridge = owner; }
+        public void SetCommunityHidden(bool value) { if (safe) safe.parent.gameObject.SetActive(!value); }
+        public void OpenOnlineProfile()
+        {
+            if (!pages) return;
+            if (modeSelection) modeSelection.SetActive(false);
+            if (tutorial) tutorial.SetActive(false);
+            pages.Open("profile");
+        }
 
         private void Start()
         {
@@ -70,7 +79,7 @@ namespace CityBuilder
             var npcLog = TextButton("NPC log", safe, "NPC LOG", new Vector2(1, 1), new Vector2(-160, -255), new Vector2(250, 56), Pink);
             npcLog.onClick.AddListener(() => pages.Open("npc-log"));
             var home = ImageButton("Home", safe, "home", new Vector2(0, 1), new Vector2(80, -85), new Vector2(75, 75));
-            home.onClick.AddListener(() => { bridge.Game.SaveNow(); SceneManager.LoadScene("City_Onboarding"); });
+            home.onClick.AddListener(() => { home.interactable = false; StartCoroutine(ReturnHome()); });
             CityInterfaceArt.Art("mode_track", safe, new Vector2(.5f, 0), new Vector2(0, 95), new Vector2(640, 126));
             buildButton = CityInterfaceArt.Button("build_tab", safe, new Vector2(.5f, 0), new Vector2(-155, 95),
                 new Vector2(290, 85), () => bridge.QuickCollection.SetActive(false));
@@ -95,6 +104,15 @@ namespace CityBuilder
             close.onClick.AddListener(CloseTutorial);
             tutorial.SetActive(false);
             BuildModeSelection();
+        }
+
+        private IEnumerator ReturnHome()
+        {
+            bridge.Interaction?.CancelAll();
+            bridge.Game.UIOverlayOpen = true;
+            bridge.Game.SaveNow();
+            yield return CityCloudSaveService.Instance.Suspend();
+            yield return SceneManager.LoadSceneAsync("City_Onboarding");
         }
 
         private void BuildModeSelection()

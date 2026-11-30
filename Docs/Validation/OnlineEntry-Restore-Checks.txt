@@ -1,0 +1,7 @@
+[CityAccountChecks] PASS: 15 assertions (account/city isolation, cache reset, scoped reset, legacy preservation, DTO, secure session storage).
+[CitySnapshotChecks] PASS: 18 assertions (snapshot round-trip, shape/color/grid, seed, NPC kinds, backpack/FIFO, invalid data and durable upload receipts).
+[CityCloudMetadataChecks] PASS: 15 assertions (Unity null reproduction, legacy migration/backup, acknowledged/pending restart, invalid data preservation).
+[CommunityPlaceChecks] PASS: 19 assertions (place/version resolution, public coordinates, alignment invalidation, QR round-trip and printable marker).
+[CommunityBuildingChecks] PASS: 21 assertions (permissions, copy/seed/color, grid ownership, DTO, durable retries and RPC serialization).
+[CityOnlineEntryChecks] PASS: 27 entry/asset assertions plus account, snapshot, metadata, place and contribution checks. No backend requests or phone build.
+Exiting batchmode successfully now!

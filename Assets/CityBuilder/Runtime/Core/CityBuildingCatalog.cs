@@ -8,6 +8,7 @@ namespace CityBuilder
     {
         public string BuildingId, VariantId, DisplayName, PoolId, SourceGuid;
         public string[] PoolIds = Array.Empty<string>();
+        public string[] RecognitionLabels = Array.Empty<string>();
         public GameObject Prefab;
         public string StableId => BuildingId + "/" + VariantId;
         public bool BelongsToPool(string pool)

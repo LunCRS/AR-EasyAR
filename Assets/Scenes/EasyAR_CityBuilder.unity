@@ -2168,9 +2168,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f016a5b8ca40484d804d93909dafff24, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ModelFile: Classifier/Profiles/companion37-v2/model_unquant.tflite
-  LabelsFile: Classifier/Profiles/companion37-v2/labels.txt
-  ProfileResource: CityBuilderRecognition/companion37
+  ModelFile: Classifier/model_unquant.tflite
+  LabelsFile: Classifier/labels.txt
+  ProfileResource: CityBuilderRecognition/jhyx40
   EnableTextureFeedback: 1
   TextureModelFile: Classifier/wenli.tflite
   TextureLabelsFile: Classifier/wenli_labels.txt
@@ -2210,6 +2210,7 @@ MonoBehaviour:
   OffsetInCells: {x: -6.5, y: 1.7, z: -1.5}
   SizeInCells: {x: 4.2, y: 1.8}
   FaceCameraYaw: 1
+  showEnvironmentSign: 0
 --- !u!114 &2000000104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2237,6 +2238,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UIFont: {fileID: 0}
+  showHud: 1
 --- !u!114 &2000000106
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2295,13 +2297,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3461ea0d6641af94eb22a17a4d17254a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  manifestPath: Classifier/JHYX/models_manifest.json
-  intervalSeconds: 0.75
-  gridSize: 1
-  hitThreshold: 0.35
-  waterHitThreshold: 0.5
-  maxHits: 3
-  stabilityFrames: 2
 --- !u!114 &2000000109
 MonoBehaviour:
   m_ObjectHideFlags: 0

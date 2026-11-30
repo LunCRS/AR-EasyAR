@@ -23,6 +23,7 @@ namespace CityBuilder
         public bool WaitingForReveal { get; private set; }
         public string RevealPrompt { get; private set; } = "";
         public QuickCollectionController QuickCollection { get; private set; }
+        public CommunityPlaceController Community { get; private set; }
 
         private void Awake()
         {
@@ -47,6 +48,12 @@ namespace CityBuilder
             var modeUI = GetComponent<CityModeUI>();
             if (!modeUI) modeUI = gameObject.AddComponent<CityModeUI>();
             modeUI.Bind(this);
+            Community = GetComponent<CommunityPlaceController>();
+            if (!Community) Community = gameObject.AddComponent<CommunityPlaceController>();
+            Community.Bind(this);
+            var online = GetComponent<CityOnlineMenu>();
+            if (!online) online = gameObject.AddComponent<CityOnlineMenu>();
+            online.Bind(this);
         }
         private void OnEnable()
         {
@@ -56,6 +63,14 @@ namespace CityBuilder
         private void OnFrame(InputFrame frame) => lastFrame = Time.unscaledTime;
         private void LateUpdate()
         {
+            if (Community && Community.Active)
+            {
+                Game.Ready = false;
+                Game.WorldRoot.gameObject.SetActive(false);
+                if (Placement.SquareRenderer) Placement.SquareRenderer.enabled = false;
+                runtimeControls?.Refresh();
+                return;
+            }
             var session = Placement ? Placement.Session : null;
             bool ready = !paused && session && session.Assembly != null && session.Assembly.Camera &&
                 Placement.IsPlaced && session.State != ARSession.SessionState.Paused && session.State != ARSession.SessionState.Broken &&

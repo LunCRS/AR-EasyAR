@@ -37,7 +37,8 @@ namespace CityBuilder
         public CityBuilderSettings Settings;
         public bool ConsumerReady { get; set; }
         public bool ClassifierConsumerReady { get; set; }
-        public bool AnyConsumerReady => ConsumerReady || ClassifierConsumerReady;
+        public bool QrConsumerReady { get; set; }
+        public bool AnyConsumerReady => ConsumerReady || ClassifierConsumerReady || QrConsumerReady;
         public bool Available => !paused && Time.unscaledTime - LastFrameTime < .5f && texture;
         public float LastFrameTime { get; private set; } = -100f;
         public string Status { get; private set; } = "Waiting for EasyAR frames";

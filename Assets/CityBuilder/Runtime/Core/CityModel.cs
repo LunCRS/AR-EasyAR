@@ -11,6 +11,9 @@ namespace CityBuilder
         public int Id { get; internal set; }
         public int Definition { get; internal set; }
         public string StableDefinition { get; set; }
+        public bool HasGenerationSeed { get; set; }
+        public int GenerationSeed { get; set; }
+        public int GeneratorVersion { get; set; }
         public Color Color { get; internal set; }
         public bool IsBase { get; internal set; }
         public BuildingLocation Location { get; internal set; }
@@ -99,7 +102,8 @@ namespace CityBuilder
                     Grid = grid,
                     CollectionPosition = record.CollectionPosition,
                     Slot = slot,
-                    PopulationAwarded = record.PopulationAwarded
+                    PopulationAwarded = record.PopulationAwarded,
+                    HasGenerationSeed = record.HasGenerationSeed, GenerationSeed = record.GenerationSeed, GeneratorVersion = record.GeneratorVersion
                 });
             }
             for (int i = 0; i < slots.Length; i++) data.InventorySlots.Add(slots[i]);
@@ -110,7 +114,7 @@ namespace CityBuilder
                         Id = resident.Id,
                         Expression = resident.Expression,
                         ColorIndex = resident.ColorIndex,
-                        Name = resident.Name
+                        Name = resident.Name, Kind = resident.Kind
                     });
             return data;
         }
@@ -141,7 +145,8 @@ namespace CityBuilder
                     Grid = saved.Grid,
                     CollectionPosition = saved.CollectionPosition,
                     Slot = saved.Slot,
-                    PopulationAwarded = saved.PopulationAwarded
+                    PopulationAwarded = saved.PopulationAwarded,
+                    HasGenerationSeed = saved.HasGenerationSeed, GenerationSeed = saved.GenerationSeed, GeneratorVersion = saved.GeneratorVersion
                 };
                 records.Add(record.Id, record);
                 maximumId = Math.Max(maximumId, record.Id);
@@ -196,10 +201,13 @@ namespace CityBuilder
             NotifyChanged();
         }
 
-        public BuildingRecord CollectToInventory(int definition, string stableId, Color color)
+        public BuildingRecord CollectToInventory(int definition, string stableId, Color color, int? generationSeed = null)
         {
             var item = Add(definition, color, BuildingLocation.Collectible);
             item.StableDefinition = stableId;
+            item.HasGenerationSeed = generationSeed.HasValue;
+            item.GenerationSeed = generationSeed.GetValueOrDefault();
+            item.GeneratorVersion = generationSeed.HasValue ? 1 : 0;
             Store(item);
             NotifyChanged();
             return item;

@@ -11,6 +11,7 @@ namespace CityBuilder
         public int Expression { get; }
         public int ColorIndex { get; }
         public string Name { get; }
+        public string Kind { get; internal set; }
         internal ResidentRecord(int id, int expression, int color, string name)
         { Id = id; Expression = expression; ColorIndex = color; Name = string.IsNullOrEmpty(name) ? "Resident " + id : name; }
     }
@@ -61,7 +62,7 @@ namespace CityBuilder
                 string name = string.IsNullOrEmpty(resident.Name) ? NextName() : resident.Name;
                 records.Add(new ResidentRecord(resident.Id > 0 ? resident.Id : records.Count + 1,
                     Math.Max(0, resident.Expression),
-                    Mathf.Clamp(resident.ColorIndex, 0, CityBuilderSettings.BuildingColorCount - 1), name));
+                    Mathf.Clamp(resident.ColorIndex, 0, CityBuilderSettings.BuildingColorCount - 1), name) { Kind = resident.Kind });
             }
         }
 

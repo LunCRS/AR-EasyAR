@@ -48,7 +48,7 @@ namespace IndependentFeatures.Editor
         }
         private static void RealModel()
         {
-            string root = "Assets/StreamingAssets/Classifier/";
+            string root = "Assets/StreamingAssets/Classifier/Profiles/legacy10-v1/";
             var bytes = File.ReadAllBytes(root + "model_unquant.tflite");
             using (var model = new ElementClassifierModel(bytes, File.ReadAllText(root + "labels.txt")))
             {

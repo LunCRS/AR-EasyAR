@@ -34,6 +34,10 @@ namespace CityBuilder.Editor
             if (!root.GetComponent<ARWeatherVFX>()) root.AddComponent<ARWeatherVFX>();
             if (!root.GetComponent<ARWeatherHUD>()) root.AddComponent<ARWeatherHUD>();
             if (!root.GetComponent<JHYXFeatureOverlay>()) root.AddComponent<JHYXFeatureOverlay>();
+            root.GetComponent<CityRecognitionController>().Classifier.ConfigureProfile(IndependentFeatures.Recognition.CompanionProfile.Load());
+            var overlay = new SerializedObject(root.GetComponent<JHYXFeatureOverlay>());
+            overlay.FindProperty("showHud").boolValue = true;
+            overlay.ApplyModifiedPropertiesWithoutUndo();
             Directory.CreateDirectory("Assets/Resources/JHYXWeather");
             const string materialPath = "Assets/Resources/JHYXWeather/WeatherParticles.mat";
             if (!AssetDatabase.LoadAssetAtPath<Material>(materialPath))

@@ -7,7 +7,7 @@ namespace CityBuilder
     public sealed class JHYXFeatureOverlay : MonoBehaviour
     {
         public Font UIFont;
-        [SerializeField] private bool showHud;
+        [SerializeField] private bool showHud = true;
         private struct WeatherChoice
         {
             public WeatherKind kind;

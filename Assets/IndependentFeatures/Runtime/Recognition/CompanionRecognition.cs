@@ -20,7 +20,8 @@ namespace IndependentFeatures.Recognition
         public float intervalSeconds;
         public CompanionLabel[] labels;
         public ClassifierInputRange InputRange => inputRange == 1 ? ClassifierInputRange.ZeroTo255 : ClassifierInputRange.ZeroToOne;
-        public static CompanionProfile Load(string resourceName = "CityBuilderRecognition/companion37")
+        public const string CurrentResource = "CityBuilderRecognition/jhyx40";
+        public static CompanionProfile Load(string resourceName = CurrentResource)
         {
             var asset = Resources.Load<TextAsset>(resourceName);
             if (asset == null) throw new InvalidOperationException("Missing recognition profile: " + resourceName);
@@ -39,13 +40,18 @@ namespace IndependentFeatures.Recognition
                 case "trees": return "树木池";
                 case "track": return "跑道池";
                 case "flowers": return "花池";
-                case "gray-floor": return "灰色地面池";
+                case "gray-floor": return "灰地地毯池";
                 case "utility": return "栏杆管道消防池";
                 case "stone": return "石头池";
                 case "stone-path": return "石头路池";
                 case "water": return "水池";
                 case "indoor-props": return "室内道具池";
                 case "brick": return "砖池";
+                case "vehicles": return "交通工具池";
+                case "sports": return "运动设施池";
+                case "outdoor-props": return "室外设施池";
+                case "storefront": return "室外建筑池";
+                case "stairs": return "台阶池";
                 default: return id;
             }
         }
@@ -66,6 +72,8 @@ namespace IndependentFeatures.Recognition
         public readonly Dictionary<string, float> Pools = new Dictionary<string, float>();
         public readonly List<int> Hits = new List<int>();
         public float[] Scores;
+        public readonly Dictionary<string,float> Labels = new Dictionary<string,float>();
+        public string ProfileId;
     }
 
     // The window owns only immutable model results, never borrowed EasyAR camera buffers.
@@ -77,7 +85,7 @@ namespace IndependentFeatures.Recognition
         {
             if (sample == null || sample.Scores.Count == 0) return;
             foreach (float value in sample.Scores) if (float.IsNaN(value) || float.IsInfinity(value) || value < 0) return;
-            if (samples.Count > 0 && samples[samples.Count - 1].StreamGeneration != sample.StreamGeneration) Clear();
+            if (samples.Count > 0 && (samples[samples.Count - 1].StreamGeneration != sample.StreamGeneration || samples[samples.Count - 1].ProfileId != sample.ProfileId)) Clear();
             if (samples.Count > 0 && (samples[samples.Count-1].FrameId >= sample.FrameId || samples[samples.Count-1].CapturedAt > sample.CapturedAt)) return;
             samples.Add(sample);
             samples.RemoveAll(s => s.CapturedAt < sample.CapturedAt - 2);
@@ -85,11 +93,12 @@ namespace IndependentFeatures.Recognition
         public EnvironmentSnapshot Freeze(double at, CompanionProfile profile, bool available)
         {
             int count = profile != null && profile.labels != null ? profile.labels.Length : 0;
-            var result = new EnvironmentSnapshot { At = at, Scores = new float[count], Status = "过去一秒暂无有效识别，请稍后重试" };
+            var result = new EnvironmentSnapshot { At = at, ProfileId = profile?.id, Scores = new float[count], Status = "过去一秒暂无有效识别，请稍后重试" };
             if (!available) return result;
             ClassifierSample last = null;
             foreach (var sample in samples)
             {
+                if (sample.Scores.Count != count || sample.ProfileId != profile?.id) continue;
                 if (sample.CapturedAt < at - 1 || sample.CapturedAt > at || sample.CompletedAt > at) continue;
                 result.Samples++; last = sample;
                 int n = Math.Min(result.Scores.Length, sample.Scores.Count);
@@ -106,6 +115,7 @@ namespace IndependentFeatures.Recognition
                 var rule = profile.labels[i];
                 if (string.IsNullOrEmpty(rule.pool) || result.Scores[i] < rule.threshold) continue;
                 result.Hits.Add(i);
+                result.Labels[rule.label] = result.Scores[i];
                 if (!result.Pools.TryGetValue(rule.pool, out float score) || score < result.Scores[i])
                     result.Pools[rule.pool] = result.Scores[i];
                 if (result.Hits.Count == 3) break;

@@ -1,3 +1,5 @@
+> 本文为历史阶段记录。当前已更新到 V7 建筑和单模型 40 类，最新规则与验证结果见 [2026-11-30 项目更新](Project-Update-20261130.zh-CN.md)。
+
 # JHYX 检测与天气接入
 
 `Assets/Scenes/EasyAR_CityBuilder.unity` 的 `City Builder - Composition Root` 已启用检测与天气功能。检测使用 EasyAR 已有相机帧和 TFLite 服务；天气使用定位/备用城市、联网实况、粒子效果与屏幕 UI。

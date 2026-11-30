@@ -55,6 +55,7 @@ namespace CityBuilder
         private float lockedCandidateAt = -1f;
         private bool hasLockedCandidate;
         private CitySaveData activeSave;
+        private string activeSavePath;
         private GameObject runtimeScenery;
         private bool scaleSavePending;
         private int nextMoveId;
@@ -66,11 +67,15 @@ namespace CityBuilder
         public Vector3 SlotPosition(int slot) => InventoryCenter + Vector3.right * ((slot - 2) * 1.1f * Settings.CellSize);
 
         private EnvironmentBuildingPool buildingPool;
+        private int collectionSequence, lastDrawSeed;
         private readonly System.Random collectionRandom = new System.Random();
         public bool QuickCollectionActive { get; set; }
         public List<BuildingDraw> DrawBuildings(int count)
         {
-            if (buildingPool == null) buildingPool = new EnvironmentBuildingPool(Settings.BuildingCatalog, Environment.TickCount);
+            lastDrawSeed = CitySnapshotCodec.Seed(Settings.RandomSeed, collectionSequence);
+            collectionSequence = collectionSequence == int.MaxValue ? 0 : collectionSequence + 1;
+            if (buildingPool == null) buildingPool = new EnvironmentBuildingPool(Settings.BuildingCatalog, lastDrawSeed);
+            else buildingPool.BeginBatch(lastDrawSeed);
             var recognition = GetComponent<CityRecognitionController>();
             var result = buildingPool.Draw(recognition ? recognition.CaptureEnvironment() : null, count);
             GenerationStatus = buildingPool.Status;
@@ -93,7 +98,7 @@ namespace CityBuilder
             if (result == null || count <= 0) return;
             var candidates = QuickPrefabCandidates();
             if (candidates.Count == 0) return;
-            var random = new System.Random(Environment.TickCount ^ count ^ result.Count);
+            var random = new System.Random(CitySnapshotCodec.Seed(lastDrawSeed, count ^ result.Count));
             for (int i = 0; i < result.Count; i++)
             {
                 if (IsValidBuildingDefinition(result[i].Definition)) continue;
@@ -106,7 +111,7 @@ namespace CityBuilder
                     Definition = definition,
                     StableId = entry != null ? entry.StableId : "fallback.prefab-" + definition,
                     Pool = entry != null ? (entry.PoolIds != null && entry.PoolIds.Length > 0 ? entry.PoolIds[0] : entry.PoolId) : "fallback",
-                    Color = Settings.ColorFromSeed(random.Next())
+                    Color = Settings.ColorFromSeed(random.Next()), HasGenerationSeed = true, GenerationSeed = random.Next()
                 };
             }
         }
@@ -162,7 +167,7 @@ namespace CityBuilder
                 GenerationStatus = (GenerationStatus ?? "") + "\n" + reason + "：没有已安装建筑模型";
                 return;
             }
-            var random = new System.Random(Environment.TickCount ^ result.Count ^ count);
+            var random = new System.Random(CitySnapshotCodec.Seed(lastDrawSeed, result.Count ^ count ^ 173));
             while (result.Count < count)
             {
                 int index = candidates[random.Next(candidates.Count)];
@@ -178,7 +183,7 @@ namespace CityBuilder
                     Pool = entry != null
                         ? (entry.PoolIds != null && entry.PoolIds.Length > 0 ? entry.PoolIds[0] : entry.PoolId)
                         : "fallback",
-                    Color = Settings.ColorFromSeed(random.Next())
+                    Color = Settings.ColorFromSeed(random.Next()), HasGenerationSeed = true, GenerationSeed = random.Next()
                 });
             }
             GenerationStatus = (GenerationStatus ?? "") + "\n" + reason + "：识别池不足时使用已安装建筑补足";
@@ -186,7 +191,7 @@ namespace CityBuilder
         public void CollectQuick(BuildingDraw draw)
         {
             if (Model == null) return;
-            Model.CollectToInventory(draw.Definition, draw.StableId, draw.Color);
+            Model.CollectToInventory(draw.Definition, draw.StableId, draw.Color, draw.HasGenerationSeed ? (int?)draw.GenerationSeed : null);
         }
         private void Start() => Initialize();
         public void Initialize()
@@ -209,13 +214,20 @@ namespace CityBuilder
             ContentRoot = new GameObject("City Content Root").transform;
             ContentRoot.SetParent(WorldRoot, false);
             ContentRoot.localScale = Vector3.one;
+            activeSavePath = CitySaveStorage.FilePath;
             activeSave = Application.isPlaying ? CitySaveStorage.Load() : null;
+            if (Application.isPlaying && CitySaveStorage.LastLoadError != null)
+            { Diagnostic = CitySaveStorage.LastLoadError; Debug.LogError("[CityBuilder] " + Diagnostic); enabled = false; return; }
+            if (activeSave != null && activeSave.HasCitySeed) Settings.RandomSeed = activeSave.CitySeed;
+            else if (activeSave == null || !activeSave.HasCity) Settings.RandomSeed = BitConverter.ToInt32(Guid.NewGuid().ToByteArray(), 0);
+            collectionSequence = activeSave?.CollectionSequence ?? 0;
             bool restored = false;
             if (activeSave != null && activeSave.HasCity)
             {
                 try
                 {
                     ValidateSaveCompatibility(activeSave);
+                    if (activeSave.CellSize > 0) Settings.CellSize = activeSave.CellSize;
                     Model.RestoreFromSave(activeSave, Settings.ResidentPrefabs == null ? 5 : Settings.ResidentPrefabs.Length,
                         Settings.RandomSeed + 3571);
                     Model.ClearCollectibles();
@@ -224,7 +236,9 @@ namespace CityBuilder
                 }
                 catch (Exception exception)
                 {
-                    Debug.LogWarning("[CityBuilder] City save is invalid; creating a fresh city. " + exception.Message);
+                    Diagnostic = "Save could not be restored; retained without overwriting: " + exception.Message;
+                    Debug.LogError("[CityBuilder] " + Diagnostic);
+                    Model = null; enabled = false; return;
                 }
             }
             if (!restored)
@@ -301,6 +315,7 @@ namespace CityBuilder
             views.Clear(); hints.Clear(); preview = null; inventoryPreview = null;
             overflowMarker = null; storageLabel = null; backpackLabel = null; Residents = null;
             Model = new CityModel(5);
+            collectionSequence = 0; buildingPool = null;
             CreateDefaultCity();
             Model.InitializePopulation(Settings.ResidentPrefabs == null ? 5 : Settings.ResidentPrefabs.Length,
                 Settings.RandomSeed + 3571);
@@ -365,6 +380,7 @@ namespace CityBuilder
 
         private void ValidateSaveCompatibility(CitySaveData data)
         {
+            CitySnapshotCodec.Validate(data);
             if (data.Buildings == null) throw new ArgumentException("City save has no building list.");
             foreach (var building in data.Buildings)
             {
@@ -378,6 +394,13 @@ namespace CityBuilder
                 if (!building.IsBase && (building.Definition < 0 || building.Definition >= Settings.BuildingPrefabs.Length))
                     throw new ArgumentException("City save references a building definition that is not installed.");
             }
+            foreach (var resident in data.Residents)
+                if (!string.IsNullOrEmpty(resident.Kind))
+                {
+                    int type = Array.FindIndex(Settings.ResidentPrefabs ?? Array.Empty<GameObject>(), p => p && p.name == resident.Kind);
+                    if (type < 0) throw new ArgumentException("Missing NPC kind: " + resident.Kind);
+                    resident.Expression = type;
+                }
         }
 
         private void CreateDefaultCity()
@@ -397,7 +420,8 @@ namespace CityBuilder
             for (int i = 1; i < grids.Length; i++)
             {
                 int definition = initial.Count > 0 ? initial[random.Next(initial.Count)] : random.Next(Settings.BuildingPrefabs.Length);
-                Model.AddCity(definition, initial.Count > 0 ? Color.white : Settings.ColorFromSeed(random.Next()), grids[i]);
+                var item = Model.AddCity(definition, initial.Count > 0 ? Color.white : Settings.ColorFromSeed(random.Next()), grids[i]);
+                item.HasGenerationSeed = true; item.GenerationSeed = CitySnapshotCodec.Seed(Settings.RandomSeed, i); item.GeneratorVersion = 1;
             }
         }
 
@@ -418,7 +442,7 @@ namespace CityBuilder
 
         private void SaveCurrent()
         {
-            if (!Application.isPlaying || Model == null) return;
+            if (!Application.isPlaying || Model == null || activeSavePath != CitySaveStorage.FilePath) return;
             if (activeSave == null) activeSave = CitySaveStorage.Load();
             if (Settings.BuildingCatalog)
                 foreach (var record in Model.Records.Values)
@@ -428,6 +452,11 @@ namespace CityBuilder
             exported.TutorialCompleted = activeSave.TutorialCompleted;
             exported.Extensions = activeSave.Extensions;
             exported.BuildingAreaScale = TargetAreaScale;
+            exported.HasCitySeed = true; exported.CitySeed = Settings.RandomSeed;
+            exported.CollectionSequence = collectionSequence; exported.CellSize = Settings.CellSize;
+            foreach (var resident in exported.Residents)
+                if (Settings.ResidentPrefabs != null && resident.Expression >= 0 && resident.Expression < Settings.ResidentPrefabs.Length && Settings.ResidentPrefabs[resident.Expression])
+                    resident.Kind = Settings.ResidentPrefabs[resident.Expression].name;
             Dialogue?.SaveTo(exported);
             activeSave = exported;
             CitySaveStorage.Save(activeSave);
@@ -457,6 +486,7 @@ namespace CityBuilder
                 var draw=draws[positions.Count]; positions.Add(position);
                 var record=Model.AddCollectible(draw.Definition,draw.Color,position);
                 record.StableDefinition=draw.StableId;
+                record.HasGenerationSeed=draw.HasGenerationSeed; record.GenerationSeed=draw.GenerationSeed; record.GeneratorVersion=1;
             }
             // A crowded scene must not silently reduce the requested batch. Keep
             // searching around the capped ring, then use a deterministic slot
@@ -468,6 +498,7 @@ namespace CityBuilder
                 positions.Add(position);
                 var record = Model.AddCollectible(draw.Definition, draw.Color, position);
                 record.StableDefinition = draw.StableId;
+                record.HasGenerationSeed=draw.HasGenerationSeed; record.GenerationSeed=draw.GenerationSeed; record.GeneratorVersion=1;
             }
             GenerationStatus += $"\n本次生成 {positions.Count}/{desired}（仅展开时生成）";
         }

@@ -34,6 +34,7 @@ namespace ARPlacement
 
         public bool IsPlaced { get; private set; }
         public bool CollectionMode { get; set; }
+        public bool CommunityMode { get; set; }
         public int SpaceRevision { get; private set; }
         public const float CollectionMinimumDistance = .5f;
         public const float CollectionMaximumDistance = 1f;
@@ -58,6 +59,23 @@ namespace ARPlacement
                     Vector3.Dot(world - camera.transform.position, camera.transform.forward) <= 0) continue;
                 if (distance >= nearest) continue;
                 nearest = distance; localPoint = point;
+            }
+            return !float.IsPositiveInfinity(nearest);
+        }
+
+        public bool TryCommunityGround(Vector2 viewport, out Vector3 localPoint)
+        {
+            localPoint = default;
+            if (!TrackingReady || !ContentRoot || !CollectionCamera) return false;
+            float nearest = float.PositiveInfinity;
+            foreach (var point in source.HitTestAgainstHorizontalPlane(viewport))
+            {
+                if (!IsFinite(point)) continue;
+                Vector3 world = ContentRoot.TransformPoint(point);
+                float distance = Vector3.Distance(CollectionCamera.transform.position, world);
+                if (!IsFinite(world) || distance < MinimumDistance || distance > MaximumDistance ||
+                    Vector3.Dot(world - CollectionCamera.transform.position, CollectionCamera.transform.forward) <= 0) continue;
+                if (distance < nearest) { nearest = distance; localPoint = point; }
             }
             return !float.IsPositiveInfinity(nearest);
         }
@@ -490,6 +508,7 @@ namespace ARPlacement
 
         public void TogglePlacement()
         {
+            if (CommunityMode) return;
             if (IsPlaced)
             {
                 DebugState.RecordAttempt("手动重新放置：解除当前锁定");
@@ -542,7 +561,7 @@ namespace ARPlacement
 
         private void SetVisible(bool visible)
         {
-            if (CollectionMode) visible = false;
+            if (CollectionMode || CommunityMode) visible = false;
             if (SquareRenderer) SquareRenderer.enabled = visible;
         }
 

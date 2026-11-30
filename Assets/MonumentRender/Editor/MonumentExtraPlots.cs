@@ -76,13 +76,25 @@ namespace MonumentRender.Editor
             "软椅子蓝|果屋 -.37 .52 1.47 1.26 1.47;座 .82 .31 .84 1.42 .76;台 -.36 -.69 1.31 .74 .27",
             "邮箱|柜 -.36 .45 1.20 1.04 1.46;石 -.36 .45 1.22 1.04 .42 1.24;柱 .87 .41 .34 .34 .73;柱 .87 -.09 .34 .34 .67;柱 .87 -.57 .34 .34 .77",
             "黄浅黄饭桌（尚科1楼）|廊 0 .45 2.49 1.14 1.37;台 -.86 -.56 .62 .68 .27;台 0 -.56 .62 .68 .27;台 .86 -.56 .62 .68 .27",
+            "商铺|商街 0 .46 2.32 .91 1.23;座 .74 -.62 .85 .51 .44;花 -.91 -.65 .46 .45 .53",
+            "交通工具|车站 -.15 .38 2.12 .87 .97;亭 .84 -.62 .81 .61 .92;步 -.51 -.65 1.24 .60 .10",
+            "健身器材|吊环 -.43 .38 1.61 .62 1.57;阶 .84 .51 .73 .78 .49;座 .65 -.67 .94 .53 .49",
+            "剪刀|剪门 -.29 .44 1 1 1;屋 .85 -.43 .74 .81 .87;阶 -.28 -.30 .94 .54 .22",
+            "键盘|键厅 0 .37 2.18 1.23 .72;柜 .84 -.71 .52 .40 .83",
+            "旗子|旗楼 -.55 .42 1 1 1;旗楼 .65 -.12 .77 .77 .77;座 -.55 -.67 .87 .42 .47",
+            "救生圈|环门 -.34 .48 1 1 1;池 .74 -.44 .87 1.01 .15;步 -.42 -.55 .68 .95 .10",
+            "路灯|灯街 -.73 .60 1 1 1.68;灯街 .70 -.24 1 1 1.31;座 -.67 -.64 .87 .46 .42",
+            "路牌|指路 -.43 .31 1 1 1;亭 .77 .60 .85 .83 .94;岔 .17 -.57 1.75 .98 .09",
+            "路障|道闸 -.38 .33 1 1 1;屋 .83 .65 .73 .67 .78;柱 .87 -.55 .28 .28 .52",
+            "室内地面指示|导向 0 -.37 1 1 1;廊 -.83 .60 .77 1.04 1.16;门 .65 .69 .88 .49 1.23",
+            "细长草地|草带 -.76 .04 .45 2.36 .53;草带 .64 .24 .52 2.09 .72;桥 -.06 .41 1.37 .54 .52",
         };
 
         // One art-directed hue per button, in BaseLabels then ExtraPlots order.
         private static readonly int[] ThemeHues =
         {
             16, 211, 34, 45, 37, 265, 358, 112, 4,
-            34, 43, 104, 39, 191, 209, 215, 34, 38, 33, 33, 36, 205, 193, 222, 218, 30, 35, 40, 42, 28, 109, 40, 194, 350, 210, 37, 39, 37, 109, 221, 211, 249, 222, 210, 39, 33, 210, 212, 34, 35, 220, 15, 7, 193, 186, 1, 20, 5, 112, 121, 104, 182, 343, 47, 280, 320, 3, 103, 121, 207, 212, 219, 224, 198, 46
+            34, 43, 104, 39, 191, 209, 215, 34, 38, 33, 33, 36, 205, 193, 222, 218, 30, 35, 40, 42, 28, 109, 40, 194, 350, 210, 37, 39, 37, 109, 221, 211, 249, 222, 210, 39, 33, 210, 212, 34, 35, 220, 15, 7, 193, 186, 1, 20, 5, 112, 121, 104, 182, 343, 47, 280, 320, 3, 103, 121, 207, 212, 219, 224, 198, 46, 12, 184, 39, 202, 248, 351, 17, 47, 169, 30, 204, 93
         };
         internal static float ThemeHue(int kind) => ThemeHues[kind];
         internal static string[] Labels => PlotIndex.Labels;
@@ -108,6 +120,50 @@ namespace MonumentRender.Editor
         private static void BuildShape(Transform root, string shape, float x, float z, float w, float d,
             float h, float y, System.Random rng, Material[] m, int index)
         {
+            if (shape == "商街" || shape == "车站")
+            {
+                bool tram = shape == "车站";
+                float lift = tram ? .26f : 0f;
+                Box(root,shape,x,y+lift+h*.5f,z,w,h,d,m[0]);
+                for(int bay=0; bay<4; bay++)
+                {
+                    float bx=x+w*((bay+.5f)/4f-.5f);
+                    Box(root,"Display bay",bx,y+lift+h*.55f,z-d*.5f,w*.20f,h*.47f,.065f,m[3]);
+                    if(!tram)
+                        Part(root,"Scalloped awning",PrimitiveType.Sphere,new Vector3(bx,y+h*.84f,z-d*.53f),
+                            new Vector3(w*.245f,.16f,.45f),m[bay%2+1]);
+                }
+                Part(root,"Vaulted roof",PrimitiveType.Sphere,new Vector3(x,y+lift+h,z),
+                    new Vector3(w*1.04f,.24f,d*1.06f),m[1]);
+                if(tram)
+                    foreach(int axle in new[]{-1,1})
+                        foreach(int side in new[]{-1,1})
+                            Part(root,"Wheel",PrimitiveType.Cylinder,new Vector3(x+axle*w*.32f,y+.21f,z+side*d*.45f),
+                                new Vector3(.43f,.085f,.43f),m[4]).localRotation=Quaternion.Euler(90,0,0);
+                return;
+            }
+            if(shape=="吊环")
+            {
+                foreach(int side in new[]{-1,1})
+                    foreach(int foot in new[]{-1,1})
+                        Rod(root,"A-frame",new Vector3(x+side*w*.5f,y,z+foot*d*.65f),
+                            new Vector3(x+side*w*.47f,y+h,z),.105f,m[0]);
+                Rod(root,"Crossbar",new Vector3(x-w*.52f,y+h,z),new Vector3(x+w*.52f,y+h,z),.12f,m[1]);
+                foreach(int side in new[]{-1,1})
+                {
+                    Vector3 center=new Vector3(x+side*.29f,y+h*.53f,z);
+                    Rod(root,"Hanger",center+Vector3.up*.18f,new Vector3(center.x,y+h,z),.055f,m[4]);
+                    Vector3 point=center+Vector3.up*.18f;
+                    for(int k=1;k<=16;k++)
+                    {
+                        float a=k*Mathf.PI/8;
+                        Vector3 next=center+new Vector3(Mathf.Sin(a),Mathf.Cos(a),0)*.18f;
+                        Rod(root,"Ring",point,next,.052f,m[2]);
+                        point=next;
+                    }
+                }
+                return;
+            }
             Material body = m[index % 3], trim = m[4], dark = m[2], green = m[3];
             float j = Jitter(rng,.045f);
             void B(string name,float dx,float bottom,float dz,float sx,float sy,float sz,Material mat) =>
@@ -117,6 +173,78 @@ namespace MonumentRender.Editor
                     new Vector3(sx,type==PrimitiveType.Cylinder ? sy/2 : sy,sz),mat);
             switch (shape)
             {
+                case "剪门": case "环门":
+                    bool scissors = shape=="剪门";
+                    int loops = scissors ? 2 : 1;
+                    float radius = scissors ? .27f : .62f;
+                    for(int loop=0;loop<loops;loop++)
+                    {
+                        float offset=scissors ? (loop-.5f)*.67f : 0;
+                        Vector3 center=new Vector3(x+offset,y+(scissors?.38f:.79f),z);
+                        for(int k=0;k<24;k++)
+                        {
+                            Vector3 Rim(int n) => center+new Vector3(Mathf.Cos(n*Mathf.PI/12),Mathf.Sin(n*Mathf.PI/12),0)*radius;
+                            Rod(root,"Hoop segment",Rim(k),Rim(k+1),scissors?.13f:.22f,scissors || k%6<4 ? body:trim);
+                        }
+                        if(scissors)
+                            Rod(root,"Crossed blade",center+Vector3.up*.20f,new Vector3(x-offset*1.55f,y+1.73f,z+.07f*loop),.14f,dark);
+                        B("Arch footing",offset,0,0,scissors?.41f:.73f,.23f,.54f,trim);
+                    }
+                    break;
+                case "键厅":
+                    B("Keyboard hall",0,0,0,w,h,d,body);
+                    for(int row=0;row<3;row++)
+                        for(int key=0;key<7;key++)
+                            B("Raised key",(key-3)*w/7.4f,h-.02f,(row-1)*d/3.4f,w/8.4f,.12f,d/4.2f,key==6?trim:dark);
+                    B("Entrance",0,0,-d*.51f,.52f,.49f,.08f,dark);
+                    break;
+                case "旗楼":
+                    Round("Rotunda",PrimitiveType.Cylinder,0,0,0,w,h*.64f,d,body);
+                    Round("Mast",PrimitiveType.Cylinder,0,h*.60f,0,.07f,h*1.44f,.07f,dark);
+                    for(int fold=0;fold<5;fold++)
+                        Part(root,"Pleated banner",PrimitiveType.Cube,new Vector3(x+(.06f+fold*.111f)*w,y+h*(1.74f+.037f*Mathf.Sin(fold)),z+.048f*Mathf.Sin(fold)),
+                            new Vector3(.125f*w,h*.43f,.065f),m[1]).localRotation=Quaternion.Euler(0,24*Mathf.Cos(fold),0);
+                    break;
+                case "灯街":
+                    Round("Lamp plinth",PrimitiveType.Cylinder,0,0,0,.38f,.26f,.38f,trim);
+                    Rod(root,"Lamp shaft",new Vector3(x,y+.19f,z),new Vector3(x,y+h,z),.11f,body);
+                    Rod(root,"Overhanging arm",new Vector3(x,y+h-.06f,z),new Vector3(x+.34f,y+h+.13f,z),.09f,body);
+                    Round("Lantern",PrimitiveType.Sphere,.34f,h-.13f,0,.35f,.29f,.35f,m[1]);
+                    break;
+                case "指路":
+                    Round("Waypost",PrimitiveType.Cylinder,0,0,0,.14f,1.72f,.14f,body);
+                    for(int sign=0;sign<3;sign++)
+                    {
+                        int direction=sign%2==0?1:-1;
+                        B("Fingerboard",direction*.25f,1.39f-sign*.31f,0,.67f,.22f,.14f,m[sign+1]);
+                        Part(root,"Point",PrimitiveType.Cube,new Vector3(x+direction*.57f,y+1.50f-sign*.31f,z),
+                            new Vector3(.156f,.156f,.12f),m[sign+1]).localRotation=Quaternion.Euler(0,0,45);
+                    }
+                    break;
+                case "道闸":
+                    B("Gate mechanism",-.48f,0,0,.42f,.81f,.46f,body);
+                    for(int band=0;band<8;band++)
+                        B("Barrier stripe",-.47f+band*.17f,.62f,.25f,.166f,.16f,.13f,band%2==0?trim:m[1]);
+                    Round("Hinge",PrimitiveType.Sphere,-.47f,.57f,.27f,.26f,.26f,.19f,dark);
+                    break;
+                case "导向":
+                    for(int arrow=0;arrow<3;arrow++)
+                    {
+                        float ax=x+(arrow-1)*.72f;
+                        foreach(int side in new[]{-1,1})
+                            Part(root,"Chevron tile",PrimitiveType.Cube,new Vector3(ax+side*.113f,y+.065f,z),
+                                new Vector3(.12f,.11f,.38f),m[1]).localRotation=Quaternion.Euler(0,-side*38,0);
+                    }
+                    break;
+                case "草带":
+                    Round("Ribbon planter",PrimitiveType.Sphere,0,0,0,w,.29f,d,body);
+                    for(int tuft=0;tuft<9;tuft++)
+                    {
+                        float along=(tuft-4)*d/11;
+                        Part(root,"Lance leaf",PrimitiveType.Sphere,new Vector3(x+.07f*Mathf.Sin(tuft),y+.22f+h*.23f,z+along),
+                            new Vector3(w*.32f,h*(.77f+Jitter(rng,.10f)),.16f),m[tuft%2+2]).localRotation=Quaternion.Euler(16,0,21*Mathf.Cos(tuft));
+                    }
+                    break;
                 case "亭": case "斜亭": case "圆亭": case "灯": case "叶":
                     int posts = shape=="灯" || shape=="叶" ? 1 : 4;
                     for(int p=0;p<posts;p++)

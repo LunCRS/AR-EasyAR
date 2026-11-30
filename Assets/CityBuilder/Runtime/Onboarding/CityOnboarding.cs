@@ -15,14 +15,15 @@ namespace CityBuilder
     {
         public const string PlayerNameKey = "CityBuilder.Onboarding.PlayerName";
         public const string WorldNameKey = "CityBuilder.Onboarding.WorldName";
-        private const string PhoneKey = "CityBuilder.Onboarding.Phone";
-        private const string CompletedKey = "CityBuilder.Onboarding.Completed";
         private const string AssetRoot = "CityOnboarding/";
         private static readonly Color Ink = new Color(.09f, .10f, .18f);
         private RectTransform safeArea;
         private RawImage background;
         private GameObject page;
-        private InputField phone, player, world;
+        private InputField email, password, player, world, slug;
+        private bool busy;
+        private int cityPage;
+        private CityBackendClient Backend => CityBackendClient.Instance;
         private Text error;
         private Text loadingStatus;
         private RectTransform[] loadingCharacters;
@@ -63,6 +64,8 @@ namespace CityBuilder
             background.raycastTarget = false;
             safeArea = NewRect("Safe area", canvasObject.transform, Vector2.zero, Vector2.one);
             RefreshSafeArea();
+            CityCloudSaveService.Instance.Deactivate();
+            CitySaveStorage.UseScope(null, null);
             ShowCover();
         }
 
@@ -107,39 +110,74 @@ namespace CityBuilder
             Picture(page.transform, "character_teal", .27f, .32f, .50f, .51f);
             Picture(page.transform, "character_pink", .47f, .32f, .73f, .59f);
             Picture(page.transform, "character_smile", .70f, .32f, .94f, .51f);
-            ImageButton(page.transform, "start", .23f, .16f, .77f, .255f, ShowRegister);
-            if (PlayerPrefs.GetInt(CompletedKey, 0) == 1)
-                TextButton(page.transform, "Continue to your world", .22f, .09f, .78f, .14f, EnterGame);
+            ImageButton(page.transform, "start", .23f, .16f, .77f, .255f, BeginAccount);
+            TextButton(page.transform, "SIGN IN / SWITCH ACCOUNT", .15f, .09f, .85f, .145f, ShowRegister);
+            error = Label(page.transform, "", .08f, .015f, .92f, .085f, 26, Color.white, TextAnchor.MiddleCenter);
+        }
+
+        private void BeginAccount() { Run(RestoreAccount(), RouteAccount); }
+
+        private IEnumerator RestoreAccount()
+        {
+            yield return Backend.RestoreSession();
+            if (Backend.Error == null && Backend.HasSession) yield return Backend.LoadAccount();
+        }
+
+        private void RouteAccount()
+        {
+            if (!Backend.HasSession) ShowRegister();
+            else if (string.IsNullOrWhiteSpace(Backend.Profile?.display_name)) ShowPlayerName();
+            else if (Backend.Cities.Length == 0) ShowWorldName();
+            else ShowCities();
         }
 
         private void ShowRegister()
         {
-            NewPage("Local registration");
+            NewPage("Email account");
             Back(ShowCover);
-            Picture(page.transform, "register_title", .10f, .72f, .90f, .86f);
-            phone = Field(page.transform, "Phone number (optional)", PlayerPrefs.GetString(PhoneKey, ""), .15f, .55f, .85f, .625f, true);
-            Label(page.transform, "Local setup only — no SMS verification is required.", .12f, .46f, .88f, .53f, 27, Color.white, TextAnchor.MiddleCenter);
-            Label(page.transform, "Continue locally", .25f, .36f, .75f, .405f, 28, Color.white, TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .36f, .245f, .64f, .34f, () => {
-                PlayerPrefs.SetString(PhoneKey, phone.text.Trim());
-                PlayerPrefs.Save();
-                ShowPlayerName();
+            Label(page.transform, "YOUR WILDO ACCOUNT", .10f, .76f, .90f, .84f, 45, Color.white, TextAnchor.MiddleCenter);
+            email = Field(page.transform, "Email", "", .12f, .62f, .88f, .69f, false);
+            email.characterLimit = 254; email.keyboardType = TouchScreenKeyboardType.EmailAddress;
+            password = Field(page.transform, "Password", "", .12f, .51f, .88f, .58f, false);
+            password.characterLimit = 128; password.contentType = InputField.ContentType.Password;
+            error = Label(page.transform, "", .08f, .35f, .92f, .48f, 28, Color.white, TextAnchor.MiddleCenter);
+            TextButton(page.transform, "SIGN IN", .13f, .25f, .48f, .33f, () => Authenticate(false), 36);
+            TextButton(page.transform, "REGISTER", .52f, .25f, .87f, .33f, () => Authenticate(true), 36);
+            Label(page.transform, "New account? Confirm the email in your browser, then return here to sign in.", .10f, .13f, .90f, .22f, 27, Color.white, TextAnchor.MiddleCenter);
+        }
+
+        private void Authenticate(bool register)
+        {
+            string address = email.text.Trim(); string secret = password.text;
+            if (!address.Contains("@") || address.Length > 254 || secret.Length < (register ? 6 : 1))
+            { error.text = register ? "Enter a valid email and a password of at least 6 characters." : "Enter your email and password."; return; }
+            Run(AuthenticateRequest(address, secret, register), () => {
+                password.text = "";
+                if (register) error.text = "Registration submitted. Check your email (including spam), confirm it, then sign in. Test email delivery depends on the backend SMTP setup.";
+                else RouteAccount();
             });
-            Picture(page.transform, "step1", .42f, .10f, .58f, .13f);
+        }
+
+        private IEnumerator AuthenticateRequest(string address, string secret, bool register)
+        {
+            if (register) yield return Backend.SignUp(address, secret);
+            else
+            {
+                yield return Backend.SignIn(address, secret);
+                if (Backend.Error == null) yield return Backend.LoadAccount();
+            }
         }
 
         private void ShowPlayerName()
         {
             NewPage("Player name");
-            Back(ShowRegister);
+            Back(ShowAccountMenu);
             Picture(page.transform, "player_title", .10f, .72f, .90f, .86f);
-            player = Field(page.transform, "Enter your name", PlayerPrefs.GetString(PlayerNameKey, ""), .15f, .53f, .85f, .605f, false);
+            player = Field(page.transform, "Enter your name", Backend.Profile?.display_name ?? "", .15f, .53f, .85f, .605f, false);
+            player.characterLimit = 32;
             error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f, () => {
-                string value = player.text.Trim();
-                if (string.IsNullOrEmpty(value)) { error.text = "Please enter your name."; return; }
-                PlayerPrefs.SetString(PlayerNameKey, value); PlayerPrefs.Save(); ShowWorldName();
-            });
+            ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f,
+                () => Run(Backend.SavePlayerName(player.text), () => { if (Backend.Cities.Length == 0) ShowWorldName(); else ShowCities(); }));
             Picture(page.transform, "characters", .25f, .16f, .75f, .27f);
             Picture(page.transform, "step2", .42f, .10f, .58f, .13f);
         }
@@ -147,20 +185,118 @@ namespace CityBuilder
         private void ShowWorldName()
         {
             NewPage("World name");
-            Back(ShowPlayerName);
+            Back(ShowAccountMenu);
             Picture(page.transform, "world_title", .10f, .72f, .90f, .86f);
-            world = Field(page.transform, "Enter your world name", PlayerPrefs.GetString(WorldNameKey, ""), .15f, .53f, .85f, .605f, false);
-            error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f, () => {
-                string value = world.text.Trim();
-                if (string.IsNullOrEmpty(value)) { error.text = "Please enter a world name."; return; }
-                PlayerPrefs.SetString(WorldNameKey, value); PlayerPrefs.SetInt(CompletedKey, 1); PlayerPrefs.Save(); EnterGame();
-            });
-            Picture(page.transform, "characters", .25f, .16f, .75f, .27f);
+            world = Field(page.transform, "Enter your world name", "", .15f, .57f, .85f, .64f, false);
+            slug = Field(page.transform, "City URL", "city-" + Guid.NewGuid().ToString("N").Substring(0, 12), .15f, .45f, .85f, .52f, false);
+            slug.characterLimit = 80;
+            Label(page.transform, "City URL: lowercase letters, numbers and hyphens", .10f, .39f, .90f, .44f, 25, Color.white, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "", .08f, .28f, .92f, .38f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
+            ImageButton(page.transform, "confirm", .36f, .17f, .64f, .265f,
+                () => Run(Backend.CreateCity(world.text, slug.text), () => { cityPage = 0; ShowCities(); }));
             Picture(page.transform, "step3", .42f, .10f, .58f, .13f);
         }
 
-        private void EnterGame() { ShowTransition(); }
+        private void ShowAccountMenu()
+        {
+            NewPage("Account");
+            Label(page.transform, Backend.Session?.user?.email ?? "Account", .10f, .72f, .90f, .82f, 38, Color.white, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "", .10f, .25f, .90f, .38f, 28, Color.white, TextAnchor.MiddleCenter);
+            TextButton(page.transform, "CONTINUE", .15f, .53f, .85f, .62f, () => Run(Backend.LoadAccount(), RouteAccount), 36);
+            TextButton(page.transform, "SIGN OUT", .15f, .40f, .85f, .49f, () => Run(Backend.SignOut(), ShowRegister), 32);
+        }
+
+        private void ShowCities()
+        {
+            NewPage("My cities");
+            Back(ShowAccountMenu);
+            Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Color.white, TextAnchor.MiddleCenter);
+            TextButton(page.transform, "Edit player name", .12f, .70f, .52f, .76f, ShowPlayerName);
+            TextButton(page.transform, "Refresh", .58f, .70f, .88f, .76f, () => Run(Backend.LoadAccount(), RouteAccount));
+            const int perPage = 5;
+            int pages = Mathf.Max(1, (Backend.Cities.Length + perPage - 1) / perPage);
+            cityPage = Mathf.Clamp(cityPage, 0, pages - 1);
+            for (int i = cityPage * perPage; i < Mathf.Min(Backend.Cities.Length, (cityPage + 1) * perPage); i++)
+            {
+                BackendCity city = Backend.Cities[i];
+                float top = .68f - (i % perPage) * .083f;
+                TextButton(page.transform, city.name + "  /" + city.slug, .10f, top - .07f, .90f, top,
+                    () => { if (!busy) StartCoroutine(OpenCity(city)); }, 34);
+            }
+            error = Label(page.transform, Backend.SessionStorageNotice ?? "", .07f, .19f, .93f, .27f, 26, Color.white, TextAnchor.MiddleCenter);
+            TextButton(page.transform, "+ NEW CITY", .20f, .11f, .80f, .18f, ShowWorldName, 36);
+            if (cityPage > 0) TextButton(page.transform, "Previous", .08f, .035f, .35f, .09f, () => { cityPage--; ShowCities(); });
+            Label(page.transform, (cityPage + 1) + " / " + pages, .38f, .035f, .62f, .09f, 26, Color.white, TextAnchor.MiddleCenter);
+            if (cityPage + 1 < pages) TextButton(page.transform, "Next", .65f, .035f, .92f, .09f, () => { cityPage++; ShowCities(); });
+        }
+
+        private void Run(IEnumerator operation, Action success)
+        {
+            if (!busy) StartCoroutine(RunRequest(operation, success));
+        }
+
+        private IEnumerator RunRequest(IEnumerator operation, Action success)
+        {
+            SetBusy(true);
+            while (CityCloudSaveService.Instance.IsSyncing) yield return null;
+            Backend.UserOperationActive = true;
+            if (error) error.text = "Connecting...";
+            yield return operation;
+            Backend.UserOperationActive = false;
+            SetBusy(false);
+            if (Backend.Error != null) { if (error) error.text = Backend.Error; }
+            else success?.Invoke();
+        }
+
+        private IEnumerator OpenCity(BackendCity city)
+        {
+            SetBusy(true);
+            error.text = "Loading city save...";
+            var cloud = CityCloudSaveService.Instance;
+            yield return cloud.PrepareCity(city);
+            SetBusy(false);
+            if (cloud.Conflict) ShowSaveConflict();
+            else if (cloud.Error != null)
+            {
+                error.text = cloud.Status;
+                if (cloud.CanEnter)
+                    TextButton(page.transform, "CONTINUE WITH LOCAL SAVE", .12f, .265f, .88f, .32f, EnterGame, 28);
+            }
+            else if (cloud.CanEnter) EnterGame();
+        }
+
+        private void ShowSaveConflict()
+        {
+            NewPage("Save conflict");
+            Back(ShowCities);
+            Label(page.transform, "CHOOSE CITY PROGRESS", .08f, .73f, .92f, .83f, 42, Color.white, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "This device and the cloud have different progress. Keep the version you want to continue. A recovery copy will be retained.", .09f, .48f, .91f, .69f, 30, Color.white, TextAnchor.MiddleCenter);
+            TextButton(page.transform, "USE CLOUD PROGRESS", .12f, .34f, .88f, .43f,
+                () => { if (!busy) StartCoroutine(ResolveSave(true)); }, 34);
+            TextButton(page.transform, "KEEP THIS DEVICE'S PROGRESS", .08f, .20f, .92f, .29f,
+                () => { if (!busy) StartCoroutine(ResolveSave(false)); }, 30);
+        }
+
+        private IEnumerator ResolveSave(bool useCloud)
+        {
+            SetBusy(true);
+            yield return CityCloudSaveService.Instance.ResolveConflict(useCloud);
+            SetBusy(false);
+            if (CityCloudSaveService.Instance.Error != null) error.text = CityCloudSaveService.Instance.Error;
+            else EnterGame();
+        }
+
+        private void SetBusy(bool value)
+        {
+            busy = value;
+            if (page) foreach (var selectable in page.GetComponentsInChildren<Selectable>()) selectable.interactable = !value;
+        }
+
+        private void EnterGame()
+        {
+            if (Backend.HasSession && Backend.SelectedCity != null) ShowTransition();
+            else ShowRegister();
+        }
 
         private void ShowTransition()
         {
@@ -177,7 +313,7 @@ namespace CityBuilder
             Label(page.transform, "YOUR WORLD AWAITS", .17f, .71f, .83f, .78f, 44, Color.white, TextAnchor.MiddleCenter);
             Label(page.transform, "Swipe up or tap to enter", .17f, .18f, .83f, .23f, 28, Color.white, TextAnchor.MiddleCenter);
             ImageButton(page.transform, "up_arrow", .35f, .26f, .65f, .43f, BeginLoading);
-            Back(ShowWorldName);
+            Back(ShowCities);
         }
 
         private void BeginLoading()
@@ -316,6 +452,7 @@ namespace CityBuilder
             var rect = NewRect("Text", parent, new Vector2(x1, y1), new Vector2(x2, y2));
             var text = rect.gameObject.AddComponent<Text>(); text.font = font; text.text = value; text.fontSize = size;
             text.color = color; text.alignment = align; text.raycastTarget = false;
+            text.supportRichText = false;
             text.resizeTextForBestFit = true; text.resizeTextMinSize = 16; text.resizeTextMaxSize = size;
             return text;
         }

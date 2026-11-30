@@ -12,7 +12,7 @@ namespace IndependentFeatures.Recognition
     {
         public string ModelFile = "Classifier/model_unquant.tflite";
         public string LabelsFile = "Classifier/labels.txt";
-        public string ProfileResource = "";
+        public string ProfileResource = CompanionProfile.CurrentResource;
         [Header("Optional texture feedback")]
         public bool EnableTextureFeedback = true;
         public string TextureModelFile = "Classifier/wenli.tflite";
@@ -64,7 +64,7 @@ namespace IndependentFeatures.Recognition
         {
             if (profile == null) throw new ArgumentNullException(nameof(profile));
             Profile = profile;
-            ProfileResource = "CityBuilderRecognition/companion37";
+            ProfileResource = profile.id == "jhyx40-v1" ? CompanionProfile.CurrentResource : ProfileResource;
             ModelFile = profile.modelFile;
             LabelsFile = profile.labelsFile;
             GridSize = Mathf.Clamp(profile.gridSize, 1, 3);
