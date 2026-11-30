@@ -144,6 +144,12 @@ namespace CityBuilder
             NewArt("others_creations", new Vector2(.5f, 1), new Vector2(0, -320), new Vector2(780, 64));
             NewArt("community_creation", new Vector2(.5f, .52f), Vector2.zero, new Vector2(650, 730));
             Label("DESIGN PREVIEW", new Vector2(.5f, .52f), new Vector2(0, -405), new Vector2(800, 50), 26, CityInterfaceArt.Teal);
+            NewArt("profile_icon", new Vector2(.5f, 1), new Vector2(-235, -545), new Vector2(170, 170));
+            NewArt("achievement", new Vector2(.5f, 1), new Vector2(235, -545), new Vector2(150, 170));
+            Button("Profile", "PROFILE", new Vector2(.5f, 1), new Vector2(-235, -680), new Vector2(330, 70), Pink,
+                () => Open("profile"));
+            Button("Achievements", "ACHIEVEMENTS", new Vector2(.5f, 1), new Vector2(235, -680), new Vector2(410, 70), Teal,
+                () => Open("progress"));
             Button("Places", "ENTER COMMUNITY PLACE", new Vector2(.5f, 0), new Vector2(0, 190), new Vector2(800, 90), Teal,
                 () => { Close(); bridge.Community.Open(); });
         }

@@ -27,6 +27,8 @@ namespace CityBuilder
         private static Color Pink => CityTheme.Accent;
         private static readonly string[] CollectionCards = { "collection_card1", "collection_card2", "collection_card3" };
         private static readonly string[] BuildCards = { "build_card", "build_card2", "build_card3" };
+        private const string BuildTutorialSeenKey = "CityBuilder.BuildTutorialSeen";
+        private const string LootTutorialSeenKey = "CityBuilder.LootTutorialSeen";
 
         public void Bind(EasyARCityBridge owner) { bridge = owner; }
         public void SetCommunityHidden(bool value) { if (safe) safe.parent.gameObject.SetActive(!value); }
@@ -68,23 +70,29 @@ namespace CityBuilder
             header = Image("Mode title", safe, "build_header", new Vector2(.5f, 1), new Vector2(0, -90), new Vector2(410, 66));
             header.raycastTarget = true;
             header.gameObject.AddComponent<Button>().onClick.AddListener(ShowModeSelection);
+            // The mode title artwork is replaced by the compact mode switcher.
+            // Keep the header object for compatibility, but do not render the
+            // oversized BUILD/LOOT wordmark above the play area.
+            header.gameObject.SetActive(false);
             pages = gameObject.AddComponent<CityPagesUI>();
             pages.Bind(bridge, safe);
-            CityInterfaceArt.Button("profile_icon", safe, new Vector2(1, 1), new Vector2(-85, -85),
-                new Vector2(96, 96), () => pages.Open("profile"));
             var community = TextButton("Community", safe, "COMMUNITY", new Vector2(.5f, 1), new Vector2(-140, -180), new Vector2(250, 60), Ink);
             community.onClick.AddListener(() => pages.Open("community"));
-            CityInterfaceArt.Button("achievement", safe, new Vector2(.5f, 1), new Vector2(140, -180),
-                new Vector2(74, 84), () => pages.Open("progress"));
+            // Community is now opened from the home icon, so the duplicate text
+            // button should not remain on the build screen.
+            community.gameObject.SetActive(false);
             var npcLog = TextButton("NPC log", safe, "NPC LOG", new Vector2(1, 1), new Vector2(-160, -255), new Vector2(250, 56), Pink);
             npcLog.onClick.AddListener(() => pages.Open("npc-log"));
             var home = ImageButton("Home", safe, "home", new Vector2(0, 1), new Vector2(80, -85), new Vector2(75, 75));
-            home.onClick.AddListener(() => { home.interactable = false; StartCoroutine(ReturnHome()); });
-            CityInterfaceArt.Art("mode_track", safe, new Vector2(.5f, 0), new Vector2(0, 95), new Vector2(640, 126));
+            home.onClick.AddListener(() => pages.Open("community"));
+            var modeTrack = CityInterfaceArt.Art("mode_track", safe, new Vector2(.5f, 0), new Vector2(0, 95), new Vector2(640, 126));
+            MoveModeTrackToTop(modeTrack);
             buildButton = CityInterfaceArt.Button("build_tab", safe, new Vector2(.5f, 0), new Vector2(-155, 95),
                 new Vector2(290, 85), () => bridge.QuickCollection.SetActive(false));
             collectionButton = CityInterfaceArt.Button("loot_tab", safe, new Vector2(.5f, 0), new Vector2(155, 95),
                 new Vector2(290, 85), () => bridge.QuickCollection.SetActive(true));
+            MoveModeButtonToTop(buildButton, -155);
+            MoveModeButtonToTop(collectionButton, 155);
             buildTab = buildButton.GetComponent<Image>(); collectionTab = collectionButton.GetComponent<Image>();
             placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(-165, -255), new Vector2(600, 70), 25);
             placementHint.text = "Scan a flat surface, then tap PLACE";
@@ -104,6 +112,24 @@ namespace CityBuilder
             close.onClick.AddListener(CloseTutorial);
             tutorial.SetActive(false);
             BuildModeSelection();
+        }
+
+        private static void MoveModeButtonToTop(Button button, float x)
+        {
+            if (!button) return;
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
+            rect.pivot = new Vector2(.5f, 1f);
+            rect.anchoredPosition = new Vector2(x, -170f);
+        }
+
+        private static void MoveModeTrackToTop(Image track)
+        {
+            if (!track) return;
+            var rect = track.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
+            rect.pivot = new Vector2(.5f, 1f);
+            rect.anchoredPosition = new Vector2(0, -165f);
         }
 
         private IEnumerator ReturnHome()
@@ -204,13 +230,13 @@ namespace CityBuilder
             buildTab.color = collection ? new Color(1, 1, 1, .55f) : Color.white;
             if (tutorial.activeSelf) tutorial.SetActive(false);
             bridge.Game.UIOverlayOpen = false;
-            // The beginner tutorial is shown once per saved game. Re-entering the
-            // build mode after the player has completed it should be immediate.
-            if (!collection && !TutorialWasCompleted()) ShowTutorial(false);
+            // Each mode shows its tutorial only on the first entry.
+            if (!ModeTutorialWasSeen(collection)) ShowTutorial(collection);
         }
 
         private void ShowTutorial(bool collection)
         {
+            MarkModeTutorialSeen(collection);
             tutorialCollection = collection; page = 0; tutorial.SetActive(true);
             bridge.Game.UIOverlayOpen = true; bridge.Interaction?.CancelAll(); ShowPage();
         }
@@ -237,6 +263,18 @@ namespace CityBuilder
         private bool TutorialWasCompleted()
         {
             return bridge && bridge.Game && CitySaveStorage.Load().TutorialCompleted;
+        }
+
+        private bool ModeTutorialWasSeen(bool collection)
+        {
+            if (!collection && TutorialWasCompleted()) return true;
+            return PlayerPrefs.GetInt(collection ? LootTutorialSeenKey : BuildTutorialSeenKey, 0) == 1;
+        }
+
+        private static void MarkModeTutorialSeen(bool collection)
+        {
+            PlayerPrefs.SetInt(collection ? LootTutorialSeenKey : BuildTutorialSeenKey, 1);
+            PlayerPrefs.Save();
         }
 
         private static RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max, Vector2 pos, Vector2 size)
