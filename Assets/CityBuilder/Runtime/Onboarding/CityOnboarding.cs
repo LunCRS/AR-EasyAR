@@ -20,6 +20,7 @@ namespace CityBuilder
         private const string AssetRoot = "CityOnboarding/";
         private const string CoverImageResourcePath = "开始界面/iPhone 17 - 252";
         private static readonly Color Ink = new Color(.09f, .10f, .18f);
+        private RectTransform canvasRoot;
         private RectTransform safeArea;
         private RawImage background;
         private GameObject page;
@@ -51,6 +52,7 @@ namespace CityBuilder
                 new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
             var canvasObject = new GameObject("Onboarding canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false);
+            canvasRoot = canvasObject.GetComponent<RectTransform>();
             var canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 30000;
@@ -95,7 +97,7 @@ namespace CityBuilder
         private void NewPage(string title)
         {
             if (page) { page.SetActive(false); Destroy(page); }
-            page = NewRect(title, safeArea, Vector2.zero, Vector2.one).gameObject;
+            page = NewRect(title, canvasRoot, Vector2.zero, Vector2.one).gameObject;
         }
 
         private void ShowCover()
@@ -156,8 +158,24 @@ namespace CityBuilder
         private void ShowPlayerName()
         {
             NewPage("Player name");
+            var backgroundTexture = Resources.Load<Texture2D>(
+    "命名界面/iPhone 17 - 250"
+);
+
+if (backgroundTexture)
+{
+    var backgroundImage = NewRect(
+        "Figma player-name background",
+        page.transform,
+        Vector2.zero,
+        Vector2.one
+    ).gameObject.AddComponent<RawImage>();
+
+    backgroundImage.texture = backgroundTexture;
+    backgroundImage.color = Color.white;
+    backgroundImage.raycastTarget = false;
+}
             Back(ShowRegister);
-            Picture(page.transform, "player_title", .10f, .72f, .90f, .86f);
             player = Field(page.transform, "Enter your name", PlayerPrefs.GetString(PlayerNameKey, ""), .15f, .53f, .85f, .605f, false);
             error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
             ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f, () => {
@@ -165,15 +183,30 @@ namespace CityBuilder
                 if (string.IsNullOrEmpty(value)) { error.text = "Please enter your name."; return; }
                 PlayerPrefs.SetString(PlayerNameKey, value); PlayerPrefs.Save(); ShowWorldName();
             });
-            Picture(page.transform, "characters", .25f, .16f, .75f, .27f);
-            Picture(page.transform, "step2", .42f, .10f, .58f, .13f);
         }
 
         private void ShowWorldName()
         {
             NewPage("World name");
+            var backgroundTexture = Resources.Load<Texture2D>(
+    "命名世界界面/iPhone 17 - 250"
+);
+
+if (backgroundTexture)
+{
+    var backgroundImage = NewRect(
+        "Figma world-name background",
+        page.transform,
+        Vector2.zero,
+        Vector2.one
+    ).gameObject.AddComponent<RawImage>();
+
+    backgroundImage.texture = backgroundTexture;
+    backgroundImage.color = Color.white;
+    backgroundImage.raycastTarget = false;
+}
             Back(ShowPlayerName);
-            Picture(page.transform, "world_title", .10f, .72f, .90f, .86f);
+    
             world = Field(page.transform, "Enter your world name", PlayerPrefs.GetString(WorldNameKey, ""), .15f, .53f, .85f, .605f, false);
             error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
             ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f, () => {
@@ -181,8 +214,7 @@ namespace CityBuilder
                 if (string.IsNullOrEmpty(value)) { error.text = "Please enter a world name."; return; }
                 PlayerPrefs.SetString(WorldNameKey, value); PlayerPrefs.SetInt(CompletedKey, 1); PlayerPrefs.Save(); EnterGame();
             });
-            Picture(page.transform, "characters", .25f, .16f, .75f, .27f);
-            Picture(page.transform, "step3", .42f, .10f, .58f, .13f);
+         
         }
 
         private void EnterGame() { ShowTransition(); }
@@ -190,15 +222,30 @@ namespace CityBuilder
         private void ShowTransition()
         {
             loading = false;
-            SetBackground("transition_background");
+            
             NewPage("Journey to the real world");
+            var backgroundTexture = Resources.Load<Texture2D>(
+    "到真实世界的界面/iPhone 17 - 250"
+);
+
+if (backgroundTexture)
+{
+    var backgroundImage = NewRect(
+        "Figma transition background",
+        page.transform,
+        Vector2.zero,
+        Vector2.one
+    ).gameObject.AddComponent<RawImage>();
+
+    backgroundImage.texture = backgroundTexture;
+    backgroundImage.color = Color.white;
+    backgroundImage.raycastTarget = false;
+}
             var swipeArea = NewRect("Swipe up", page.transform, Vector2.zero, Vector2.one);
             var hitArea = swipeArea.gameObject.AddComponent<Image>();
             hitArea.color = new Color(0, 0, 0, 0); hitArea.raycastTarget = true;
             swipeArea.gameObject.AddComponent<CityTransitionSwipe>().OnSwipeUp = BeginLoading;
-            var left = Picture(page.transform, "tunnel_left", 0f, .02f, .22f, .98f);
-            var right = Picture(page.transform, "tunnel_right", .78f, .02f, 1f, .98f);
-            left.preserveAspect = false; right.preserveAspect = false;
+            
             Label(page.transform, "YOUR WORLD AWAITS", .17f, .71f, .83f, .78f, 44, Color.white, TextAnchor.MiddleCenter);
             Label(page.transform, "Swipe up or tap to enter", .17f, .18f, .83f, .23f, 28, Color.white, TextAnchor.MiddleCenter);
             ImageButton(page.transform, "up_arrow", .35f, .26f, .65f, .43f, BeginLoading);

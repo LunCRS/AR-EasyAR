@@ -8,15 +8,21 @@ namespace CityBuilder
     public sealed partial class CityPagesUI : MonoBehaviour
     {
         private EasyARCityBridge bridge;
-        private RectTransform safe, page;
+        private RectTransform safe, fullScreenParent, page;
         private InputField player, world;
         public bool IsOpen => page;
         private string pageKind;
+        private bool returnToCommunity;
         private static readonly Color Ink = new Color(.08f, .12f, .19f);
         private static readonly Color Pink = new Color(.99f, .22f, .37f);
         private static readonly Color Teal = new Color(.28f, .78f, .73f);
 
-        public void Bind(EasyARCityBridge owner, RectTransform parent) { bridge = owner; safe = parent; }
+        public void Bind(EasyARCityBridge owner, RectTransform parent, RectTransform fullScreen = null)
+        {
+            bridge = owner;
+            safe = parent;
+            fullScreenParent = fullScreen ? fullScreen : parent;
+        }
 
         public void Open(string kind)
         {
@@ -27,11 +33,27 @@ namespace CityBuilder
             pageKind = kind;
             bridge.Interaction?.CancelAll();
             bridge.Game.UIOverlayOpen = true;
-            page = Rect("Page " + kind, safe, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            // The Figma community export is artwork meant to reach under the system
+            // insets.  Other functional pages retain safe-area layout.
+            var parent = kind == "community" ? fullScreenParent : safe;
+            page = Rect("Page " + kind, parent, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             page.offsetMin = page.offsetMax = Vector2.zero;
             page.SetAsLastSibling();
-            page.gameObject.AddComponent<Image>().color = new Color(.09f, .12f, .18f, 1f);
-            Button("Back", "<  BACK", new Vector2(0, 1), new Vector2(130, -80), new Vector2(200, 64), Teal, Close);
+            bool figmaCommunity = kind == "community" && Resources.Load<Texture2D>("社区界面/iPhone 17 - 250");
+            if (figmaCommunity)
+            {
+                var background = page.gameObject.AddComponent<RawImage>();
+                background.texture = Resources.Load<Texture2D>("社区界面/iPhone 17 - 250");
+                background.color = Color.white;
+                background.raycastTarget = false;
+
+                BuildCommunityNavigation();
+            }
+            else
+            {
+                page.gameObject.AddComponent<Image>().color = new Color(.09f, .12f, .18f, 1f);
+                Button("Back", "<  BACK", new Vector2(0, 1), new Vector2(130, -80), new Vector2(200, 64), Teal, Close);
+            }
             if (kind == "profile") BuildProfile();
             else if (kind == "inventory") BuildInventory();
             else if (kind == "community") BuildCommunity();
@@ -41,11 +63,54 @@ namespace CityBuilder
 
         private void Close()
         {
+            bool restoreCommunity = returnToCommunity && pageKind != "community";
             if (page) { page.gameObject.SetActive(false); BuildingFeedbackGeometry.Dispose(page.gameObject); }
             page = null;
             ReleaseInventoryPreviews();
             inventoryRevision = null;
+            if (restoreCommunity)
+            {
+                returnToCommunity = false;
+                Open("community");
+                return;
+            }
             if (bridge && bridge.Game) bridge.Game.UIOverlayOpen = false;
+        }
+
+        // Used by the persistent Home control in the gameplay navigation bar.
+        // It returns to the AR/game view without restarting the onboarding scene.
+        public void ReturnToGameView() => Close();
+
+        private void OpenFromCommunity(string kind)
+        {
+            returnToCommunity = true;
+            Open(kind);
+        }
+
+        private void BuildCommunityNavigation()
+        {
+            // The Figma export supplies the artwork; live buttons preserve the
+            // Community, Achievement, and Profile feature links.
+            var back = Rect("Back", page, new Vector2(0, 1), new Vector2(0, 1), new Vector2(105, -125), new Vector2(110, 110));
+            var backImage = back.gameObject.AddComponent<Image>();
+            backImage.color = Color.clear;
+            var backButton = back.gameObject.AddComponent<Button>();
+            backButton.targetGraphic = backImage;
+            backButton.onClick.AddListener(Close);
+            Label("<", new Vector2(.5f, .5f), Vector2.zero, new Vector2(100, 110), 105, Ink, back);
+
+            CommunityIconButton("world_icon", new Vector2(-180, -125), () => { });
+            var communityUnderline = Rect("Community selected", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(-180, -202), new Vector2(92, 9));
+            var underlineImage = communityUnderline.gameObject.AddComponent<Image>();
+            underlineImage.color = Ink;
+            underlineImage.raycastTarget = false;
+            CommunityIconButton("achievement", new Vector2(0, -125), () => OpenFromCommunity("progress"));
+            CommunityIconButton("profile_icon", new Vector2(180, -125), () => OpenFromCommunity("profile"));
+        }
+
+        private void CommunityIconButton(string asset, Vector2 position, UnityEngine.Events.UnityAction action)
+        {
+            CityInterfaceArt.Button(asset, page, new Vector2(.5f, 1), position, new Vector2(92, 92), action);
         }
 
         private void BuildProfile()
@@ -71,6 +136,8 @@ namespace CityBuilder
 
         private void BuildCommunity()
         {
+            // When the Figma export is present, it is the complete page artwork.
+            if (Resources.Load<Texture2D>("社区界面/iPhone 17 - 250")) return;
             Label("COMMUNITY", new Vector2(.5f, 1), new Vector2(0, -175), new Vector2(800, 80), 58, Color.white);
             NewArt("others_creations", new Vector2(.5f, 1), new Vector2(0, -320), new Vector2(780, 64));
             NewArt("community_creation", new Vector2(.5f, .52f), Vector2.zero, new Vector2(650, 730));

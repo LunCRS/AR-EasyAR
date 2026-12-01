@@ -122,3 +122,1612 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &285126512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 285126515}
+  - component: {fileID: 285126514}
+  - component: {fileID: 285126513}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &285126513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285126512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
+  m_InputActionsPerSecond: 10
+  m_RepeatDelay: 0.5
+  m_ForceModuleActive: 0
+--- !u!114 &285126514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285126512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &285126515
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 285126512}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &378667281
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 378667285}
+  - component: {fileID: 378667284}
+  - component: {fileID: 378667283}
+  - component: {fileID: 378667282}
+  m_Layer: 0
+  m_Name: Canvas 51758666
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &378667282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378667281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &378667283
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378667281}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 23
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!114 &378667284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378667281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb50b5b4038022744b7d09fe41d03007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ProjectImporter:
+    monoBeh: {fileID: 378667284}
+  Settings:
+    monoBeh: {fileID: 378667284}
+    MainSettings:
+      monoBeh: {fileID: 378667284}
+      importMode: 0
+      zipArchivePath: 
+      uiFramework: 0
+      positioningMode: 0
+      pivotType: 4
+      goLayer: 5
+      useDuplicateFinder: 1
+      useLayoutUpdater: 0
+      destroySyncHelpersAfterImport: 0
+      rawImport: 0
+      https: 1
+      figmaEnvironment: 0
+      gameObjectNameMaxLength: 32
+      textObjectNameMaxLength: 16
+      windowMode: 0
+      drawLayoutGrids: 0
+      projectUrl: https://www.figma.com/design/4VUPNHyU5N7fauV9vXvYV2/Untitled?node-id=0-1&t=1CK5hmYZEuTzYLv3-1
+      projectId: 4VUPNHyU5N7fauV9vXvYV2
+    UITK_Settings:
+      monoBeh: {fileID: 378667284}
+      uitkOutputPath: Assets/UITK Output
+    ImageSpritesSettings:
+      monoBeh: {fileID: 378667284}
+      ProceduralCondition: 3
+      SvgCondition: 3
+      imageComponent: 0
+      DownloadOptions: 5
+      redownloadSprites: 0
+      spritesPath: Assets/Sprites
+      imageFormat: 0
+      imageScale: 4
+      maxSpriteSize: 4096
+      preserveRatioMode: 0
+      pixelsPerUnit: 100
+      useImageLinearMaterial: 1
+    TextureImporterSettings:
+      monoBeh: {fileID: 378667284}
+      crunchedCompression: 0
+      compressionQuality: 100
+      isReadable: 1
+      mipmapEnabled: 0
+      textureType: 8
+      textureCompression: 0
+      spriteImportMode: 1
+    ShadowSettings:
+      monoBeh: {fileID: 378667284}
+      shadowComponent: 0
+    EffectSettings:
+      monoBeh: {fileID: 378667284}
+      blurComponent: 0
+      visualEffectComponent: 0
+    ButtonSettings:
+      monoBeh: {fileID: 378667284}
+      buttonComponent: 0
+      UnityButtonSettings:
+        normalColor: {r: 1, g: 1, b: 1, a: 1}
+        highlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        pressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+        selectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+        disabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+        colorMultiplier: 1
+        fadeDuration: 0.1
+      TransitionType: 0
+    LocalizationSettings:
+      monoBeh: {fileID: 378667284}
+      locComponent: 0
+      LocKeyCaseType: 0
+      currentFigmaLayoutCulture: en-US
+      locKeyMaxLenght: 24
+      localizator: {fileID: 0}
+      locFolderPath: Assets/Resources/Localizations
+      locFileName: Localization.csv
+      csvSeparator: 59
+    ScriptGeneratorSettings:
+      monoBeh: {fileID: 378667284}
+      serializationMode: 0
+      namespace: MyNamespace
+      baseClass: MonoBehaviour
+      outputPath: Assets/GeneratedScripts
+      fieldNameMaxLenght: 16
+      methodNameMaxLenght: 16
+      classNameMaxLenght: 16
+    NovaSettings:
+      monoBeh: {fileID: 378667284}
+      InputTexture: {fileID: 0}
+    JoshPuiSettings:
+      monoBeh: {fileID: 378667284}
+      type: 0
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+      maskable: 1
+      falloffDistance: 1
+    MPUIKitSettings:
+      monoBeh: {fileID: 378667284}
+      type: 0
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+      maskable: 1
+      falloffDistance: 0.5
+    FlexibleImageSettings:
+      monoBeh: {fileID: 378667284}
+      type: 0
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+      maskable: 1
+      featherMode: 2
+      softness: 1
+      meshSubdivisions: 3
+    DttPuiSettings:
+      monoBeh: {fileID: 378667284}
+      type: 0
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+      maskable: 1
+      falloffDistance: 1
+    SvgImageSettings:
+      monoBeh: {fileID: 378667284}
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+    SVGImporterSettings:
+      monoBeh: {fileID: 378667284}
+      gradientResolution: 64
+      customPivot: {x: 0.5, y: 0.5}
+      generatePhysicsShape: 0
+      stepDistance: 1
+      samplingSteps: 3
+      advancedMode: 1
+      maxCordDeviationEnabled: 0
+      maxCordDeviation: 1
+      maxTangentAngleEnabled: 0
+      maxTangentAngle: 5
+    UnityImageSettings:
+      monoBeh: {fileID: 378667284}
+      type: 0
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+      maskable: 1
+    RawImageSettings:
+      monoBeh: {fileID: 378667284}
+      type: 0
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+      maskable: 1
+    Shapes2DSettings:
+      monoBeh: {fileID: 378667284}
+      type: 0
+      raycastTarget: 1
+      preserveAspect: 1
+      raycastPadding: {x: 0, y: 0, z: 0, w: 0}
+      maskable: 1
+    SpriteRendererSettings:
+      monoBeh: {fileID: 378667284}
+      flipX: 0
+      flipY: 0
+      maskInteraction: 0
+      sortPoint: 0
+      sortingLayer: Default
+      nextOrderStep: 10
+    TextMeshSettings:
+      monoBeh: {fileID: 378667284}
+      autoSize: 1
+      overrideTags: 0
+      wrapping: 1
+      orthographicMode: 1
+      richText: 1
+      raycastTarget: 0
+      parseEscapeCharacters: 1
+      visibleDescender: 1
+      kerning: 1
+      extraPadding: 0
+      overflow: 0
+      horizontalMapping: 0
+      verticalMapping: 0
+      geometrySorting: 0
+      shader: {fileID: 0}
+    TextFontsSettings:
+      monoBeh: {fileID: 378667284}
+      textComponent: 0
+      lineHeightMode: 0
+    UnityTextSettings:
+      monoBeh: {fileID: 378667284}
+      bestFit: 1
+      fontLineSpacing: 1
+      horizontalWrapMode: 0
+      verticalWrapMode: 0
+    UitkTextSettings:
+      monoBeh: {fileID: 378667284}
+      whiteSpace: 0
+      textOverflow: 0
+      languageDirection: 0
+      autoSize: 1
+      focusable: 0
+      enableRichText: 1
+      emojiFallbackSupport: 1
+      parseEscapeSequences: 0
+      selectable: 0
+      doubleClickSelectsWord: 1
+      tripleClickSelectsLine: 1
+      displayTooltipWhenElided: 1
+    UniTextSettings:
+      monoBeh: {fileID: 378667284}
+      autoSize: 1
+      wordWrap: 1
+      raycastTarget: 0
+    PrefabSettings:
+      monoBeh: {fileID: 378667284}
+      prefabsPath: Assets/Prefabs
+      textPrefabNameType: 0
+  Events:
+    monoBeh: {fileID: 378667284}
+    OnProjectDownloadFail:
+      m_PersistentCalls:
+        m_Calls: []
+    OnProjectDownloadStart:
+      m_PersistentCalls:
+        m_Calls: []
+    OnProjectDownloaded:
+      m_PersistentCalls:
+        m_Calls: []
+    OnImportStart:
+      m_PersistentCalls:
+        m_Calls: []
+    OnImportComplete:
+      m_PersistentCalls:
+        m_Calls: []
+    OnImportFail:
+      m_PersistentCalls:
+        m_Calls: []
+    OnObjectInstantiate:
+      m_PersistentCalls:
+        m_Calls: []
+    OnAddComponent:
+      m_PersistentCalls:
+        m_Calls: []
+  PrefabCreator:
+    monoBeh: {fileID: 378667284}
+    _pstructs: []
+    _syncHelpers: []
+  SnapshotSettings:
+    monoBeh: {fileID: 378667284}
+    RootFrame: {fileID: 0}
+    SelectedBaseline: (no baselines)
+    FigmaResponseLogPath: 
+  RequestSender:
+    monoBeh: {fileID: 378667284}
+    pbarBytes: 0
+  AssetTools:
+    monoBeh: {fileID: 378667284}
+    needShowRateMe: 0
+  CurrentProject:
+    monoBeh: {fileID: 378667284}
+    localPrefabs: []
+    projectName: Untitled
+  InspectorDrawer:
+    monoBeh: {fileID: 378667284}
+    _document:
+      id: 0:0
+      name: Document
+      type: 1
+      selected: 0
+      childs:
+      - rid: 8031519055194095691
+  EditorEventHandlers:
+    monoBeh: {fileID: 378667284}
+  EditorDelegateHolder:
+    monoBeh: {fileID: 378667284}
+  CanvasDrawer:
+    monoBeh: {fileID: 378667284}
+    ImageDrawer:
+      monoBeh: {fileID: 378667284}
+      UnityImageDrawer:
+        monoBeh: {fileID: 378667284}
+      SpriteRendererDrawer:
+        monoBeh: {fileID: 378667284}
+    TextDrawer:
+      monoBeh: {fileID: 378667284}
+      UnityTextDrawer:
+        monoBeh: {fileID: 378667284}
+      TextMeshDrawer:
+        monoBeh: {fileID: 378667284}
+      UniTextDrawer:
+        monoBeh: {fileID: 378667284}
+    AutoLayoutDrawer:
+      monoBeh: {fileID: 378667284}
+      GridLayoutDrawer:
+        monoBeh: {fileID: 378667284}
+      VertLayoutDrawer:
+        monoBeh: {fileID: 378667284}
+      HorLayoutDrawer:
+        monoBeh: {fileID: 378667284}
+      LayoutElementDrawer:
+        monoBeh: {fileID: 378667284}
+    ContentSizeFitterDrawer:
+      monoBeh: {fileID: 378667284}
+    AspectRatioFitterDrawer:
+      monoBeh: {fileID: 378667284}
+    MaskDrawer:
+      monoBeh: {fileID: 378667284}
+    ToggleDrawer:
+      monoBeh: {fileID: 378667284}
+    ButtonDrawer:
+      monoBeh: {fileID: 378667284}
+      UnityButtonDrawer:
+        monoBeh: {fileID: 378667284}
+    ScriptGenerator:
+      monoBeh: {fileID: 378667284}
+    InputFieldDrawer:
+      monoBeh: {fileID: 378667284}
+    ScrollViewDrawer:
+      monoBeh: {fileID: 378667284}
+    LocalizationDrawer:
+      monoBeh: {fileID: 378667284}
+      DALocalizatorDrawer:
+        monoBeh: {fileID: 378667284}
+    ShadowDrawer:
+      monoBeh: {fileID: 378667284}
+    UIFXEffectsDrawer:
+      monoBeh: {fileID: 378667284}
+    CanvasGroupDrawer:
+      monoBeh: {fileID: 378667284}
+    LayoutGridDrawer:
+      monoBeh: {fileID: 378667284}
+    GameObjectDrawer:
+      monoBeh: {fileID: 378667284}
+  ProjectCacher:
+    monoBeh: {fileID: 378667284}
+  ProjectDownloader:
+    monoBeh: {fileID: 378667284}
+  ScriptGenerator:
+    monoBeh: {fileID: 378667284}
+  FolderCreator:
+    monoBeh: {fileID: 378667284}
+  HashGenerator:
+    monoBeh: {fileID: 378667284}
+  NameHumanizer:
+    monoBeh: {fileID: 378667284}
+  FontDownloader:
+    monoBeh: {fileID: 378667284}
+    TmpDownloader:
+      monoBeh: {fileID: 378667284}
+      atlasConfig:
+        m_Keys: 010000004000000000010000000000200000000400000008
+        m_Values:
+        - samplingPointSize: 90
+          atlasPadding: 5
+          renderMode: 4165
+          atlasWidth: 1024
+          atlasHeight: 1024
+          populationMode: 1
+        - samplingPointSize: 90
+          atlasPadding: 5
+          renderMode: 4165
+          atlasWidth: 1024
+          atlasHeight: 1024
+          populationMode: 1
+        - samplingPointSize: 90
+          atlasPadding: 5
+          renderMode: 4165
+          atlasWidth: 1024
+          atlasHeight: 1024
+          populationMode: 1
+        - samplingPointSize: 90
+          atlasPadding: 5
+          renderMode: 4165
+          atlasWidth: 2048
+          atlasHeight: 2048
+          populationMode: 1
+        - samplingPointSize: 90
+          atlasPadding: 5
+          renderMode: 4165
+          atlasWidth: 4096
+          atlasHeight: 4096
+          populationMode: 1
+        - samplingPointSize: 90
+          atlasPadding: 5
+          renderMode: 4165
+          atlasWidth: 4096
+          atlasHeight: 4096
+          populationMode: 1
+        rowCount: 1
+      enableMultiAtlasSupport: 1
+      unityTmpFonts:
+        missing: []
+        existing: []
+    TtfDownloader:
+      monoBeh: {fileID: 378667284}
+    GFontsApi:
+      monoBeh: {fileID: 378667284}
+      FontSubsets: 939524097
+    UitkFontAssetCreator:
+      monoBeh: {fileID: 378667284}
+    UniTextFontCreator:
+      monoBeh: {fileID: 378667284}
+  FontLoader:
+    monoBeh: {fileID: 378667284}
+    ttfFontsPath: Assets/Fonts/Ttf
+    tmpFontsPath: Assets/Fonts/Sdf
+    uitkFontAssetsPath: Assets/Fonts/UITK
+    TtfFonts: []
+    UitkFontAssets: []
+    TmpFonts: []
+    uniTextFontsPath: Assets/Fonts/UniText
+  GraphicHelpers:
+    monoBeh: {fileID: 378667284}
+  TagSetter:
+    monoBeh: {fileID: 378667284}
+  NameSetter:
+    monoBeh: {fileID: 378667284}
+  SyncHelpers:
+    monoBeh: {fileID: 378667284}
+  TransformSetter:
+    monoBeh: {fileID: 378667284}
+  LayoutUpdateDataCreator:
+    monoBeh: {fileID: 378667284}
+  ImageTypeSetter:
+    monoBeh: {fileID: 378667284}
+  SpriteProcessor:
+    monoBeh: {fileID: 378667284}
+  SpriteGenerator:
+    monoBeh: {fileID: 378667284}
+  SpriteColorizer:
+    monoBeh: {fileID: 378667284}
+  SpritePathSetter:
+    monoBeh: {fileID: 378667284}
+  SpriteDownloader:
+    monoBeh: {fileID: 378667284}
+  SpriteSlicer:
+    monoBeh: {fileID: 378667284}
+  SpriteDuplicateRemover:
+    monoBeh: {fileID: 378667284}
+  guid: 51758666
+  AuthSettings:
+    clientId: LaB1ONuPoY7QCdfshDbQbT
+    clientSecret: E9PblceydtAyE7Onhg5FHLmnvingDp
+    redirectUri: http://localhost:1923/
+    scopes: 7
+    sessionsPrefsKey: FigmaSessions
+    sessionsLimit: 10
+  Authorizer:
+    monoBeh: {fileID: 378667284}
+    _selectedTableIndex: 0
+    _options:
+    - m_Text: Bastian Ca | bastianca513@gmail.com
+      m_Image: {fileID: 1156362138}
+      m_Tooltip: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 8031519055194095691
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 0:1
+        name: Page 1
+        type: 2
+        selected: 0
+        childs:
+        - rid: 8031519055194095692
+        - rid: 8031519055194095693
+        - rid: 8031519055194095694
+        - rid: 8031519055194095695
+        - rid: 8031519055194095696
+        - rid: 8031519055194095697
+        - rid: 8031519055194095698
+        - rid: 8031519055194095699
+        - rid: 8031519055194095700
+        - rid: 8031519055194095701
+        - rid: 8031519055194095702
+        - rid: 8031519055194095703
+        - rid: 8031519055194095704
+        - rid: 8031519055194095705
+        - rid: 8031519055194095706
+        - rid: 8031519055194095707
+        - rid: 8031519055194095708
+        - rid: 8031519055194095709
+        - rid: 8031519055194095710
+        - rid: 8031519055194095711
+        - rid: 8031519055194095712
+        - rid: 8031519055194095713
+        - rid: 8031519055194095714
+        - rid: 8031519055194095715
+        - rid: 8031519055194095716
+        - rid: 8031519055194095717
+        - rid: 8031519055194095718
+        - rid: 8031519055194095719
+        - rid: 8031519055194095720
+        - rid: 8031519055194095721
+        - rid: 8031519055194095722
+        - rid: 8031519055194095723
+        - rid: 8031519055194095724
+        - rid: 8031519055194095725
+        - rid: 8031519055194095726
+        - rid: 8031519055194095727
+        - rid: 8031519055194095728
+        - rid: 8031519055194095729
+        - rid: 8031519055194095730
+        - rid: 8031519055194095731
+        - rid: 8031519055194095732
+        - rid: 8031519055194095733
+        - rid: 8031519055194095734
+        - rid: 8031519055194095735
+        - rid: 8031519055194095736
+        - rid: 8031519055194095737
+        - rid: 8031519055194095738
+        - rid: 8031519055194095739
+        - rid: 8031519055194095740
+        - rid: 8031519055194095741
+        - rid: 8031519055194095742
+        - rid: 8031519055194095743
+        - rid: 8031519055194095744
+        - rid: 8031519055194095745
+        - rid: 8031519055194095746
+        - rid: 8031519055194095747
+        - rid: 8031519055194095748
+        - rid: 8031519055194095749
+        - rid: 8031519055194095750
+        - rid: 8031519055194095751
+        - rid: 8031519055194095752
+        - rid: 8031519055194095753
+        - rid: 8031519055194095754
+        - rid: 8031519055194095755
+        - rid: 8031519055194095756
+        - rid: 8031519055194095757
+        - rid: 8031519055194095758
+        - rid: 8031519055194095759
+        - rid: 8031519055194095760
+        - rid: 8031519055194095761
+        - rid: 8031519055194095762
+        - rid: 8031519055194095763
+        - rid: 8031519055194095764
+        - rid: 8031519055194095765
+    - rid: 8031519055194095692
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:390
+        name: iPhone 17 - 203
+        type: 3
+        selected: 1
+        childs: []
+    - rid: 8031519055194095693
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:447
+        name: iPhone 17 - 204
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095694
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:515
+        name: iPhone 17 - 205
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095695
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:585
+        name: iPhone 17 - 206
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095696
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:638
+        name: iPhone 17 - 212
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095697
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:663
+        name: iPhone 17 - 213
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095698
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:698
+        name: iPhone 17 - 214
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095699
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:740
+        name: iPhone 17 - 215
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095700
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:793
+        name: iPhone 17 - 216
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095701
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:848
+        name: iPhone 17 - 217
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095702
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:907
+        name: iPhone 17 - 218
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095703
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:954
+        name: iPhone 17 - 219
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095704
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1010
+        name: iPhone 17 - 223
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095705
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1058
+        name: iPhone 17 - 224
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095706
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1097
+        name: iPhone 17 - 225
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095707
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1135
+        name: iPhone 17 - 226
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095708
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1196
+        name: iPhone 17 - 227
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095709
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1253
+        name: iPhone 17 - 242
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095710
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1259
+        name: iPhone 17 - 228
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095711
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1326
+        name: iPhone 17 - 245
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095712
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1389
+        name: iPhone 17 - 246
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095713
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1480
+        name: iPhone 17 - 247
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095714
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1540
+        name: iPhone 17 - 251
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095715
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1541
+        name: iPhone 17 - 248
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095716
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1575
+        name: iPhone 17 - 249
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095717
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1626
+        name: iPhone 17 - 243
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095718
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1718
+        name: iPhone 17 - 230
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095719
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1779
+        name: Group 566
+        type: 4
+        selected: 0
+        childs: []
+    - rid: 8031519055194095720
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1783
+        name: Group 586
+        type: 4
+        selected: 0
+        childs: []
+    - rid: 8031519055194095721
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1792
+        name: iPhone 17 - 231
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095722
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1861
+        name: iPhone 17 - 232
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095723
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1931
+        name: iPhone 17 - 233
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095724
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:1992
+        name: iPhone 17 - 234
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095725
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2074
+        name: iPhone 17 - 220
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095726
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2131
+        name: iPhone 17 - 221
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095727
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2191
+        name: iPhone 17 - 235
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095728
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2277
+        name: iPhone 17 - 236
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095729
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2358
+        name: iPhone 17 - 222
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095730
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2403
+        name: Slice 2
+        type: 16
+        selected: 0
+        childs: []
+    - rid: 8031519055194095731
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2404
+        name: "iPhone 17 - 203 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095732
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2461
+        name: "iPhone 17 - 204 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095733
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2525
+        name: "iPhone 17 - 205 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095734
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2590
+        name: "iPhone 17 - 206 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095735
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2640
+        name: "iPhone 17 - 212 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095736
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2665
+        name: "iPhone 17 - 213 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095737
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2700
+        name: "iPhone 17 - 214 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095738
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2741
+        name: "iPhone 17 - 215 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095739
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2794
+        name: "iPhone 17 - 216 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095740
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2849
+        name: "iPhone 17 - 217 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095741
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2908
+        name: "iPhone 17 - 218 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095742
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:2955
+        name: "iPhone 17 - 219 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095743
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3011
+        name: "iPhone 17 - 223 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095744
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3059
+        name: "iPhone 17 - 224 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095745
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3098
+        name: "iPhone 17 - 225 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095746
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3136
+        name: "iPhone 17 - 226 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095747
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3194
+        name: "iPhone 17 - 227 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095748
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3250
+        name: "iPhone 17 - 242 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095749
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3256
+        name: "iPhone 17 - 228 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095750
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3323
+        name: "iPhone 17 - 245 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095751
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3386
+        name: "iPhone 17 - 246 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095752
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3477
+        name: "iPhone 17 - 247 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095753
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3542
+        name: "iPhone 17 - 248 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095754
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3578
+        name: "iPhone 17 - 249 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095755
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3628
+        name: "iPhone 17 - 243 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095756
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3718
+        name: "iPhone 17 - 230 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095757
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3779
+        name: "iPhone 17 - 231 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095758
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3848
+        name: "iPhone 17 - 232 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095759
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3918
+        name: "iPhone 17 - 233 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095760
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:3979
+        name: "iPhone 17 - 234 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095761
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:4061
+        name: "iPhone 17 - 220 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095762
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:4118
+        name: "iPhone 17 - 221 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095763
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:4178
+        name: "iPhone 17 - 235 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095764
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:4264
+        name: "iPhone 17 - 236 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+    - rid: 8031519055194095765
+      type: {class: SelectableNode, ns: DA_Assets.UCC, asm: DA_Assets.UCC}
+      data:
+        id: 2:4345
+        name: "iPhone 17 - 222 \xB7 Dark"
+        type: 3
+        selected: 0
+        childs: []
+--- !u!224 &378667285
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 378667281}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 789091359}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!224 &789091359 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+  m_PrefabInstance: {fileID: 730046690572061555}
+  m_PrefabAsset: {fileID: 0}
+--- !u!28 &1156362138
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_ForcedFallbackFormat: 4
+  m_DownscaleFallback: 0
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 2
+  m_Width: 100
+  m_Height: 100
+  m_CompleteImageSize: 53260
+  m_MipsStripped: 0
+  m_TextureFormat: 5
+  m_MipCount: 7
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 0
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 0
+    m_WrapV: 0
+    m_WrapW: 0
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 53260
+  _typelessdata: ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcfefffff5fafdffecf6fcffd5ebf8ffb3dbf1ff73bde5ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe4f2faff98cfecff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd6ecf8ff4eacdfff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe9f5fbff4aaadeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff9fcfeff48a9deff48a9deff48a9deff48a9deff48a9deff48a9deff48a9deff48a9deff48a9deff59b1e1ff76bee6ffa3d4eeffd7ecf8fffeffffffffffffffffffffffffffffffffffffffffffffffe2f1faff0e8ed3ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff76bee6ffecf6fcffffffffffffffffffffffffffffffffffffffffffa1d3eeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff54aee0fff0f8fdffffffffffffffffffffffffffffffffffedf7fcff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff96ceecffffffffffffffffffffffffffffffffffffffffff69b8e4ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0e8ed3fff5fafdffffffffffffffffffffffffffffffffffa8d6efff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffd8edf8ffffffffffffffffffffffffffffffffffbbdff3ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffcde8f6ffffffffffffffffffffffffffffffffffc8e5f5ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffd0e9f7ffffffffffffffffffffffffffffffffffc5e4f5ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffddeff9ffffffffffffffffffffffffffffffffffb6ddf2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff1792d5fff6fbfeffffffffffffffffffffffffffffffffff8cc9eaff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff94cdecfffffffffffffffffffffffffffffffffff7fbfeff36a0daff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff2b9bd8ffe9f5fbffffffffffffffffffffffffffffffffffc2e2f4ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff2f9dd9ffd6ecf8fffffffffffffffffffffffffffffffffff4fafdff43a6ddff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff3ea4dcff73bde5ffb0daf1fff1f8fdfffffffffffffffffffffffffffffffffffbfdffff85c6e9ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffffffffffffefffffffefffffffefffffffefffffffefffffffefffffffefffffffefffffffefffffffefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6fbfeff8ecaebff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcfeffffcbe7f6ff5db3e1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdff0f9ff5bb2e1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff5fafdff9fd2eeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff9fcfeff48a9deff48a9deff48a9deff48a9deff48a9deff48a9deff48a9deff48a9deff4eacdfff6bb9e4ff9fd2eeffd9edf8ffffffffffffffffffffffffffffffffffffffffffc3e3f4ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff8bc9eafff6fbfeffffffffffffffffffffffffffffffffffb6ddf2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff82c4e8fffefffffffffffffffffffffffffffffffdfeffff72bce5ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffd0e9f7ffffffffffffffffffffffffffffffffffcee8f6ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff96ceecfffffffffffffffffffffffffffffffffff4fafdff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff72bce5ffffffffffffffffffffffffffffffffffffffffff339fdaff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff6bb9e4ffffffffffffffffffffffffffffffffffffffffff339fdaff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff88c7e9fffffffffffffffffffffffffffffffffff9fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffbee1f3ffffffffffffffffffffffffffffffffffeaf5fbff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff4cabdefff7fbfeffffffffffffffffffffffffffffffffffc2e2f4ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff4cabdeffe5f3fbffffffffffffffffffffffffffffffffffffffffff80c3e8ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffff8fcfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff5bb2e1ffb4dcf2fff6fbfeffffffffffffffffffffffffffffffffffffffffffd4ebf7ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffffdfeffffdbeef9ffdbeef9ffdbeef9ffdbeef9ffdbeef9ffdbeef9ffdbeef9ffddeff9ffe4f2fafff3f9fdfffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0f8fdff59b1e1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffedf7fcff60b4e2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcfeffffbde0f3ff339fdaff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff89c8eafffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffafdfeffe1f1faffadd9f0ff4cabdeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff59b1e1ffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa8d6efffa4d4efff99cfedff8bc9eaff6dbae4ff0e8ed3ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffffffffffffffffffffffffffffffffffffffffffefefffff7fbfdffe1f1f9ff95cdebff2799d7ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff4fafdff60b4e2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff2598d7ff2598d7ff2598d7ff2598d7ff299ad8ff47a8ddff93ccebfffafcfefffffffffff7fbfdff2c9cd8ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff77bfe6ffffffffffffffffff95cdebff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0589d1fff2f9fcffffffffffd8ecf8ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe6f3faffffffffffe2f1faff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff078ad2fff4fafdffffffffffcfe9f6ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff6ab9e3ffffffffffffffffff7cc1e7ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff2d9cd8ff74bde6fff4fafdffffffffffdceef9ff128fd4ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffffffffffefffffffefffffffefffffffefffffffefffffffffffffffffffffffefeffffc7e5f4ff2598d7ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcbe6f5ff299ad8ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff2598d7ff2598d7ff2598d7ff2598d7ff2f9dd9ff5fb3e2ffdff0f9fffffffffff0f8fcff2f9dd9ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff2297d6fff2f9fdffffffffffcee8f6ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc1e1f3fffffffffffcfdfeff0e8dd3ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffbcdff2fffffffffffdfefeff0e8dd3ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff1490d4ffecf6fbffffffffffeaf5fbff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffbfdfeff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff44a7ddffc9e6f5ffffffffffffffffff95cdebff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffefeffffedf6fcffedf6fcffedf6fcffedf6fcfff5fafdffffffffffffffffffffffffffcee8f6ff1792d5ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f4fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdfefeffe3f2faff81c4e8ff0e8dd3ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff41a5dcff55afe0ff55afe0ff55afe0ff55afe0ff55afe0ff54aee0ff4aaadeff1f96d6ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff71bce5ff80c3e8ff80c3e8ff80c3e8ff77bfe6ff309dd9ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9ffc7e4f4ff92cbebff93ccebffb6dcf1fffafcfeff61b4e1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9ff7ec2e7ff0288d1ff0288d1ff0288d1ff9bd0ecffdaedf8ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9ff7ec2e7ff0288d1ff0288d1ff0288d1ff78bfe6ffebf6fbff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9ff7ec2e7ff0288d1ff0288d1ff299ad8ffd6ecf7ff9acfecff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9fffefffffffefffffffeffffffffffffffaed8efff0a8cd2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9ff87c6e8ff1390d4ff1691d4ff58b0e0fff7fbfdff40a5dcff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9ff7ec2e7ff0288d1ff0288d1ff0288d1ffdeeff8ff85c5e8ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9ff7ec2e7ff0288d1ff0288d1ff48a9ddfffafcfeff60b4e2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffe1f1f9fffafcfefff6fafdfff8fbfdfff7fbfdff96cdebff078ad2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff2699d7ff2b9bd8ff2b9bd8ff289ad8ff098bd2ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff4dabdeff65b6e3ff5bb1e0ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f3ff1992d4ff1d94d5ffb1d9f0ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f3ff078ad1ff2d9cd8ff8ac7e8ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f3ff1691d3ff5ab0e0ff3aa2daff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ffc4e3f3ff2397d6ff61b5e1ff4aa9ddff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff1a93d4ff2297d6ff0689d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff2d9cd8ff1892d4ff0288d1ff0288d1ff0288d1ff0288d1ff69b8e2ff61b3e1ff0288d1ff0288d1ff0288d1ff0288d1ff70bbe3ff4facdeff0288d1ff0288d1ff0288d1ff0288d1ff108ed3ff0388d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff0288d1ff128fd3ff0288d1ff0288d1ff62b4e0ff0288d1ff0288d1ff0589d1ff0288d1ff62b4e0
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+--- !u!21 &1427684446
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/RoundedCorners/CornerRounder
+  m_Shader: {fileID: 4800000, guid: d3beb88e61f88ca4393acdefb005fa70, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _OuterUV: {r: 0, g: 0, b: 1, a: 1}
+  m_BuildTextureStacks: []
+--- !u!1001 &730046690572061555
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 378667285}
+    m_Modifications:
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 2010
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 4370
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1010
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -2606.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 535307842973838568, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 874312001172767620, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 1164257956120888331, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 1174575221192673559, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 2759022085327519559, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 2856214992685924368, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1081
+      objectReference: {fileID: 0}
+    - target: {fileID: 2856214992685924368, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 72
+      objectReference: {fileID: 0}
+    - target: {fileID: 3419702632365289052, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 202
+      objectReference: {fileID: 0}
+    - target: {fileID: 3419702632365289052, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 89
+      objectReference: {fileID: 0}
+    - target: {fileID: 3547064827663369996, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 3584242677811936808, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 4124285253396755525, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 4192254643066520485, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 4551575058632328451, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 4886725158901481120, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 5045535976569938756, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_Name
+      value: iPhone 17 - 203
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143184763826824449, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 700
+      objectReference: {fileID: 0}
+    - target: {fileID: 5143184763826824449, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 312
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604672941494614823, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 5671866544246743711, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 5740287476997715919, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 5770328038851512873, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 456
+      objectReference: {fileID: 0}
+    - target: {fileID: 5770328038851512873, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 223
+      objectReference: {fileID: 0}
+    - target: {fileID: 6106136087575036986, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 6519594874006728847, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 7060486229809173227, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 7358475550839613609, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 7884549261769227927, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 7900406979045640107, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 8019943462701151537, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 8564214607627290758, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    - target: {fileID: 8838388692276577248, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+      propertyPath: data.fcu
+      value: 
+      objectReference: {fileID: 378667284}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1edf475813627484f9741e9f05ebd609, type: 3}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 378667285}
+  - {fileID: 285126515}

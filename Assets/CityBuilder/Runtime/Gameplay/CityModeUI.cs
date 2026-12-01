@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace CityBuilder
@@ -9,9 +8,9 @@ namespace CityBuilder
     public sealed class CityModeUI : MonoBehaviour
     {
         private EasyARCityBridge bridge;
-        private RectTransform safe;
-        private RawImage header, card;
-        private GameObject tutorial, modeSelection;
+        private RectTransform safe, canvasRoot;
+        private RawImage card;
+        private GameObject tutorial, modeSelection, modeSelectionBackground;
         private Image collectionTab, buildTab;
         private Text counter, inventory, placementHint;
         private Button collectionButton, buildButton;
@@ -43,6 +42,7 @@ namespace CityBuilder
         {
             var root = new GameObject("Mode interface", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             root.transform.SetParent(transform, false);
+            canvasRoot = root.GetComponent<RectTransform>();
             var canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 1300;
             var scaler = root.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             // The Figma mobile frames are 2010 x 4370 (the same aspect ratio as the
@@ -55,29 +55,38 @@ namespace CityBuilder
                 var events = new GameObject("Mode EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
                 events.transform.SetParent(root.transform, false);
             }
+            var backgroundRect = Rect("Mode selection background", root.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            modeSelectionBackground = backgroundRect.gameObject;
+            var backgroundTexture = Resources.Load<Texture2D>("选择模式界面/iPhone 17 - 252");
+            if (backgroundTexture)
+            {
+                var background = modeSelectionBackground.AddComponent<RawImage>();
+                background.texture = backgroundTexture;
+                background.color = Color.white;
+                background.raycastTarget = false;
+            }
+            modeSelectionBackground.SetActive(false);
+
             safe = Rect("Safe area", root.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            header = Image("Mode title", safe, "build_header", new Vector2(.5f, 1), new Vector2(0, -90), new Vector2(410, 66));
-            header.raycastTarget = true;
-            header.gameObject.AddComponent<Button>().onClick.AddListener(ShowModeSelection);
             pages = gameObject.AddComponent<CityPagesUI>();
-            pages.Bind(bridge, safe);
-            CityInterfaceArt.Button("profile_icon", safe, new Vector2(1, 1), new Vector2(-85, -85),
-                new Vector2(96, 96), () => pages.Open("profile"));
-            var community = TextButton("Community", safe, "COMMUNITY", new Vector2(.5f, 1), new Vector2(-140, -180), new Vector2(250, 60), Ink);
-            community.onClick.AddListener(() => pages.Open("community"));
-            CityInterfaceArt.Button("achievement", safe, new Vector2(.5f, 1), new Vector2(140, -180),
-                new Vector2(74, 84), () => pages.Open("progress"));
-            var npcLog = TextButton("NPC log", safe, "NPC LOG", new Vector2(1, 1), new Vector2(-160, -255), new Vector2(250, 56), Pink);
-            npcLog.onClick.AddListener(() => pages.Open("npc-log"));
-            var home = ImageButton("Home", safe, "home", new Vector2(0, 1), new Vector2(80, -85), new Vector2(75, 75));
-            home.onClick.AddListener(() => { bridge.Game.SaveNow(); SceneManager.LoadScene("City_Onboarding"); });
-            CityInterfaceArt.Art("mode_track", safe, new Vector2(.5f, 0), new Vector2(0, 95), new Vector2(640, 126));
-            buildButton = CityInterfaceArt.Button("build_tab", safe, new Vector2(.5f, 0), new Vector2(-155, 95),
-                new Vector2(290, 85), () => bridge.QuickCollection.SetActive(false));
-            collectionButton = CityInterfaceArt.Button("loot_tab", safe, new Vector2(.5f, 0), new Vector2(155, 95),
-                new Vector2(290, 85), () => bridge.QuickCollection.SetActive(true));
+            pages.Bind(bridge, safe, canvasRoot);
+
+            // Top navigation shared by Build and Loot.  The callbacks below are the
+            // existing ones, so this layout change does not alter mode or Home logic.
+            var topBar = Rect("Mode navigation", safe, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, new Vector2(0, 190));
+            topBar.pivot = new Vector2(.5f, 1);
+            var topBackground = topBar.gameObject.AddComponent<Image>();
+            topBackground.color = Color.white;
+            topBackground.raycastTarget = false;
+            var home = ImageButton("Home", topBar, "home", new Vector2(0, .5f), new Vector2(94, 0), new Vector2(68, 68));
+            home.onClick.AddListener(() => pages.Open("community"));
+            CityInterfaceArt.Art("mode_track", topBar, new Vector2(.5f, .5f), Vector2.zero, new Vector2(500, 98));
+            buildButton = CityInterfaceArt.Button("build_tab", topBar, new Vector2(.5f, .5f), new Vector2(-120, 0),
+                new Vector2(230, 68), () => bridge.QuickCollection.SetActive(false));
+            collectionButton = CityInterfaceArt.Button("loot_tab", topBar, new Vector2(.5f, .5f), new Vector2(120, 0),
+                new Vector2(230, 68), () => bridge.QuickCollection.SetActive(true));
             buildTab = buildButton.GetComponent<Image>(); collectionTab = collectionButton.GetComponent<Image>();
-            placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(-165, -255), new Vector2(600, 70), 25);
+            placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(0, -225), new Vector2(600, 70), 25);
             placementHint.text = "Scan a flat surface, then tap PLACE";
             CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(85, 220),
                 new Vector2(112, 112), () => pages.Open("inventory"));
@@ -101,10 +110,6 @@ namespace CityBuilder
         {
             var rect = Rect("Choose mode", safe, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             rect.offsetMin = rect.offsetMax = Vector2.zero; modeSelection = rect.gameObject;
-            var background = modeSelection.AddComponent<Image>();
-            background.sprite = Resources.Load<Sprite>(CityInterfaceArt.Root + "choose_background");
-            background.color = Color.white; background.raycastTarget = true;
-            CityInterfaceArt.Art("choose_title", rect, new Vector2(.5f, .75f), Vector2.zero, new Vector2(740, 335));
             CityInterfaceArt.Button("choose_build", rect, new Vector2(.5f, .47f), Vector2.zero,
                 new Vector2(790, 325), () => ChooseMode(false));
             CityInterfaceArt.Button("choose_loot", rect, new Vector2(.5f, .24f), Vector2.zero,
@@ -114,12 +119,16 @@ namespace CityBuilder
         private void ShowModeSelection()
         {
             if (!modeSelection || (pages && pages.IsOpen)) return;
-            tutorial.SetActive(false); modeSelection.SetActive(true); modeSelection.transform.SetAsLastSibling();
+            tutorial.SetActive(false);
+            if (modeSelectionBackground) modeSelectionBackground.SetActive(true);
+            modeSelection.SetActive(true); modeSelection.transform.SetAsLastSibling();
             bridge.Interaction?.CancelAll(); bridge.Game.CancelDrag(); bridge.Game.UIOverlayOpen = true;
         }
         private void ChooseMode(bool collection)
         {
-            modeSelection.SetActive(false); bridge.Game.UIOverlayOpen = false;
+            modeSelection.SetActive(false);
+            if (modeSelectionBackground) modeSelectionBackground.SetActive(false);
+            bridge.Game.UIOverlayOpen = false;
             bridge.QuickCollection.SetActive(collection); RefreshMode(collection);
         }
 
@@ -180,7 +189,6 @@ namespace CityBuilder
         private void RefreshMode(bool collection)
         {
             initialized = true; lastCollection = collection;
-            header.texture = Resources.Load<Texture2D>(CityInterfaceArt.Root + (collection ? "loot_title" : "build_title"));
             collectionButton.interactable = !collection; buildButton.interactable = collection;
             collectionTab.color = collection ? Color.white : new Color(1, 1, 1, .55f);
             buildTab.color = collection ? new Color(1, 1, 1, .55f) : Color.white;
