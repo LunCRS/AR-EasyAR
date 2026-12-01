@@ -18,6 +18,7 @@ namespace CityBuilder
         private const string PhoneKey = "CityBuilder.Onboarding.Phone";
         private const string CompletedKey = "CityBuilder.Onboarding.Completed";
         private const string AssetRoot = "CityOnboarding/";
+        private const string CoverImageResourcePath = "开始界面/iPhone 17 - 252";
         private static readonly Color Ink = new Color(.09f, .10f, .18f);
         private RectTransform safeArea;
         private RawImage background;
@@ -99,6 +100,18 @@ namespace CityBuilder
 
         private void ShowCover()
         {
+            var coverImage = Resources.Load<Texture2D>(CoverImageResourcePath);
+            if (coverImage)
+            {
+                NewPage("Figma cover");
+                var image = NewRect("Figma cover image", page.transform, Vector2.zero, Vector2.one).gameObject.AddComponent<RawImage>();
+                image.texture = coverImage;
+                image.color = Color.white;
+                image.raycastTarget = false;
+                FigmaStartButton(page.transform);
+                return;
+            }
+
             SetBackground("background");
             NewPage("Cover");
             Picture(page.transform, "logo", .14f, .72f, .86f, .82f);
@@ -110,6 +123,18 @@ namespace CityBuilder
             ImageButton(page.transform, "start", .23f, .16f, .77f, .255f, ShowRegister);
             if (PlayerPrefs.GetInt(CompletedKey, 0) == 1)
                 TextButton(page.transform, "Continue to your world", .22f, .09f, .78f, .14f, EnterGame);
+        }
+
+        // The exported PNG is deliberately used as one visual layer. This preserves
+        // Figma's exact composition while the existing C# flow owns the interaction.
+        private void FigmaStartButton(Transform parent)
+        {
+            var rect = NewRect("Start", parent, new Vector2(.22f, .13f), new Vector2(.78f, .25f));
+            var hitArea = rect.gameObject.AddComponent<Image>();
+            hitArea.color = Color.clear;
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = hitArea;
+            button.onClick.AddListener(ShowRegister);
         }
 
         private void ShowRegister()
