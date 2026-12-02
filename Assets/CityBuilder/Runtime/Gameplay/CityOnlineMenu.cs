@@ -11,7 +11,7 @@ namespace CityBuilder
         private EasyARCityBridge bridge;
         private Canvas canvas;
         private RectTransform safe;
-        private GameObject modal;
+        private GameObject modal, dock;
         private Text identity, status;
         private Button sync, community, profile;
         private bool previousOverlay, busy;
@@ -32,11 +32,14 @@ namespace CityBuilder
             var scaler = root.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080,2340); scaler.matchWidthOrHeight = .5f;
             safe = Rect("Safe area", root.transform, Vector2.zero, Vector2.one);
-            var dock = Rect("Online entry", safe, new Vector2(.55f,.80f), new Vector2(.97f,.835f));
-            MakeButton(dock,"ONLINE  ·  ACCOUNT / CLOUD", Open);
+            var dockRect = Rect("Online entry", safe, new Vector2(.55f,.80f), new Vector2(.97f,.835f));
+            dock = dockRect.gameObject;
+            MakeButton(dockRect,"ONLINE  ·  ACCOUNT / CLOUD", Open);
             var modalRect = Rect("Online services panel", safe, Vector2.zero, Vector2.one);
             modal = modalRect.gameObject;
-            modal.AddComponent<Image>().color = new Color(.025f,.055f,.09f,.98f);
+            var background = modal.AddComponent<RawImage>();
+            background.texture = Resources.Load<Texture2D>("背景界面/iPhone 17 - 253");
+            background.color = background.texture ? Color.white : new Color(.98f,.96f,.93f);
             Label(modalRect,"ONLINE SERVICES",new Vector2(.07f,.85f),new Vector2(.93f,.92f),46);
             identity = Label(modalRect,"",new Vector2(.06f,.72f),new Vector2(.94f,.84f),28);
             profile = Action("PROFILE / EDIT NAMES", .60f, OpenProfile);
@@ -144,6 +147,8 @@ namespace CityBuilder
                 safe.anchorMax = new Vector2(area.xMax/Screen.width,area.yMax/Screen.height);
             }
             canvas.enabled = !(bridge.Community && bridge.Community.Active);
+            var pages = bridge.GetComponent<CityPagesUI>();
+            dock.SetActive(!IsOpen && !(pages && pages.IsOpen));
             if (IsOpen) bridge.Game.UIOverlayOpen = true;
         }
 
@@ -162,11 +167,14 @@ namespace CityBuilder
             var text=Rect("Label",parent,min,max).gameObject.AddComponent<Text>();
             text.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");text.text=caption;text.fontSize=size;
             text.resizeTextForBestFit=true;text.resizeTextMinSize=18;text.resizeTextMaxSize=size;
-            text.alignment=TextAnchor.MiddleCenter;text.color=Color.white;text.raycastTarget=false;text.supportRichText=false;return text;
+            text.alignment=TextAnchor.MiddleCenter;text.color=CityInterfaceArt.Ink;text.raycastTarget=false;text.supportRichText=false;return text;
         }
         private static Button MakeButton(RectTransform rect,string caption,UnityEngine.Events.UnityAction action)
         {
-            var image=rect.gameObject.AddComponent<Image>();image.color=new Color(.09f,.34f,.38f,.97f);
+            var image=rect.gameObject.AddComponent<Image>();
+            var fill=Resources.Load<Texture2D>("个人主页界面/Rectangle 2138");
+            if(fill) { image.sprite=Sprite.Create(fill,new Rect(0,0,fill.width,fill.height),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect,new Vector4(24,24,24,24));image.type=Image.Type.Sliced; }
+            image.color=caption=="SIGN OUT"?CityInterfaceArt.Pink:CityInterfaceArt.Teal;
             var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;button.onClick.AddListener(action);
             Label(rect,caption,new Vector2(.025f,.05f),new Vector2(.975f,.95f),28);return button;
         }

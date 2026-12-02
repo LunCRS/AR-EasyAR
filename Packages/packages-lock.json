@@ -1,11 +1,5 @@
 {
   "dependencies": {
-    "com.github.asus4.tflite": {
-      "version": "file:com.github.asus4.tflite",
-      "depth": 0,
-      "source": "embedded",
-      "dependencies": {}
-    },
     "com.coplaydev.unity-mcp": {
       "version": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
       "depth": 0,
@@ -30,6 +24,12 @@
       "dependencies": {
         "com.unity.ugui": "1.0.0"
       }
+    },
+    "com.github.asus4.tflite": {
+      "version": "file:com.github.asus4.tflite",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {}
     },
     "com.github.homuler.mediapipe": {
       "version": "file:com.github.homuler.mediapipe",
@@ -101,8 +101,8 @@
       "url": "https://packages.unity.cn"
     },
     "com.unity.nuget.newtonsoft-json": {
-      "version": "3.2.1",
-      "depth": 1,
+      "version": "3.2.2",
+      "depth": 0,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.cn"

@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
-using System.Collections;
 using UnityEngine.UI;
 
 namespace CityBuilder
@@ -10,9 +8,9 @@ namespace CityBuilder
     public sealed class CityModeUI : MonoBehaviour
     {
         private EasyARCityBridge bridge;
-        private RectTransform safe;
-        private RawImage header, card;
-        private GameObject tutorial, modeSelection;
+        private RectTransform safe, canvasRoot;
+        private RawImage card;
+        private GameObject tutorial, modeSelection, modeSelectionBackground, topNavigation, inventoryControl;
         private Image collectionTab, buildTab;
         private Text counter, inventory, placementHint;
         private Button collectionButton, buildButton;
@@ -36,6 +34,8 @@ namespace CityBuilder
         {
             if (!pages) return;
             if (modeSelection) modeSelection.SetActive(false);
+            if (modeSelectionBackground) modeSelectionBackground.SetActive(false);
+            if (topNavigation) topNavigation.SetActive(true);
             if (tutorial) tutorial.SetActive(false);
             pages.Open("profile");
         }
@@ -45,7 +45,8 @@ namespace CityBuilder
             if (!bridge || !bridge.Game || !bridge.QuickCollection) return;
             CreateUI();
             StylePlacementButton();
-            RefreshMode(false);
+            // Initialise controls without consuming a tutorial behind mode selection.
+            RefreshMode(false, false);
             tutorial.SetActive(false);
             ShowModeSelection();
         }
@@ -54,6 +55,7 @@ namespace CityBuilder
         {
             var root = new GameObject("Mode interface", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             root.transform.SetParent(transform, false);
+            canvasRoot = root.GetComponent<RectTransform>();
             var canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 1300;
             var scaler = root.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             // The Figma mobile frames are 2010 x 4370 (the same aspect ratio as the
@@ -66,38 +68,46 @@ namespace CityBuilder
                 var events = new GameObject("Mode EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
                 events.transform.SetParent(root.transform, false);
             }
+            var backgroundRect = Rect("Mode selection background", root.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            modeSelectionBackground = backgroundRect.gameObject;
+            var backgroundTexture = Resources.Load<Texture2D>("选择模式界面/iPhone 17 - 252");
+            if (backgroundTexture)
+            {
+                var background = modeSelectionBackground.AddComponent<RawImage>();
+                background.texture = backgroundTexture;
+                background.color = Color.white;
+                background.raycastTarget = false;
+            }
+            modeSelectionBackground.SetActive(false);
+
             safe = Rect("Safe area", root.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            header = Image("Mode title", safe, "build_header", new Vector2(.5f, 1), new Vector2(0, -90), new Vector2(410, 66));
-            header.raycastTarget = true;
-            header.gameObject.AddComponent<Button>().onClick.AddListener(ShowModeSelection);
-            // The mode title artwork is replaced by the compact mode switcher.
-            // Keep the header object for compatibility, but do not render the
-            // oversized BUILD/LOOT wordmark above the play area.
-            header.gameObject.SetActive(false);
             pages = gameObject.AddComponent<CityPagesUI>();
-            pages.Bind(bridge, safe);
-            var community = TextButton("Community", safe, "COMMUNITY", new Vector2(.5f, 1), new Vector2(-140, -180), new Vector2(250, 60), Ink);
-            community.onClick.AddListener(() => pages.Open("community"));
-            // Community is now opened from the home icon, so the duplicate text
-            // button should not remain on the build screen.
-            community.gameObject.SetActive(false);
-            var npcLog = TextButton("NPC log", safe, "NPC LOG", new Vector2(1, 1), new Vector2(-160, -255), new Vector2(250, 56), Pink);
-            npcLog.onClick.AddListener(() => pages.Open("npc-log"));
-            var home = ImageButton("Home", safe, "home", new Vector2(0, 1), new Vector2(80, -85), new Vector2(75, 75));
+            pages.Bind(bridge, safe, canvasRoot);
+
+            // Top navigation shared by Build and Loot.  The callbacks below are the
+            // existing ones, so this layout change does not alter mode or Home logic.
+            // This is visual chrome, not safe-area-only content: parent it to the
+            // full canvas so the white header continues around the notch instead
+            // of leaving a black strip above the gameplay controls.
+            var topBar = Rect("Mode navigation", canvasRoot, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, new Vector2(0, 290));
+            topNavigation = topBar.gameObject;
+            topBar.pivot = new Vector2(.5f, 1);
+            var topBackground = topBar.gameObject.AddComponent<Image>();
+            topBackground.color = Color.white;
+            topBackground.raycastTarget = false;
+            var home = ImageButton("Home", topBar, "home", new Vector2(0, .5f), new Vector2(94, -35), new Vector2(68, 68));
             home.onClick.AddListener(() => pages.Open("community"));
-            var modeTrack = CityInterfaceArt.Art("mode_track", safe, new Vector2(.5f, 0), new Vector2(0, 95), new Vector2(640, 126));
-            MoveModeTrackToTop(modeTrack);
-            buildButton = CityInterfaceArt.Button("build_tab", safe, new Vector2(.5f, 0), new Vector2(-155, 95),
-                new Vector2(290, 85), () => bridge.QuickCollection.SetActive(false));
-            collectionButton = CityInterfaceArt.Button("loot_tab", safe, new Vector2(.5f, 0), new Vector2(155, 95),
-                new Vector2(290, 85), () => bridge.QuickCollection.SetActive(true));
-            MoveModeButtonToTop(buildButton, -155);
-            MoveModeButtonToTop(collectionButton, 155);
+            CityInterfaceArt.Art("mode_track", topBar, new Vector2(.5f, .5f), new Vector2(0, -35), new Vector2(500, 98));
+            buildButton = CityInterfaceArt.Button("build_tab", topBar, new Vector2(.5f, .5f), new Vector2(-120, -35),
+                new Vector2(230, 68), () => bridge.QuickCollection.SetActive(false));
+            collectionButton = CityInterfaceArt.Button("loot_tab", topBar, new Vector2(.5f, .5f), new Vector2(120, -35),
+                new Vector2(230, 68), () => bridge.QuickCollection.SetActive(true));
             buildTab = buildButton.GetComponent<Image>(); collectionTab = collectionButton.GetComponent<Image>();
-            placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(-165, -255), new Vector2(600, 70), 25);
+            placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(0, -225), new Vector2(600, 70), 25);
             placementHint.text = "Scan a flat surface, then tap PLACE";
-            CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(85, 220),
+            var inventoryButton = CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(85, 220),
                 new Vector2(112, 112), () => pages.Open("inventory"));
+            inventoryControl = inventoryButton.gameObject;
             inventory = Label("Inventory count", safe, new Vector2(0, 0), new Vector2(185, 220), new Vector2(90, 56), 30);
             inventory.alignment = TextAnchor.MiddleLeft;
             var detection = gameObject.AddComponent<CityDetectionLabel>(); detection.Bind(bridge, safe);
@@ -106,49 +116,20 @@ namespace CityBuilder
             var tutorialRect = (RectTransform)tutorial.transform; tutorialRect.anchorMin = Vector2.zero; tutorialRect.anchorMax = Vector2.one;
             tutorialRect.offsetMin = tutorialRect.offsetMax = Vector2.zero;
             var shade = tutorial.AddComponent<UnityEngine.UI.Image>(); shade.color = CityTheme.Overlay; shade.raycastTarget = true;
-            card = Image("Tutorial card", tutorial.transform, "build_card", new Vector2(.5f, .55f), Vector2.zero, new Vector2(460, 580));
-            counter = Label("Tutorial page", tutorial.transform, new Vector2(.5f, .55f), new Vector2(0, -330), new Vector2(180, 40), 26);
-            var close = TextButton("Close tutorial", tutorial.transform, "X", new Vector2(.5f, .55f), new Vector2(250, 275), new Vector2(68, 68), Pink);
+            // The tutorial artwork contains the instructional copy.  It must be
+            // large enough to read on a phone, rather than a small floating card.
+            card = Image("Tutorial card", tutorial.transform, "build_card", new Vector2(.5f, .55f), Vector2.zero, new Vector2(760, 930));
+            counter = Label("Tutorial page", tutorial.transform, new Vector2(.5f, .55f), new Vector2(0, -510), new Vector2(220, 54), 32);
+            var close = TextButton("Close tutorial", tutorial.transform, "X", new Vector2(.5f, .55f), new Vector2(415, 430), new Vector2(82, 82), Pink);
             close.onClick.AddListener(CloseTutorial);
             tutorial.SetActive(false);
             BuildModeSelection();
-        }
-
-        private static void MoveModeButtonToTop(Button button, float x)
-        {
-            if (!button) return;
-            var rect = (RectTransform)button.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
-            rect.pivot = new Vector2(.5f, 1f);
-            rect.anchoredPosition = new Vector2(x, -170f);
-        }
-
-        private static void MoveModeTrackToTop(Image track)
-        {
-            if (!track) return;
-            var rect = track.rectTransform;
-            rect.anchorMin = rect.anchorMax = new Vector2(.5f, 1f);
-            rect.pivot = new Vector2(.5f, 1f);
-            rect.anchoredPosition = new Vector2(0, -165f);
-        }
-
-        private IEnumerator ReturnHome()
-        {
-            bridge.Interaction?.CancelAll();
-            bridge.Game.UIOverlayOpen = true;
-            bridge.Game.SaveNow();
-            yield return CityCloudSaveService.Instance.Suspend();
-            yield return SceneManager.LoadSceneAsync("City_Onboarding");
         }
 
         private void BuildModeSelection()
         {
             var rect = Rect("Choose mode", safe, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             rect.offsetMin = rect.offsetMax = Vector2.zero; modeSelection = rect.gameObject;
-            var background = modeSelection.AddComponent<Image>();
-            background.sprite = Resources.Load<Sprite>(CityInterfaceArt.Root + "choose_background");
-            background.color = Color.white; background.raycastTarget = true;
-            CityInterfaceArt.Art("choose_title", rect, new Vector2(.5f, .75f), Vector2.zero, new Vector2(740, 335));
             CityInterfaceArt.Button("choose_build", rect, new Vector2(.5f, .47f), Vector2.zero,
                 new Vector2(790, 325), () => ChooseMode(false));
             CityInterfaceArt.Button("choose_loot", rect, new Vector2(.5f, .24f), Vector2.zero,
@@ -158,12 +139,23 @@ namespace CityBuilder
         private void ShowModeSelection()
         {
             if (!modeSelection || (pages && pages.IsOpen)) return;
-            tutorial.SetActive(false); modeSelection.SetActive(true); modeSelection.transform.SetAsLastSibling();
+            tutorial.SetActive(false);
+            if (topNavigation) topNavigation.SetActive(false);
+            if (inventoryControl) inventoryControl.SetActive(false);
+            if (inventory) inventory.gameObject.SetActive(false);
+            if (placementHint) placementHint.gameObject.SetActive(false);
+            if (modeSelectionBackground) modeSelectionBackground.SetActive(true);
+            modeSelection.SetActive(true); modeSelection.transform.SetAsLastSibling();
             bridge.Interaction?.CancelAll(); bridge.Game.CancelDrag(); bridge.Game.UIOverlayOpen = true;
         }
         private void ChooseMode(bool collection)
         {
-            modeSelection.SetActive(false); bridge.Game.UIOverlayOpen = false;
+            modeSelection.SetActive(false);
+            if (modeSelectionBackground) modeSelectionBackground.SetActive(false);
+            if (topNavigation) topNavigation.SetActive(true);
+            if (inventoryControl) inventoryControl.SetActive(true);
+            if (inventory) inventory.gameObject.SetActive(true);
+            bridge.Game.UIOverlayOpen = false;
             bridge.QuickCollection.SetActive(collection); RefreshMode(collection);
         }
 
@@ -193,7 +185,10 @@ namespace CityBuilder
                 safe.offsetMin = safe.offsetMax = Vector2.zero;
             }
             bool collection = bridge.QuickCollection.Active;
-            if (placementHint) placementHint.gameObject.SetActive(!collection && bridge.Placement && !bridge.Placement.IsPlaced);
+            bool selectingMode = modeSelection && modeSelection.activeSelf;
+            if (placementHint) placementHint.gameObject.SetActive(!selectingMode && !collection && bridge.Placement && !bridge.Placement.IsPlaced);
+            if (inventoryControl) inventoryControl.SetActive(!selectingMode);
+            if (inventory) inventory.gameObject.SetActive(!selectingMode);
             if (!initialized || collection != lastCollection) RefreshMode(collection);
             if (bridge.Placement && bridge.Placement.PlaceButton && bridge.Placement.ButtonLabel)
             {
@@ -221,17 +216,16 @@ namespace CityBuilder
             if (Time.unscaledTime - holdingAt >= .3f) NextPage();
         }
 
-        private void RefreshMode(bool collection)
+        private void RefreshMode(bool collection, bool showTutorial = true)
         {
             initialized = true; lastCollection = collection;
-            header.texture = Resources.Load<Texture2D>(CityInterfaceArt.Root + (collection ? "loot_title" : "build_title"));
             collectionButton.interactable = !collection; buildButton.interactable = collection;
             collectionTab.color = collection ? Color.white : new Color(1, 1, 1, .55f);
             buildTab.color = collection ? new Color(1, 1, 1, .55f) : Color.white;
             if (tutorial.activeSelf) tutorial.SetActive(false);
             bridge.Game.UIOverlayOpen = false;
             // Each mode shows its tutorial only on the first entry.
-            if (!ModeTutorialWasSeen(collection)) ShowTutorial(collection);
+            if (showTutorial && !ModeTutorialWasSeen(collection)) ShowTutorial(collection);
         }
 
         private void ShowTutorial(bool collection)

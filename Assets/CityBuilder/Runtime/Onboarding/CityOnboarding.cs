@@ -16,7 +16,9 @@ namespace CityBuilder
         public const string PlayerNameKey = "CityBuilder.Onboarding.PlayerName";
         public const string WorldNameKey = "CityBuilder.Onboarding.WorldName";
         private const string AssetRoot = "CityOnboarding/";
+        private const string CoverImageResourcePath = "开始界面/iPhone 17 - 252";
         private static readonly Color Ink = new Color(.09f, .10f, .18f);
+        private RectTransform canvasRoot;
         private RectTransform safeArea;
         private RawImage background;
         private GameObject page;
@@ -51,6 +53,7 @@ namespace CityBuilder
                 new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
             var canvasObject = new GameObject("Onboarding canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(transform, false);
+            canvasRoot = canvasObject.GetComponent<RectTransform>();
             var canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 30000;
@@ -96,12 +99,27 @@ namespace CityBuilder
 
         private void NewPage(string title)
         {
-            if (page) { page.SetActive(false); Destroy(page); }
+            if (page) { page.SetActive(false); BuildingFeedbackGeometry.Dispose(page); }
             page = NewRect(title, safeArea, Vector2.zero, Vector2.one).gameObject;
+            background.texture = Resources.Load<Texture2D>("背景界面/iPhone 17 - 253");
+            background.color = background.texture ? Color.white : new Color(.98f, .96f, .93f);
+            error = null;
         }
 
         private void ShowCover()
         {
+            var coverImage = Resources.Load<Texture2D>(CoverImageResourcePath);
+            if (coverImage)
+            {
+                NewPage("Figma cover");
+                background.texture = coverImage;
+                background.color = Color.white;
+                FigmaStartButton(page.transform);
+                TextButton(page.transform, "SIGN IN / SWITCH ACCOUNT", .15f, .075f, .85f, .125f, ShowRegister);
+                error = Label(page.transform, "", .08f, .015f, .92f, .075f, 26, Ink, TextAnchor.MiddleCenter);
+                return;
+            }
+
             SetBackground("background");
             NewPage("Cover");
             Picture(page.transform, "logo", .14f, .72f, .86f, .82f);
@@ -131,19 +149,31 @@ namespace CityBuilder
             else ShowCities();
         }
 
+        // The exported PNG is deliberately used as one visual layer. This preserves
+        // Figma's exact composition while the existing C# flow owns the interaction.
+        private void FigmaStartButton(Transform parent)
+        {
+            var rect = NewRect("Start", parent, new Vector2(.22f, .13f), new Vector2(.78f, .25f));
+            var hitArea = rect.gameObject.AddComponent<Image>();
+            hitArea.color = Color.clear;
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = hitArea;
+            button.onClick.AddListener(BeginAccount);
+        }
+
         private void ShowRegister()
         {
             NewPage("Email account");
             Back(ShowCover);
-            Label(page.transform, "YOUR WILDO ACCOUNT", .10f, .76f, .90f, .84f, 45, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, "YOUR WILDO ACCOUNT", .10f, .76f, .90f, .84f, 45, Ink, TextAnchor.MiddleCenter);
             email = Field(page.transform, "Email", "", .12f, .62f, .88f, .69f, false);
             email.characterLimit = 254; email.keyboardType = TouchScreenKeyboardType.EmailAddress;
             password = Field(page.transform, "Password", "", .12f, .51f, .88f, .58f, false);
             password.characterLimit = 128; password.contentType = InputField.ContentType.Password;
-            error = Label(page.transform, "", .08f, .35f, .92f, .48f, 28, Color.white, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "", .08f, .35f, .92f, .48f, 28, Ink, TextAnchor.MiddleCenter);
             TextButton(page.transform, "SIGN IN", .13f, .25f, .48f, .33f, () => Authenticate(false), 36);
             TextButton(page.transform, "REGISTER", .52f, .25f, .87f, .33f, () => Authenticate(true), 36);
-            Label(page.transform, "New account? Confirm the email in your browser, then return here to sign in.", .10f, .13f, .90f, .22f, 27, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, "New account? Confirm the email in your browser, then return here to sign in.", .10f, .13f, .90f, .22f, 27, Ink, TextAnchor.MiddleCenter);
         }
 
         private void Authenticate(bool register)
@@ -172,36 +202,37 @@ namespace CityBuilder
         {
             NewPage("Player name");
             Back(ShowAccountMenu);
-            Picture(page.transform, "player_title", .10f, .72f, .90f, .86f);
+            background.texture = Resources.Load<Texture2D>("命名界面/iPhone 17 - 250");
+            if (!background.texture) Picture(page.transform, "player_title", .10f, .72f, .90f, .86f);
             player = Field(page.transform, "Enter your name", Backend.Profile?.display_name ?? "", .15f, .53f, .85f, .605f, false);
             player.characterLimit = 32;
-            error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f,
+            error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(.8f, .12f, .26f), TextAnchor.MiddleCenter);
+            ImageButton(page.transform, "confirm", .33f, .36f, .67f, .445f,
                 () => Run(Backend.SavePlayerName(player.text), () => { if (Backend.Cities.Length == 0) ShowWorldName(); else ShowCities(); }));
-            Picture(page.transform, "characters", .25f, .16f, .75f, .27f);
-            Picture(page.transform, "step2", .42f, .10f, .58f, .13f);
+
         }
 
         private void ShowWorldName()
         {
             NewPage("World name");
             Back(ShowAccountMenu);
-            Picture(page.transform, "world_title", .10f, .72f, .90f, .86f);
-            world = Field(page.transform, "Enter your world name", "", .15f, .57f, .85f, .64f, false);
-            slug = Field(page.transform, "City URL", "city-" + Guid.NewGuid().ToString("N").Substring(0, 12), .15f, .45f, .85f, .52f, false);
+            background.texture = Resources.Load<Texture2D>("命名世界界面/iPhone 17 - 250");
+            if (!background.texture) Picture(page.transform, "world_title", .10f, .72f, .90f, .86f);
+            world = Field(page.transform, "Enter your world name", "", .15f, .63f, .85f, .70f, false);
+            slug = Field(page.transform, "City URL", "city-" + Guid.NewGuid().ToString("N").Substring(0, 12), .15f, .52f, .85f, .59f, false);
             slug.characterLimit = 80;
-            Label(page.transform, "City URL: lowercase letters, numbers and hyphens", .10f, .39f, .90f, .44f, 25, Color.white, TextAnchor.MiddleCenter);
-            error = Label(page.transform, "", .08f, .28f, .92f, .38f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .36f, .17f, .64f, .265f,
+            Label(page.transform, "City URL: lowercase letters, numbers and hyphens", .10f, .475f, .90f, .51f, 25, Ink, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "", .08f, .592f, .92f, .628f, 26, new Color(.8f, .12f, .26f), TextAnchor.MiddleCenter);
+            ImageButton(page.transform, "confirm", .33f, .39f, .67f, .47f,
                 () => Run(Backend.CreateCity(world.text, slug.text), () => { cityPage = 0; ShowCities(); }));
-            Picture(page.transform, "step3", .42f, .10f, .58f, .13f);
+
         }
 
         private void ShowAccountMenu()
         {
             NewPage("Account");
-            Label(page.transform, Backend.Session?.user?.email ?? "Account", .10f, .72f, .90f, .82f, 38, Color.white, TextAnchor.MiddleCenter);
-            error = Label(page.transform, "", .10f, .25f, .90f, .38f, 28, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, Backend.Session?.user?.email ?? "Account", .10f, .72f, .90f, .82f, 38, Ink, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "", .10f, .25f, .90f, .38f, 28, Ink, TextAnchor.MiddleCenter);
             TextButton(page.transform, "CONTINUE", .15f, .53f, .85f, .62f, () => Run(Backend.LoadAccount(), RouteAccount), 36);
             TextButton(page.transform, "SIGN OUT", .15f, .40f, .85f, .49f, () => Run(Backend.SignOut(), ShowRegister), 32);
         }
@@ -210,7 +241,7 @@ namespace CityBuilder
         {
             NewPage("My cities");
             Back(ShowAccountMenu);
-            Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Ink, TextAnchor.MiddleCenter);
             TextButton(page.transform, "Edit player name", .12f, .70f, .52f, .76f, ShowPlayerName);
             TextButton(page.transform, "Refresh", .58f, .70f, .88f, .76f, () => Run(Backend.LoadAccount(), RouteAccount));
             const int perPage = 5;
@@ -223,10 +254,10 @@ namespace CityBuilder
                 TextButton(page.transform, city.name + "  /" + city.slug, .10f, top - .07f, .90f, top,
                     () => { if (!busy) StartCoroutine(OpenCity(city)); }, 34);
             }
-            error = Label(page.transform, Backend.SessionStorageNotice ?? "", .07f, .19f, .93f, .27f, 26, Color.white, TextAnchor.MiddleCenter);
+            error = Label(page.transform, Backend.SessionStorageNotice ?? "", .07f, .19f, .93f, .27f, 26, Ink, TextAnchor.MiddleCenter);
             TextButton(page.transform, "+ NEW CITY", .20f, .11f, .80f, .18f, ShowWorldName, 36);
             if (cityPage > 0) TextButton(page.transform, "Previous", .08f, .035f, .35f, .09f, () => { cityPage--; ShowCities(); });
-            Label(page.transform, (cityPage + 1) + " / " + pages, .38f, .035f, .62f, .09f, 26, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, (cityPage + 1) + " / " + pages, .38f, .035f, .62f, .09f, 26, Ink, TextAnchor.MiddleCenter);
             if (cityPage + 1 < pages) TextButton(page.transform, "Next", .65f, .035f, .92f, .09f, () => { cityPage++; ShowCities(); });
         }
 
@@ -269,8 +300,8 @@ namespace CityBuilder
         {
             NewPage("Save conflict");
             Back(ShowCities);
-            Label(page.transform, "CHOOSE CITY PROGRESS", .08f, .73f, .92f, .83f, 42, Color.white, TextAnchor.MiddleCenter);
-            error = Label(page.transform, "This device and the cloud have different progress. Keep the version you want to continue. A recovery copy will be retained.", .09f, .48f, .91f, .69f, 30, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, "CHOOSE CITY PROGRESS", .08f, .73f, .92f, .83f, 42, Ink, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "This device and the cloud have different progress. Keep the version you want to continue. A recovery copy will be retained.", .09f, .48f, .91f, .69f, 30, Ink, TextAnchor.MiddleCenter);
             TextButton(page.transform, "USE CLOUD PROGRESS", .12f, .34f, .88f, .43f,
                 () => { if (!busy) StartCoroutine(ResolveSave(true)); }, 34);
             TextButton(page.transform, "KEEP THIS DEVICE'S PROGRESS", .08f, .20f, .92f, .29f,
@@ -301,15 +332,15 @@ namespace CityBuilder
         private void ShowTransition()
         {
             loading = false;
-            SetBackground("transition_background");
+
             NewPage("Journey to the real world");
+            var transition = Resources.Load<Texture2D>("到真实世界的界面/iPhone 17 - 250");
+            background.texture = transition ? transition : Resources.Load<Texture2D>(AssetRoot + "transition_background");
             var swipeArea = NewRect("Swipe up", page.transform, Vector2.zero, Vector2.one);
             var hitArea = swipeArea.gameObject.AddComponent<Image>();
             hitArea.color = new Color(0, 0, 0, 0); hitArea.raycastTarget = true;
             swipeArea.gameObject.AddComponent<CityTransitionSwipe>().OnSwipeUp = BeginLoading;
-            var left = Picture(page.transform, "tunnel_left", 0f, .02f, .22f, .98f);
-            var right = Picture(page.transform, "tunnel_right", .78f, .02f, 1f, .98f);
-            left.preserveAspect = false; right.preserveAspect = false;
+
             Label(page.transform, "YOUR WORLD AWAITS", .17f, .71f, .83f, .78f, 44, Color.white, TextAnchor.MiddleCenter);
             Label(page.transform, "Swipe up or tap to enter", .17f, .18f, .83f, .23f, 28, Color.white, TextAnchor.MiddleCenter);
             ImageButton(page.transform, "up_arrow", .35f, .26f, .65f, .43f, BeginLoading);
@@ -320,15 +351,22 @@ namespace CityBuilder
         {
             if (loading) return;
             loading = true;
-            SetBackground("loading_background");
+            // Use the imported Figma loading background; the animated characters
+            // remain live Unity elements above it rather than a prerecorded video.
+            var loadingBackground = Resources.Load<Texture2D>("背景界面/iPhone 17 - 253");
             NewPage("Preparing your world");
+            background.texture = loadingBackground ? loadingBackground : Resources.Load<Texture2D>(AssetRoot + "loading_background");
+            background.color = background.texture ? Color.white : Ink;
+            // Match the supplied loading-motion composition: three larger
+            // characters sit together around the centre and retain their live
+            // bobbing animation from Update().
             loadingCharacters = new[] {
-                Picture(page.transform, "loading_white", .17f, .43f, .35f, .62f).rectTransform,
-                Picture(page.transform, "loading_teal", .41f, .43f, .59f, .62f).rectTransform,
-                Picture(page.transform, "loading_pink", .65f, .43f, .83f, .62f).rectTransform
+                Picture(page.transform, "loading_white", .18f, .37f, .40f, .62f).rectTransform,
+                Picture(page.transform, "loading_teal", .39f, .35f, .63f, .62f).rectTransform,
+                Picture(page.transform, "loading_pink", .60f, .37f, .84f, .65f).rectTransform
             };
-            Label(page.transform, "PREPARING YOUR WORLD", .13f, .33f, .87f, .39f, 35, Color.white, TextAnchor.MiddleCenter);
-            loadingStatus = Label(page.transform, "Starting...", .10f, .24f, .90f, .31f, 27, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, "PREPARING YOUR WORLD", .13f, .27f, .87f, .34f, 35, Ink, TextAnchor.MiddleCenter);
+            loadingStatus = Label(page.transform, "Starting...", .10f, .19f, .90f, .25f, 27, Ink, TextAnchor.MiddleCenter);
             StartCoroutine(RequestCameraAndLoad());
         }
 
@@ -459,8 +497,10 @@ namespace CityBuilder
 
         private void TextButton(Transform parent, string value, float x1, float y1, float x2, float y2, UnityEngine.Events.UnityAction action, int size = 28)
         {
-            var text = Label(parent, value, x1, y1, x2, y2, size, Color.white, TextAnchor.MiddleCenter);
-            text.raycastTarget = true; var button = text.gameObject.AddComponent<Button>(); button.targetGraphic = text; button.onClick.AddListener(action);
+            var face = Picture(parent, "field", x1, y1, x2, y2);
+            face.name = value; face.preserveAspect = false; face.raycastTarget = true;
+            Label(face.transform, value, .025f, .05f, .975f, .95f, size, Ink, TextAnchor.MiddleCenter);
+            var button = face.gameObject.AddComponent<Button>(); button.targetGraphic = face; button.onClick.AddListener(action);
         }
 
         private InputField Field(Transform parent, string placeholder, string value, float x1, float y1, float x2, float y2, bool numeric)
