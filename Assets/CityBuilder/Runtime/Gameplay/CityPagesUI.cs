@@ -33,21 +33,22 @@ namespace CityBuilder
             pageKind = kind;
             bridge.Interaction?.CancelAll();
             bridge.Game.UIOverlayOpen = true;
-            // The Figma community export is artwork meant to reach under the system
-            // insets.  Other functional pages retain safe-area layout.
-            var parent = kind == "community" ? fullScreenParent : safe;
+            string figmaResource = FigmaResource(kind);
+            bool figmaPage = !string.IsNullOrEmpty(figmaResource) && Resources.Load<Texture2D>(figmaResource);
+            // Figma exports are artwork meant to reach under the system insets.
+            // The plain editing page retains the original safe-area layout.
+            var parent = figmaPage ? fullScreenParent : safe;
             page = Rect("Page " + kind, parent, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             page.offsetMin = page.offsetMax = Vector2.zero;
             page.SetAsLastSibling();
-            bool figmaCommunity = kind == "community" && Resources.Load<Texture2D>("社区界面/iPhone 17 - 250");
-            if (figmaCommunity)
+            if (figmaPage)
             {
                 var background = page.gameObject.AddComponent<RawImage>();
-                background.texture = Resources.Load<Texture2D>("社区界面/iPhone 17 - 250");
+                background.texture = Resources.Load<Texture2D>(figmaResource);
                 background.color = Color.white;
                 background.raycastTarget = false;
-
-                BuildCommunityNavigation();
+                if (kind == "community") BuildCommunityNavigation();
+                else BuildFigmaBackNavigation();
             }
             else
             {
@@ -55,6 +56,7 @@ namespace CityBuilder
                 Button("Back", "<  BACK", new Vector2(0, 1), new Vector2(130, -80), new Vector2(200, 64), Teal, Close);
             }
             if (kind == "profile") BuildProfile();
+            else if (kind == "profile-edit") BuildProfileEditor();
             else if (kind == "inventory") BuildInventory();
             else if (kind == "community") BuildCommunity();
             else if (kind == "npc-log") BuildNpcLog();
@@ -113,7 +115,39 @@ namespace CityBuilder
             CityInterfaceArt.Button(asset, page, new Vector2(.5f, 1), position, new Vector2(92, 92), action);
         }
 
+        private static string FigmaResource(string kind)
+        {
+            if (kind == "community") return "社区界面/iPhone 17 - 250";
+            if (kind == "progress") return "收集进度界面/iPhone 17 - 250";
+            if (kind == "profile") return "个人主页界面/iPhone 17 - 250";
+            return null;
+        }
+
+        private void BuildFigmaBackNavigation()
+        {
+            var back = Rect("Back", page, new Vector2(0, 1), new Vector2(0, 1), new Vector2(105, -125), new Vector2(110, 110));
+            var image = back.gameObject.AddComponent<Image>();
+            image.color = Color.clear;
+            var button = back.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(Close);
+            Label("<", new Vector2(.5f, .5f), Vector2.zero, new Vector2(100, 110), 105, Ink, back);
+        }
+
         private void BuildProfile()
+        {
+            if (Resources.Load<Texture2D>(FigmaResource("profile")))
+            {
+                // The pencil and Settings row lead to the existing editable profile
+                // form, while this screen keeps the Figma profile layout intact.
+                TransparentButton("Edit profile", new Vector2(.5f, 1), new Vector2(250, -500), new Vector2(140, 140), () => Open("profile-edit"));
+                TransparentButton("Profile settings", new Vector2(.5f, 1), new Vector2(0, -2050), new Vector2(820, 170), () => Open("profile-edit"));
+                return;
+            }
+            BuildProfileEditor();
+        }
+
+        private void BuildProfileEditor()
         {
             Label("Profile", new Vector2(.5f, 1), new Vector2(0, -175), new Vector2(800, 80), 58, Color.white);
             NewArt("profile_icon", new Vector2(.5f, 1), new Vector2(0, -365), new Vector2(240, 240));
@@ -147,6 +181,37 @@ namespace CityBuilder
 
         private void BuildProgress()
         {
+            if (Resources.Load<Texture2D>(FigmaResource("progress")))
+            {
+                int totalTypes = 0;
+                var validDefinitions = new HashSet<int>();
+                var catalogEntries = bridge.Game.Settings && bridge.Game.Settings.BuildingCatalog ? bridge.Game.Settings.BuildingCatalog.Entries : null;
+                if (catalogEntries != null)
+                    for (int i = 0; i < catalogEntries.Length; i++)
+                        if (catalogEntries[i] != null && catalogEntries[i].Prefab) { totalTypes++; validDefinitions.Add(i); }
+
+                var ownedDefinitions = new HashSet<int>();
+                var currentModel = bridge.Game.Model;
+                if (currentModel != null)
+                    foreach (var record in currentModel.Records.Values)
+                        if (!record.IsBase && record.Location != BuildingLocation.Collectible &&
+                            !(record.Location == BuildingLocation.Dragging && record.DragSource == BuildingLocation.Collectible) &&
+                            validDefinitions.Contains(record.Definition)) ownedDefinitions.Add(record.Definition);
+
+                float completion = totalTypes > 0 ? (float)ownedDefinitions.Count / totalTypes : 0;
+                int residents = currentModel != null && currentModel.Population != null ? currentModel.Population.Count : 0;
+                int placed = currentModel != null ? currentModel.PlacedBuildingCount : 0;
+                Label(Mathf.RoundToInt(completion * 100) + "%", new Vector2(.5f, 1), new Vector2(0, -1260), new Vector2(600, 100), 70, Ink);
+                var track = Rect("Progress track", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -1370), new Vector2(700, 34));
+                track.gameObject.AddComponent<Image>().color = new Color(.18f, .16f, .27f, .18f);
+                var fill = Rect("Progress fill", track, Vector2.zero, new Vector2(completion, 1), Vector2.zero, Vector2.zero);
+                fill.offsetMin = fill.offsetMax = Vector2.zero; fill.gameObject.AddComponent<Image>().color = Teal;
+                Label("CURRENTLY OWNED BUILDING TYPES", new Vector2(.5f, 1), new Vector2(0, -1480), new Vector2(850, 52), 26, Ink);
+                Label(ownedDefinitions.Count + " / " + totalTypes, new Vector2(.5f, 1), new Vector2(0, -1560), new Vector2(650, 90), 48, Ink);
+                Label("BUILDINGS PLACED   " + placed, new Vector2(.5f, 1), new Vector2(0, -1710), new Vector2(750, 58), 32, Ink);
+                Label("RESIDENTS   " + residents, new Vector2(.5f, 1), new Vector2(0, -1790), new Vector2(750, 58), 32, Ink);
+                return;
+            }
             Art("progress_title", new Vector2(.5f, 1), new Vector2(0, -190), new Vector2(720, 49));
             NewArt("achievement", new Vector2(.5f, 1), new Vector2(0, -285), new Vector2(90, 104));
             int total = 0;
@@ -229,6 +294,12 @@ namespace CityBuilder
             var rect = Rect(name, page, anchor, anchor, pos, size); var image = rect.gameObject.AddComponent<Image>(); image.color = color;
             var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image; button.onClick.AddListener(action);
             var text = Label(caption, new Vector2(.5f, .5f), Vector2.zero, size, 27, Color.white, rect); text.fontStyle = FontStyle.Bold;
+        }
+        private void TransparentButton(string name, Vector2 anchor, Vector2 position, Vector2 size, UnityEngine.Events.UnityAction action)
+        {
+            var rect = Rect(name, page, anchor, anchor, position, size);
+            var image = rect.gameObject.AddComponent<Image>(); image.color = Color.clear;
+            var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image; button.onClick.AddListener(action);
         }
         private static RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max, Vector2 pos, Vector2 size)
         {

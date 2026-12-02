@@ -10,7 +10,7 @@ namespace CityBuilder
         private EasyARCityBridge bridge;
         private RectTransform safe, canvasRoot;
         private RawImage card;
-        private GameObject tutorial, modeSelection, modeSelectionBackground;
+        private GameObject tutorial, modeSelection, modeSelectionBackground, topNavigation, inventoryControl;
         private Image collectionTab, buildTab;
         private Text counter, inventory, placementHint;
         private Button collectionButton, buildButton;
@@ -74,6 +74,7 @@ namespace CityBuilder
             // Top navigation shared by Build and Loot.  The callbacks below are the
             // existing ones, so this layout change does not alter mode or Home logic.
             var topBar = Rect("Mode navigation", safe, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, new Vector2(0, 190));
+            topNavigation = topBar.gameObject;
             topBar.pivot = new Vector2(.5f, 1);
             var topBackground = topBar.gameObject.AddComponent<Image>();
             topBackground.color = Color.white;
@@ -88,8 +89,9 @@ namespace CityBuilder
             buildTab = buildButton.GetComponent<Image>(); collectionTab = collectionButton.GetComponent<Image>();
             placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(0, -225), new Vector2(600, 70), 25);
             placementHint.text = "Scan a flat surface, then tap PLACE";
-            CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(85, 220),
+            var inventoryButton = CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(85, 220),
                 new Vector2(112, 112), () => pages.Open("inventory"));
+            inventoryControl = inventoryButton.gameObject;
             inventory = Label("Inventory count", safe, new Vector2(0, 0), new Vector2(185, 220), new Vector2(90, 56), 30);
             inventory.alignment = TextAnchor.MiddleLeft;
             var detection = gameObject.AddComponent<CityDetectionLabel>(); detection.Bind(bridge, safe);
@@ -120,6 +122,10 @@ namespace CityBuilder
         {
             if (!modeSelection || (pages && pages.IsOpen)) return;
             tutorial.SetActive(false);
+            if (topNavigation) topNavigation.SetActive(false);
+            if (inventoryControl) inventoryControl.SetActive(false);
+            if (inventory) inventory.gameObject.SetActive(false);
+            if (placementHint) placementHint.gameObject.SetActive(false);
             if (modeSelectionBackground) modeSelectionBackground.SetActive(true);
             modeSelection.SetActive(true); modeSelection.transform.SetAsLastSibling();
             bridge.Interaction?.CancelAll(); bridge.Game.CancelDrag(); bridge.Game.UIOverlayOpen = true;
@@ -128,6 +134,9 @@ namespace CityBuilder
         {
             modeSelection.SetActive(false);
             if (modeSelectionBackground) modeSelectionBackground.SetActive(false);
+            if (topNavigation) topNavigation.SetActive(true);
+            if (inventoryControl) inventoryControl.SetActive(true);
+            if (inventory) inventory.gameObject.SetActive(true);
             bridge.Game.UIOverlayOpen = false;
             bridge.QuickCollection.SetActive(collection); RefreshMode(collection);
         }
@@ -158,7 +167,10 @@ namespace CityBuilder
                 safe.offsetMin = safe.offsetMax = Vector2.zero;
             }
             bool collection = bridge.QuickCollection.Active;
-            if (placementHint) placementHint.gameObject.SetActive(!collection && bridge.Placement && !bridge.Placement.IsPlaced);
+            bool selectingMode = modeSelection && modeSelection.activeSelf;
+            if (placementHint) placementHint.gameObject.SetActive(!selectingMode && !collection && bridge.Placement && !bridge.Placement.IsPlaced);
+            if (inventoryControl) inventoryControl.SetActive(!selectingMode);
+            if (inventory) inventory.gameObject.SetActive(!selectingMode);
             if (!initialized || collection != lastCollection) RefreshMode(collection);
             if (bridge.Placement && bridge.Placement.PlaceButton && bridge.Placement.ButtonLabel)
             {
