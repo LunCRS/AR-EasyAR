@@ -178,7 +178,7 @@ if (backgroundTexture)
             Back(ShowRegister);
             player = Field(page.transform, "Enter your name", PlayerPrefs.GetString(PlayerNameKey, ""), .15f, .53f, .85f, .605f, false);
             error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f, () => {
+            ImageButton(page.transform, "confirm", .33f, .40f, .67f, .51f, () => {
                 string value = player.text.Trim();
                 if (string.IsNullOrEmpty(value)) { error.text = "Please enter your name."; return; }
                 PlayerPrefs.SetString(PlayerNameKey, value); PlayerPrefs.Save(); ShowWorldName();
@@ -209,7 +209,7 @@ if (backgroundTexture)
     
             world = Field(page.transform, "Enter your world name", PlayerPrefs.GetString(WorldNameKey, ""), .15f, .53f, .85f, .605f, false);
             error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .36f, .33f, .64f, .425f, () => {
+            ImageButton(page.transform, "confirm", .33f, .40f, .67f, .51f, () => {
                 string value = world.text.Trim();
                 if (string.IsNullOrEmpty(value)) { error.text = "Please enter a world name."; return; }
                 PlayerPrefs.SetString(WorldNameKey, value); PlayerPrefs.SetInt(CompletedKey, 1); PlayerPrefs.Save(); EnterGame();
@@ -256,15 +256,22 @@ if (backgroundTexture)
         {
             if (loading) return;
             loading = true;
-            SetBackground("loading_background");
+            // Use the imported Figma loading background; the animated characters
+            // remain live Unity elements above it rather than a prerecorded video.
+            var loadingBackground = Resources.Load<Texture2D>("背景界面/iPhone 17 - 253");
+            background.texture = loadingBackground ? loadingBackground : Resources.Load<Texture2D>(AssetRoot + "loading_background");
+            background.color = background.texture ? Color.white : Ink;
             NewPage("Preparing your world");
+            // Match the supplied loading-motion composition: three larger
+            // characters sit together around the centre and retain their live
+            // bobbing animation from Update().
             loadingCharacters = new[] {
-                Picture(page.transform, "loading_white", .17f, .43f, .35f, .62f).rectTransform,
-                Picture(page.transform, "loading_teal", .41f, .43f, .59f, .62f).rectTransform,
-                Picture(page.transform, "loading_pink", .65f, .43f, .83f, .62f).rectTransform
+                Picture(page.transform, "loading_white", .18f, .37f, .40f, .62f).rectTransform,
+                Picture(page.transform, "loading_teal", .39f, .35f, .63f, .62f).rectTransform,
+                Picture(page.transform, "loading_pink", .60f, .37f, .84f, .65f).rectTransform
             };
-            Label(page.transform, "PREPARING YOUR WORLD", .13f, .33f, .87f, .39f, 35, Color.white, TextAnchor.MiddleCenter);
-            loadingStatus = Label(page.transform, "Starting...", .10f, .24f, .90f, .31f, 27, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, "PREPARING YOUR WORLD", .13f, .27f, .87f, .34f, 35, Ink, TextAnchor.MiddleCenter);
+            loadingStatus = Label(page.transform, "Starting...", .10f, .19f, .90f, .25f, 27, Ink, TextAnchor.MiddleCenter);
             StartCoroutine(RequestCameraAndLoad());
         }
 

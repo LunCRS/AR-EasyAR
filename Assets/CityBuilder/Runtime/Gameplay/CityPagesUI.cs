@@ -97,7 +97,11 @@ namespace CityBuilder
             var backButton = back.gameObject.AddComponent<Button>();
             backButton.targetGraphic = backImage;
             backButton.onClick.AddListener(Close);
-            Label("<", new Vector2(.5f, .5f), Vector2.zero, new Vector2(125, 120), 82, Ink, back);
+            var backIcon = Rect("Back icon", back, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(76, 76));
+            var backIconImage = backIcon.gameObject.AddComponent<RawImage>();
+            backIconImage.texture = Resources.Load<Texture2D>("社区界面/Vector 45");
+            backIconImage.color = Color.white;
+            backIconImage.raycastTarget = false;
 
             CommunityIconButton("world_icon", header, new Vector2(-180, -35), () => Open("community"));
             CommunityIconButton("achievement", header, new Vector2(0, -35), () => Open("progress"));
