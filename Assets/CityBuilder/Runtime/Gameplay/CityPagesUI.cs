@@ -9,6 +9,7 @@ namespace CityBuilder
     {
         private EasyARCityBridge bridge;
         private RectTransform safe, fullScreenParent, page;
+        private RectTransform inventoryContent;
         private InputField player;
         public bool IsOpen => page;
         // Shared with CityPagesInventory.cs (this class is split across partial files).
@@ -29,6 +30,7 @@ namespace CityBuilder
             if (!bridge || !bridge.Game || !safe) return;
             ReleaseInventoryPreviews();
             discardDialog = null;
+            inventoryContent = null;
             if (page) { page.gameObject.SetActive(false); BuildingFeedbackGeometry.Dispose(page.gameObject); }
             pageKind = kind;
             bridge.Interaction?.CancelAll();
@@ -36,17 +38,70 @@ namespace CityBuilder
             string figmaResource = FigmaResource(kind);
             bool figmaPage = !string.IsNullOrEmpty(figmaResource) && Resources.Load<Texture2D>(figmaResource);
             // Figma exports are artwork meant to reach under the system insets.
-            // The plain editing page retains the original safe-area layout.
-            var parent = figmaPage ? fullScreenParent : safe;
+            // Backpack is the exception: it is a content panel below the persistent
+            // Home/Loot/Build header, rather than a page that replaces that header.
+            bool belowGameplayHeader = kind == "inventory";
+            var parent = figmaPage && !belowGameplayHeader ? fullScreenParent : safe;
             page = Rect("Page " + kind, parent, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            page.offsetMin = page.offsetMax = Vector2.zero;
+            page.offsetMin = belowGameplayHeader ? new Vector2(0, -80) : Vector2.zero;
+            page.offsetMax = Vector2.zero;
             page.SetAsLastSibling();
             if (figmaPage)
             {
-                var background = page.gameObject.AddComponent<RawImage>();
-                background.texture = Resources.Load<Texture2D>(figmaResource);
-                background.color = Color.white;
-                background.raycastTarget = false;
+                if (kind == "inventory")
+                {
+                    // Fill the complete available page first, including the bottom
+                    // safe-area inset. The Figma backpack artwork itself begins
+                    // below the persistent gameplay header.
+                    var fill = page.gameObject.AddComponent<Image>();
+                    fill.color = new Color(.965f, .95f, .92f, 1f);
+                    fill.raycastTarget = false;
+                    inventoryContent = Rect("Backpack Figma content", page, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                    inventoryContent.offsetMin = new Vector2(0, 80);
+                    inventoryContent.offsetMax = new Vector2(0, -290);
+                    var foreground = inventoryContent.gameObject.AddComponent<RawImage>();
+                    foreground.texture = Resources.Load<Texture2D>(figmaResource);
+                    foreground.color = Color.white;
+                    foreground.raycastTarget = false;
+                }
+                else
+                {
+                // The settings export intentionally has transparent areas between
+                // its cards. Use its Figma background beneath it so the AR camera
+                // never leaks through those areas.
+                var settingsBackground = kind == "settings"
+                    ? Resources.Load<Texture2D>("背景界面/iPhone 17 - 253") : null;
+                bool needsForegroundLayer = settingsBackground || kind == "npc-log";
+                if (settingsBackground)
+                {
+                    var background = page.gameObject.AddComponent<RawImage>();
+                    background.texture = settingsBackground;
+                    background.color = Color.white;
+                    background.raycastTarget = false;
+                }
+                else if (kind == "npc-log")
+                {
+                    var background = page.gameObject.AddComponent<Image>();
+                    background.color = new Color(.08f, .10f, .18f, 1f);
+                    background.raycastTarget = false;
+                }
+                else
+                {
+                    var background = page.gameObject.AddComponent<RawImage>();
+                    background.texture = Resources.Load<Texture2D>(figmaResource);
+                    background.color = Color.white;
+                    background.raycastTarget = false;
+                }
+                if (needsForegroundLayer)
+                {
+                    var foreground = Rect(kind + " foreground", page, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                    foreground.offsetMin = foreground.offsetMax = Vector2.zero;
+                    var foregroundImage = foreground.gameObject.AddComponent<RawImage>();
+                    foregroundImage.texture = Resources.Load<Texture2D>(figmaResource);
+                    foregroundImage.color = Color.white;
+                    foregroundImage.raycastTarget = false;
+                }
+                }
                 BuildFigmaNavigation(kind);
             }
             else
@@ -59,6 +114,7 @@ namespace CityBuilder
             else if (kind == "inventory") BuildInventory();
             else if (kind == "community") BuildCommunity();
             else if (kind == "npc-log") BuildNpcLog();
+            else if (kind == "settings") BuildSettings();
             else BuildProgress();
         }
 
@@ -66,6 +122,7 @@ namespace CityBuilder
         {
             if (page) { page.gameObject.SetActive(false); BuildingFeedbackGeometry.Dispose(page.gameObject); }
             page = null;
+            inventoryContent = null;
             ReleaseInventoryPreviews();
             inventoryRevision = null;
             if (bridge && bridge.Game) bridge.Game.UIOverlayOpen = false;
@@ -77,6 +134,21 @@ namespace CityBuilder
 
         private void BuildFigmaNavigation(string activePage)
         {
+            if (activePage == "settings")
+            {
+                BuildSettingsHeader();
+                return;
+            }
+            if (activePage == "npc-log")
+            {
+                BuildNpcLogBackButton();
+                return;
+            }
+            if (activePage == "inventory")
+            {
+                BuildInventoryCloseButton();
+                return;
+            }
             // This header stays identical as the user switches among the three
             // Figma pages; only its underline and the page content change.
             // The exported artwork has no reusable header behind the controls.
@@ -113,6 +185,59 @@ namespace CityBuilder
             underlineImage.raycastTarget = false;
         }
 
+        private void BuildSettingsHeader()
+        {
+            // Settings is a detail page, not one of the three top-level tabs.
+            // Keep the Figma "back + SETTINGS" header and return to the profile
+            // that opened it.
+            var header = Rect("Settings navigation", page, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, new Vector2(0, 290));
+            header.pivot = new Vector2(.5f, 1f);
+            var headerImage = header.gameObject.AddComponent<Image>();
+            headerImage.color = Color.white;
+            headerImage.raycastTarget = false;
+
+            var back = Rect("Back to profile", header, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(115, -35), new Vector2(140, 130));
+            var backImage = back.gameObject.AddComponent<Image>();
+            backImage.color = Color.clear;
+            var backButton = back.gameObject.AddComponent<Button>();
+            backButton.targetGraphic = backImage;
+            backButton.onClick.AddListener(() => Open("profile"));
+            var backIcon = Rect("Back icon", back, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(76, 76));
+            var backIconImage = backIcon.gameObject.AddComponent<RawImage>();
+            backIconImage.texture = Resources.Load<Texture2D>("社区界面/Vector 45");
+            backIconImage.color = Color.white;
+            backIconImage.raycastTarget = false;
+
+            var title = Label("SETTINGS", new Vector2(.5f, .5f), new Vector2(0, -35), new Vector2(500, 100), 56, Ink, header);
+            title.fontStyle = FontStyle.Bold;
+        }
+
+        private void BuildNpcLogBackButton()
+        {
+            // The Figma export already contains the CITIZEN LOG header and its
+            // arrow. Add only the invisible hit target so the artwork is not
+            // replaced by the top-level navigation bar.
+            var back = Rect("Back to profile", page, new Vector2(0, 1), new Vector2(0, 1), new Vector2(85, -185), new Vector2(140, 130));
+            var image = back.gameObject.AddComponent<Image>();
+            image.color = Color.clear;
+            var button = back.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(() => Open("profile"));
+        }
+
+        private void BuildInventoryCloseButton()
+        {
+            // Group 611 already draws the red X. This is its hit target only;
+            // closing returns to the normal AR/game view via the existing Close().
+            var parent = inventoryContent ? inventoryContent : page;
+            var close = Rect("Close backpack", parent, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-110, -100), new Vector2(175, 175));
+            var image = close.gameObject.AddComponent<Image>();
+            image.color = Color.clear;
+            var button = close.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(Close);
+        }
+
         private void CommunityIconButton(string asset, Transform parent, Vector2 position, UnityEngine.Events.UnityAction action)
         {
             CityInterfaceArt.Button(asset, parent, new Vector2(.5f, .5f), position, new Vector2(92, 92), action);
@@ -123,6 +248,9 @@ namespace CityBuilder
             if (kind == "community") return "社区界面/iPhone 17 - 250";
             if (kind == "progress") return "收集进度界面/iPhone 17 - 250";
             if (kind == "profile") return "个人主页界面/iPhone 17 - 250";
+            if (kind == "settings") return "设置页面/iPhone 17 - 246";
+            if (kind == "npc-log") return "NPC Log 界面/iPhone 17 - 251";
+            if (kind == "inventory") return "背包界面/Group 611";
             return null;
         }
 
@@ -143,13 +271,10 @@ namespace CityBuilder
             // the old dark profile page.
             player = FigmaNameField();
             player.onEndEdit.AddListener(_ => SaveProfileValues());
-            // These are deliberately separate buttons: their destinations will
-            // be wired in the next interaction pass, without replacing the
-            // profile artwork or making the whole row an accidental hotspot.
-            FigmaProfileMenuArrow("Citizen Log", new Vector2(365, -1420));
+            FigmaProfileMenuArrow("Citizen Log", new Vector2(365, -1420), () => Open("npc-log"));
             FigmaProfileMenuArrow("My Cities", new Vector2(365, -1625));
             FigmaProfileMenuArrow("Album", new Vector2(365, -1850));
-            FigmaProfileMenuArrow("Settings", new Vector2(365, -2070));
+            FigmaProfileMenuArrow("Settings", new Vector2(365, -2070), () => Open("settings"));
         }
 
         private void BuildProfileEditor()
@@ -252,6 +377,7 @@ namespace CityBuilder
 
         private void BuildNpcLog()
         {
+            if (Resources.Load<Texture2D>(FigmaResource("npc-log"))) return;
             Label("NPC OBSERVATION LOG", new Vector2(.5f, 1), new Vector2(0, -175), new Vector2(900, 80), 48, Color.white);
             var cards = bridge.Game.Dialogue != null ? bridge.Game.Dialogue.Log.Cards : null;
             if (cards == null || cards.Count == 0)
@@ -273,6 +399,18 @@ namespace CityBuilder
                 y -= 18;
                 if (y < -1700) break;
             }
+        }
+
+        private void BuildSettings()
+        {
+            if (Resources.Load<Texture2D>(FigmaResource("settings"))) return;
+            // The page normally arrives as a Figma Converter export at the resource
+            // path above. Keep a usable, explicit fallback if that export has not
+            // been generated into Resources yet.
+            Label("SETTINGS", new Vector2(.5f, 1), new Vector2(0, -175), new Vector2(900, 80), 52, Color.white);
+            Label("The iPhone 17-246 settings design has not been exported to Resources.",
+                new Vector2(.5f, 1), new Vector2(0, -340), new Vector2(900, 120), 30,
+                new Color(.78f, .86f, .88f));
         }
 
         private InputField Field(Vector2 position, string value)
@@ -298,16 +436,14 @@ namespace CityBuilder
             input.text = PlayerPrefs.GetString(CityOnboarding.PlayerNameKey, "USER 1");
             return input;
         }
-        private void FigmaProfileMenuArrow(string rowName, Vector2 position)
+        private void FigmaProfileMenuArrow(string rowName, Vector2 position, UnityEngine.Events.UnityAction action = null)
         {
             var rect = Rect(rowName + " navigation", page, new Vector2(.5f, 1), new Vector2(.5f, 1), position, new Vector2(76, 76));
             var image = rect.gameObject.AddComponent<RawImage>();
             image.texture = Resources.Load<Texture2D>("个人主页界面/Group 454");
-            // A Button is added now so these four visual affordances are ready
-            // for their forthcoming destinations, but no speculative navigation
-            // is introduced before those screens are defined.
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
+            if (action != null) button.onClick.AddListener(action);
         }
 
         private void Art(string asset, Vector2 anchor, Vector2 pos, Vector2 size)

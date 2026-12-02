@@ -11,8 +11,8 @@ namespace CityBuilder
         private RectTransform safe, canvasRoot;
         private RawImage card;
         private GameObject tutorial, modeSelection, modeSelectionBackground, topNavigation, inventoryControl;
-        private Image collectionTab, buildTab;
-        private Text counter, inventory, placementHint;
+        private RawImage modeSwitch;
+        private Text counter, inventory;
         private Button collectionButton, buildButton;
         private bool lastCollection, initialized, tutorialCollection, needsRelease;
         private CityPagesUI pages;
@@ -84,21 +84,18 @@ namespace CityBuilder
             topBackground.raycastTarget = false;
             var home = ImageButton("Home", topBar, "home", new Vector2(0, .5f), new Vector2(94, -35), new Vector2(68, 68));
             home.onClick.AddListener(() => pages.Open("community"));
-            CityInterfaceArt.Art("mode_track", topBar, new Vector2(.5f, .5f), new Vector2(0, -35), new Vector2(500, 98));
-            buildButton = CityInterfaceArt.Button("build_tab", topBar, new Vector2(.5f, .5f), new Vector2(-120, -35),
-                new Vector2(230, 68), () => bridge.QuickCollection.SetActive(false));
-            collectionButton = CityInterfaceArt.Button("loot_tab", topBar, new Vector2(.5f, .5f), new Vector2(120, -35),
-                new Vector2(230, 68), () => bridge.QuickCollection.SetActive(true));
-            buildTab = buildButton.GetComponent<Image>(); collectionTab = collectionButton.GetComponent<Image>();
-            placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(0, -225), new Vector2(600, 70), 25);
-            placementHint.text = "Scan a flat surface, then tap PLACE";
+            var modeSwitchRect = Rect("Mode switch artwork", topBar, new Vector2(.5f, .5f), new Vector2(.5f, .5f),
+                new Vector2(0, -35), new Vector2(500, 98));
+            modeSwitch = modeSwitchRect.gameObject.AddComponent<RawImage>();
+            modeSwitch.texture = Resources.Load<Texture2D>("切换模式UI/Group 524");
+            modeSwitch.raycastTarget = false;
+            collectionButton = ModeSwitchButton("Loot mode", topBar, new Vector2(-125, -35), () => bridge.QuickCollection.SetActive(true));
+            buildButton = ModeSwitchButton("Build mode", topBar, new Vector2(125, -35), () => bridge.QuickCollection.SetActive(false));
             var inventoryButton = CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(85, 220),
                 new Vector2(112, 112), () => pages.Open("inventory"));
             inventoryControl = inventoryButton.gameObject;
             inventory = Label("Inventory count", safe, new Vector2(0, 0), new Vector2(185, 220), new Vector2(90, 56), 30);
             inventory.alignment = TextAnchor.MiddleLeft;
-            var detection = gameObject.AddComponent<CityDetectionLabel>(); detection.Bind(bridge, safe);
-
             tutorial = new GameObject("Mode tutorial", typeof(RectTransform)); tutorial.transform.SetParent(safe, false);
             var tutorialRect = (RectTransform)tutorial.transform; tutorialRect.anchorMin = Vector2.zero; tutorialRect.anchorMax = Vector2.one;
             tutorialRect.offsetMin = tutorialRect.offsetMax = Vector2.zero;
@@ -130,7 +127,6 @@ namespace CityBuilder
             if (topNavigation) topNavigation.SetActive(false);
             if (inventoryControl) inventoryControl.SetActive(false);
             if (inventory) inventory.gameObject.SetActive(false);
-            if (placementHint) placementHint.gameObject.SetActive(false);
             if (modeSelectionBackground) modeSelectionBackground.SetActive(true);
             modeSelection.SetActive(true); modeSelection.transform.SetAsLastSibling();
             bridge.Interaction?.CancelAll(); bridge.Game.CancelDrag(); bridge.Game.UIOverlayOpen = true;
@@ -173,7 +169,6 @@ namespace CityBuilder
             }
             bool collection = bridge.QuickCollection.Active;
             bool selectingMode = modeSelection && modeSelection.activeSelf;
-            if (placementHint) placementHint.gameObject.SetActive(!selectingMode && !collection && bridge.Placement && !bridge.Placement.IsPlaced);
             if (inventoryControl) inventoryControl.SetActive(!selectingMode);
             if (inventory) inventory.gameObject.SetActive(!selectingMode);
             if (!initialized || collection != lastCollection) RefreshMode(collection);
@@ -207,8 +202,7 @@ namespace CityBuilder
         {
             initialized = true; lastCollection = collection;
             collectionButton.interactable = !collection; buildButton.interactable = collection;
-            collectionTab.color = collection ? Color.white : new Color(1, 1, 1, .55f);
-            buildTab.color = collection ? new Color(1, 1, 1, .55f) : Color.white;
+            if (modeSwitch) modeSwitch.texture = Resources.Load<Texture2D>(collection ? "切换模式UI/Group 520" : "切换模式UI/Group 524");
             if (tutorial.activeSelf) tutorial.SetActive(false);
             bridge.Game.UIOverlayOpen = false;
             // The beginner tutorial is shown once per saved game. Re-entering the
@@ -244,6 +238,17 @@ namespace CityBuilder
         private bool TutorialWasCompleted()
         {
             return bridge && bridge.Game && CitySaveStorage.Load().TutorialCompleted;
+        }
+
+        private static Button ModeSwitchButton(string name, Transform parent, Vector2 position, UnityEngine.Events.UnityAction action)
+        {
+            var rect = Rect(name, parent, new Vector2(.5f, .5f), new Vector2(.5f, .5f), position, new Vector2(250, 98));
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = Color.clear;
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(action);
+            return button;
         }
 
         private static RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max, Vector2 pos, Vector2 size)

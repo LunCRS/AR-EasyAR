@@ -207,9 +207,9 @@ if (backgroundTexture)
 }
             Back(ShowPlayerName);
     
-            world = Field(page.transform, "Enter your world name", PlayerPrefs.GetString(WorldNameKey, ""), .15f, .53f, .85f, .605f, false);
-            error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .33f, .40f, .67f, .51f, () => {
+            world = Field(page.transform, "Enter your world name", PlayerPrefs.GetString(WorldNameKey, ""), .15f, .63f, .85f, .705f, false);
+            error = Label(page.transform, "", .12f, .56f, .88f, .61f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
+            ImageButton(page.transform, "confirm", .33f, .50f, .67f, .61f, () => {
                 string value = world.text.Trim();
                 if (string.IsNullOrEmpty(value)) { error.text = "Please enter a world name."; return; }
                 PlayerPrefs.SetString(WorldNameKey, value); PlayerPrefs.SetInt(CompletedKey, 1); PlayerPrefs.Save(); EnterGame();
