@@ -9,10 +9,10 @@ namespace CityBuilder
     {
         private EasyARCityBridge bridge;
         private RectTransform safe, fullScreenParent, page;
-        private InputField player, world;
+        private InputField player;
         public bool IsOpen => page;
+        // Shared with CityPagesInventory.cs (this class is split across partial files).
         private string pageKind;
-        private bool returnToCommunity;
         private static readonly Color Ink = new Color(.08f, .12f, .19f);
         private static readonly Color Pink = new Color(.99f, .22f, .37f);
         private static readonly Color Teal = new Color(.28f, .78f, .73f);
@@ -47,8 +47,7 @@ namespace CityBuilder
                 background.texture = Resources.Load<Texture2D>(figmaResource);
                 background.color = Color.white;
                 background.raycastTarget = false;
-                if (kind == "community") BuildCommunityNavigation();
-                else BuildFigmaBackNavigation();
+                BuildFigmaNavigation(kind);
             }
             else
             {
@@ -65,17 +64,10 @@ namespace CityBuilder
 
         private void Close()
         {
-            bool restoreCommunity = returnToCommunity && pageKind != "community";
             if (page) { page.gameObject.SetActive(false); BuildingFeedbackGeometry.Dispose(page.gameObject); }
             page = null;
             ReleaseInventoryPreviews();
             inventoryRevision = null;
-            if (restoreCommunity)
-            {
-                returnToCommunity = false;
-                Open("community");
-                return;
-            }
             if (bridge && bridge.Game) bridge.Game.UIOverlayOpen = false;
         }
 
@@ -83,36 +75,43 @@ namespace CityBuilder
         // It returns to the AR/game view without restarting the onboarding scene.
         public void ReturnToGameView() => Close();
 
-        private void OpenFromCommunity(string kind)
+        private void BuildFigmaNavigation(string activePage)
         {
-            returnToCommunity = true;
-            Open(kind);
-        }
+            // This header stays identical as the user switches among the three
+            // Figma pages; only its underline and the page content change.
+            // The exported artwork has no reusable header behind the controls.
+            // Keep this panel separate from the page artwork so every tab has the
+            // same readable navigation area, including beneath the device notch.
+            var header = Rect("Navigation background", page, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, new Vector2(0, 290));
+            header.pivot = new Vector2(.5f, 1f);
+            var headerImage = header.gameObject.AddComponent<Image>();
+            headerImage.color = Color.white;
+            headerImage.raycastTarget = false;
 
-        private void BuildCommunityNavigation()
-        {
-            // The Figma export supplies the artwork; live buttons preserve the
-            // Community, Achievement, and Profile feature links.
-            var back = Rect("Back", page, new Vector2(0, 1), new Vector2(0, 1), new Vector2(105, -125), new Vector2(110, 110));
+            // Keep every control inside the header.  CityModeUI uses this same
+            // centre line for its Home/Build/Loot controls, preventing a visual
+            // jump when the player changes between gameplay and these pages.
+            var back = Rect("Back", header, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(115, -35), new Vector2(140, 130));
             var backImage = back.gameObject.AddComponent<Image>();
             backImage.color = Color.clear;
             var backButton = back.gameObject.AddComponent<Button>();
             backButton.targetGraphic = backImage;
             backButton.onClick.AddListener(Close);
-            Label("<", new Vector2(.5f, .5f), Vector2.zero, new Vector2(100, 110), 105, Ink, back);
+            Label("<", new Vector2(.5f, .5f), Vector2.zero, new Vector2(125, 120), 82, Ink, back);
 
-            CommunityIconButton("world_icon", new Vector2(-180, -125), () => { });
-            var communityUnderline = Rect("Community selected", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(-180, -202), new Vector2(92, 9));
-            var underlineImage = communityUnderline.gameObject.AddComponent<Image>();
+            CommunityIconButton("world_icon", header, new Vector2(-180, -35), () => Open("community"));
+            CommunityIconButton("achievement", header, new Vector2(0, -35), () => Open("progress"));
+            CommunityIconButton("profile_icon", header, new Vector2(180, -35), () => Open("profile"));
+            float selectedX = activePage == "community" ? -180 : activePage == "progress" ? 0 : 180;
+            var underline = Rect("Selected navigation", header, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(selectedX, -113), new Vector2(92, 9));
+            var underlineImage = underline.gameObject.AddComponent<Image>();
             underlineImage.color = Ink;
             underlineImage.raycastTarget = false;
-            CommunityIconButton("achievement", new Vector2(0, -125), () => OpenFromCommunity("progress"));
-            CommunityIconButton("profile_icon", new Vector2(180, -125), () => OpenFromCommunity("profile"));
         }
 
-        private void CommunityIconButton(string asset, Vector2 position, UnityEngine.Events.UnityAction action)
+        private void CommunityIconButton(string asset, Transform parent, Vector2 position, UnityEngine.Events.UnityAction action)
         {
-            CityInterfaceArt.Button(asset, page, new Vector2(.5f, 1), position, new Vector2(92, 92), action);
+            CityInterfaceArt.Button(asset, parent, new Vector2(.5f, .5f), position, new Vector2(92, 92), action);
         }
 
         private static string FigmaResource(string kind)
@@ -123,28 +122,30 @@ namespace CityBuilder
             return null;
         }
 
-        private void BuildFigmaBackNavigation()
-        {
-            var back = Rect("Back", page, new Vector2(0, 1), new Vector2(0, 1), new Vector2(105, -125), new Vector2(110, 110));
-            var image = back.gameObject.AddComponent<Image>();
-            image.color = Color.clear;
-            var button = back.gameObject.AddComponent<Button>();
-            button.targetGraphic = image;
-            button.onClick.AddListener(Close);
-            Label("<", new Vector2(.5f, .5f), Vector2.zero, new Vector2(100, 110), 105, Ink, back);
-        }
-
         private void BuildProfile()
         {
             if (Resources.Load<Texture2D>(FigmaResource("profile")))
             {
-                // The pencil and Settings row lead to the existing editable profile
-                // form, while this screen keeps the Figma profile layout intact.
-                TransparentButton("Edit profile", new Vector2(.5f, 1), new Vector2(250, -500), new Vector2(140, 140), () => Open("profile-edit"));
-                TransparentButton("Profile settings", new Vector2(.5f, 1), new Vector2(0, -2050), new Vector2(820, 170), () => Open("profile-edit"));
+                BuildFigmaProfileEditor();
                 return;
             }
             BuildProfileEditor();
+        }
+
+        private void BuildFigmaProfileEditor()
+        {
+            // Keep profile editing on the Figma profile page.  This deliberately
+            // avoids the previous invisible pencil/Settings hotspots that opened
+            // the old dark profile page.
+            player = FigmaNameField();
+            player.onEndEdit.AddListener(_ => SaveProfileValues());
+            // These are deliberately separate buttons: their destinations will
+            // be wired in the next interaction pass, without replacing the
+            // profile artwork or making the whole row an accidental hotspot.
+            FigmaProfileMenuArrow("Citizen Log", new Vector2(365, -1420));
+            FigmaProfileMenuArrow("My Cities", new Vector2(365, -1625));
+            FigmaProfileMenuArrow("Album", new Vector2(365, -1850));
+            FigmaProfileMenuArrow("Settings", new Vector2(365, -2070));
         }
 
         private void BuildProfileEditor()
@@ -154,18 +155,21 @@ namespace CityBuilder
             NewArt("world_icon", new Vector2(.5f, 1), new Vector2(-390, -775), new Vector2(68, 68));
             Label("PLAYER NAME", new Vector2(.5f, 1), new Vector2(0, -545), new Vector2(750, 48), 27, Color.white);
             player = Field(new Vector2(0, -610), PlayerPrefs.GetString(CityOnboarding.PlayerNameKey, ""));
-            Label("WORLD NAME", new Vector2(.5f, 1), new Vector2(0, -710), new Vector2(750, 48), 27, Color.white);
-            world = Field(new Vector2(0, -775), PlayerPrefs.GetString(CityOnboarding.WorldNameKey, ""));
-            Button("Save", "SAVE PROFILE", new Vector2(.5f, 1), new Vector2(0, -875), new Vector2(370, 72), Pink, () => {
-                if (!string.IsNullOrWhiteSpace(player.text)) PlayerPrefs.SetString(CityOnboarding.PlayerNameKey, player.text.Trim());
-                if (!string.IsNullOrWhiteSpace(world.text)) PlayerPrefs.SetString(CityOnboarding.WorldNameKey, world.text.Trim());
-                PlayerPrefs.Save(); Close();
+            Button("Save", "SAVE PROFILE", new Vector2(.5f, 1), new Vector2(0, -735), new Vector2(370, 72), Pink, () => {
+                SaveProfileValues(); Close();
             });
             Art("album", new Vector2(.5f, 1), new Vector2(0, -1045), new Vector2(220, 54));
             Label("No photos yet", new Vector2(.5f, 1), new Vector2(0, -1160), new Vector2(750, 80), 36, Color.white);
             Label("Photo album coming soon", new Vector2(.5f, 1), new Vector2(0, -1230), new Vector2(750, 60), 27, new Color(.75f, .82f, .84f));
             Art("pink_character", new Vector2(.2f, 0), new Vector2(0, 180), new Vector2(100, 140));
             Art("white_character", new Vector2(.8f, 0), new Vector2(0, 180), new Vector2(100, 110));
+        }
+
+        private void SaveProfileValues()
+        {
+            if (player != null && !string.IsNullOrWhiteSpace(player.text))
+                PlayerPrefs.SetString(CityOnboarding.PlayerNameKey, player.text.Trim());
+            PlayerPrefs.Save();
         }
 
         private void BuildCommunity()
@@ -199,17 +203,20 @@ namespace CityBuilder
                             validDefinitions.Contains(record.Definition)) ownedDefinitions.Add(record.Definition);
 
                 float completion = totalTypes > 0 ? (float)ownedDefinitions.Count / totalTypes : 0;
-                int residents = currentModel != null && currentModel.Population != null ? currentModel.Population.Count : 0;
-                int placed = currentModel != null ? currentModel.PlacedBuildingCount : 0;
-                Label(Mathf.RoundToInt(completion * 100) + "%", new Vector2(.5f, 1), new Vector2(0, -1260), new Vector2(600, 100), 70, Ink);
-                var track = Rect("Progress track", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -1370), new Vector2(700, 34));
-                track.gameObject.AddComponent<Image>().color = new Color(.18f, .16f, .27f, .18f);
-                var fill = Rect("Progress fill", track, Vector2.zero, new Vector2(completion, 1), Vector2.zero, Vector2.zero);
-                fill.offsetMin = fill.offsetMax = Vector2.zero; fill.gameObject.AddComponent<Image>().color = Teal;
-                Label("CURRENTLY OWNED BUILDING TYPES", new Vector2(.5f, 1), new Vector2(0, -1480), new Vector2(850, 52), 26, Ink);
-                Label(ownedDefinitions.Count + " / " + totalTypes, new Vector2(.5f, 1), new Vector2(0, -1560), new Vector2(650, 90), 48, Ink);
-                Label("BUILDINGS PLACED   " + placed, new Vector2(.5f, 1), new Vector2(0, -1710), new Vector2(750, 58), 32, Ink);
-                Label("RESIDENTS   " + residents, new Vector2(.5f, 1), new Vector2(0, -1790), new Vector2(750, 58), 32, Ink);
+                int figmaResidents = currentModel != null && currentModel.Population != null ? currentModel.Population.Count : 0;
+                int figmaPlaced = currentModel != null ? currentModel.PlacedBuildingCount : 0;
+                FigmaProgressRing(completion);
+
+                // The reference layout uses cards, rather than a vertical list of
+                // labels.  Keep each card driven by the live game values.
+                FigmaProgressCard("Structure type", new Vector2(0, -1510),
+                    "STRUCTURE TYPE : " + ownedDefinitions.Count + "/" + totalTypes, completion, Teal);
+                float residentProgress = figmaResidents <= 0 ? 0 : Mathf.Clamp01(figmaResidents / 8f);
+                FigmaProgressCard("Residents", new Vector2(0, -1740),
+                    "RESIDENTS : " + figmaResidents, residentProgress, Teal);
+                float placedProgress = figmaPlaced <= 0 ? 0 : Mathf.Clamp01(figmaPlaced / 8f);
+                FigmaProgressCard("Buildings placed", new Vector2(0, -1970),
+                    "BUILDINGS PLACED : " + figmaPlaced, placedProgress, Pink);
                 return;
             }
             Art("progress_title", new Vector2(.5f, 1), new Vector2(0, -190), new Vector2(720, 49));
@@ -273,6 +280,31 @@ namespace CityBuilder
             text.supportRichText = false; input.textComponent = text; input.text = value;
             return input;
         }
+        private InputField FigmaNameField()
+        {
+            // Align the editable name with the pencil baked into the Figma page.
+            var rect = Rect("Player name", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -990), new Vector2(420, 88));
+            var background = rect.gameObject.AddComponent<RawImage>();
+            background.texture = Resources.Load<Texture2D>("个人主页界面/Rectangle 2138");
+            background.color = Color.white;
+            var input = rect.gameObject.AddComponent<InputField>(); input.targetGraphic = background; input.characterLimit = 32;
+            var text = Label("", new Vector2(.5f, .5f), Vector2.zero, new Vector2(370, 70), 44, Ink, rect);
+            text.fontStyle = FontStyle.Bold; text.alignment = TextAnchor.MiddleCenter; text.supportRichText = false;
+            input.textComponent = text;
+            input.text = PlayerPrefs.GetString(CityOnboarding.PlayerNameKey, "USER 1");
+            return input;
+        }
+        private void FigmaProfileMenuArrow(string rowName, Vector2 position)
+        {
+            var rect = Rect(rowName + " navigation", page, new Vector2(.5f, 1), new Vector2(.5f, 1), position, new Vector2(76, 76));
+            var image = rect.gameObject.AddComponent<RawImage>();
+            image.texture = Resources.Load<Texture2D>("个人主页界面/Group 454");
+            // A Button is added now so these four visual affordances are ready
+            // for their forthcoming destinations, but no speculative navigation
+            // is introduced before those screens are defined.
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+        }
 
         private void Art(string asset, Vector2 anchor, Vector2 pos, Vector2 size)
         {
@@ -295,11 +327,66 @@ namespace CityBuilder
             var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image; button.onClick.AddListener(action);
             var text = Label(caption, new Vector2(.5f, .5f), Vector2.zero, size, 27, Color.white, rect); text.fontStyle = FontStyle.Bold;
         }
-        private void TransparentButton(string name, Vector2 anchor, Vector2 position, Vector2 size, UnityEngine.Events.UnityAction action)
+        private void FigmaProgressRing(float progress)
         {
-            var rect = Rect(name, page, anchor, anchor, position, size);
-            var image = rect.gameObject.AddComponent<Image>(); image.color = Color.clear;
-            var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image; button.onClick.AddListener(action);
+            var ring = Rect("Overall progress ring", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -720), new Vector2(540, 540));
+            var image = ring.gameObject.AddComponent<RawImage>();
+            image.texture = ProgressRingTexture(progress);
+            image.raycastTarget = false;
+            Label(Mathf.RoundToInt(progress * 100) + "%", new Vector2(.5f, .5f), Vector2.zero, new Vector2(390, 170), 128, Teal, ring);
+        }
+
+        private void FigmaProgressCard(string name, Vector2 position, string caption, float progress, Color accent)
+        {
+            var card = Rect(name, page, new Vector2(.5f, 1), new Vector2(.5f, 1), position, new Vector2(820, 150));
+            var baseImage = card.gameObject.AddComponent<RawImage>();
+            baseImage.texture = RoundedRectTexture(Color.white);
+            baseImage.raycastTarget = false;
+            var fill = Rect("Fill", card, Vector2.zero, new Vector2(Mathf.Clamp01(progress), 1), Vector2.zero, Vector2.zero);
+            fill.offsetMin = new Vector2(8, 8); fill.offsetMax = new Vector2(-8, -8);
+            var fillImage = fill.gameObject.AddComponent<RawImage>();
+            fillImage.texture = RoundedRectTexture(accent);
+            fillImage.raycastTarget = false;
+            var text = Label(caption, new Vector2(.5f, .5f), new Vector2(-18, 0), new Vector2(660, 92), 34, Ink, card);
+            text.alignment = TextAnchor.MiddleLeft; text.fontStyle = FontStyle.Bold;
+            var arrow = Label(">", new Vector2(1, .5f), new Vector2(-62, 0), new Vector2(70, 90), 76, Ink, card);
+            arrow.fontStyle = FontStyle.Bold;
+        }
+
+        private static Texture2D RoundedRectTexture(Color color)
+        {
+            const int size = 128;
+            const float radius = 32f;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { hideFlags = HideFlags.DontSave, filterMode = FilterMode.Bilinear };
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = Mathf.Max(radius - x, x - (size - radius - 1));
+                    float dy = Mathf.Max(radius - y, y - (size - radius - 1));
+                    bool corner = dx > 0 && dy > 0;
+                    pixels[y * size + x] = !corner || dx * dx + dy * dy <= radius * radius ? color : Color.clear;
+                }
+            texture.SetPixels(pixels); texture.Apply(false, true); return texture;
+        }
+
+        private static Texture2D ProgressRingTexture(float progress)
+        {
+            const int size = 256;
+            const float outerRadius = 116f;
+            const float innerRadius = 78f;
+            var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { hideFlags = HideFlags.DontSave, filterMode = FilterMode.Bilinear };
+            var pixels = new Color[size * size];
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = x - size / 2f, dy = y - size / 2f, distance = Mathf.Sqrt(dx * dx + dy * dy);
+                    if (distance < innerRadius || distance > outerRadius) { pixels[y * size + x] = Color.clear; continue; }
+                    // 0° is the top of the dial, then increases clockwise.
+                    float angle = Mathf.Repeat(90f - Mathf.Atan2(dy, dx) * Mathf.Rad2Deg, 360f);
+                    pixels[y * size + x] = angle <= progress * 360f ? Teal : new Color(1f, 1f, 1f, .9f);
+                }
+            texture.SetPixels(pixels); texture.Apply(false, true); return texture;
         }
         private static RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max, Vector2 pos, Vector2 size)
         {

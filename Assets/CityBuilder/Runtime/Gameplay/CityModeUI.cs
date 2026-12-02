@@ -73,18 +73,21 @@ namespace CityBuilder
 
             // Top navigation shared by Build and Loot.  The callbacks below are the
             // existing ones, so this layout change does not alter mode or Home logic.
-            var topBar = Rect("Mode navigation", safe, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, new Vector2(0, 190));
+            // This is visual chrome, not safe-area-only content: parent it to the
+            // full canvas so the white header continues around the notch instead
+            // of leaving a black strip above the gameplay controls.
+            var topBar = Rect("Mode navigation", canvasRoot, new Vector2(0, 1), new Vector2(1, 1), Vector2.zero, new Vector2(0, 290));
             topNavigation = topBar.gameObject;
             topBar.pivot = new Vector2(.5f, 1);
             var topBackground = topBar.gameObject.AddComponent<Image>();
             topBackground.color = Color.white;
             topBackground.raycastTarget = false;
-            var home = ImageButton("Home", topBar, "home", new Vector2(0, .5f), new Vector2(94, 0), new Vector2(68, 68));
+            var home = ImageButton("Home", topBar, "home", new Vector2(0, .5f), new Vector2(94, -35), new Vector2(68, 68));
             home.onClick.AddListener(() => pages.Open("community"));
-            CityInterfaceArt.Art("mode_track", topBar, new Vector2(.5f, .5f), Vector2.zero, new Vector2(500, 98));
-            buildButton = CityInterfaceArt.Button("build_tab", topBar, new Vector2(.5f, .5f), new Vector2(-120, 0),
+            CityInterfaceArt.Art("mode_track", topBar, new Vector2(.5f, .5f), new Vector2(0, -35), new Vector2(500, 98));
+            buildButton = CityInterfaceArt.Button("build_tab", topBar, new Vector2(.5f, .5f), new Vector2(-120, -35),
                 new Vector2(230, 68), () => bridge.QuickCollection.SetActive(false));
-            collectionButton = CityInterfaceArt.Button("loot_tab", topBar, new Vector2(.5f, .5f), new Vector2(120, 0),
+            collectionButton = CityInterfaceArt.Button("loot_tab", topBar, new Vector2(.5f, .5f), new Vector2(120, -35),
                 new Vector2(230, 68), () => bridge.QuickCollection.SetActive(true));
             buildTab = buildButton.GetComponent<Image>(); collectionTab = collectionButton.GetComponent<Image>();
             placementHint = Label("Placement hint", safe, new Vector2(.5f, 1), new Vector2(0, -225), new Vector2(600, 70), 25);
@@ -100,9 +103,11 @@ namespace CityBuilder
             var tutorialRect = (RectTransform)tutorial.transform; tutorialRect.anchorMin = Vector2.zero; tutorialRect.anchorMax = Vector2.one;
             tutorialRect.offsetMin = tutorialRect.offsetMax = Vector2.zero;
             var shade = tutorial.AddComponent<UnityEngine.UI.Image>(); shade.color = CityTheme.Overlay; shade.raycastTarget = true;
-            card = Image("Tutorial card", tutorial.transform, "build_card", new Vector2(.5f, .55f), Vector2.zero, new Vector2(460, 580));
-            counter = Label("Tutorial page", tutorial.transform, new Vector2(.5f, .55f), new Vector2(0, -330), new Vector2(180, 40), 26);
-            var close = TextButton("Close tutorial", tutorial.transform, "X", new Vector2(.5f, .55f), new Vector2(250, 275), new Vector2(68, 68), Pink);
+            // The tutorial artwork contains the instructional copy.  It must be
+            // large enough to read on a phone, rather than a small floating card.
+            card = Image("Tutorial card", tutorial.transform, "build_card", new Vector2(.5f, .55f), Vector2.zero, new Vector2(760, 930));
+            counter = Label("Tutorial page", tutorial.transform, new Vector2(.5f, .55f), new Vector2(0, -510), new Vector2(220, 54), 32);
+            var close = TextButton("Close tutorial", tutorial.transform, "X", new Vector2(.5f, .55f), new Vector2(415, 430), new Vector2(82, 82), Pink);
             close.onClick.AddListener(CloseTutorial);
             tutorial.SetActive(false);
             BuildModeSelection();
