@@ -11,6 +11,9 @@ namespace CityBuilder
     {
         private EasyARCityBridge bridge;
         private RectTransform safe, fullScreenParent, page;
+        // CityPagesInventory uses this optional container when the Figma
+        // backpack artwork provides a dedicated content area.
+        private RectTransform inventoryContent;
         private InputField player, world;
         private Text accountStatus;
         private bool accountBusy;
@@ -37,6 +40,7 @@ namespace CityBuilder
             if (!bridge || !bridge.Game || !safe) return;
             ReleaseInventoryPreviews();
             discardDialog = null;
+            inventoryContent = null;
             if (page) { page.gameObject.SetActive(false); BuildingFeedbackGeometry.Dispose(page.gameObject); }
             player = world = null;
             accountStatus = null;
@@ -78,6 +82,7 @@ namespace CityBuilder
             if (accountBusy) return;
             if (page) { page.gameObject.SetActive(false); BuildingFeedbackGeometry.Dispose(page.gameObject); }
             page = null;
+            inventoryContent = null;
             ReleaseInventoryPreviews();
             inventoryRevision = null;
             if (bridge && bridge.Game) bridge.Game.UIOverlayOpen = false;
