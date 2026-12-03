@@ -100,11 +100,17 @@ namespace CityBuilder
         private IEnumerator RunPublicRoutine(IEnumerator routine)
         {
             publicBusy = true; lastOutcome = null;
+            if (draftView) draftView.SetActive(false);
             SetPublicBusyControls(); if (notice) notice.text = "Connecting...";
             try { yield return routine; }
             finally { publicBusy = false; nextPublicRefresh = Time.unscaledTime + 10; }
             if (!Active || Place == null) yield break;
-            if (publicMode) ShowPublicBrowse(lastOutcome ?? buildings.Error ?? buildings.Status);
+            if (publicMode && draft != null && publicScreen == "draft")
+            {
+                foreach (var control in panel.GetComponentsInChildren<Selectable>()) control.interactable = true;
+                UpdatePublicMode();
+            }
+            else if (publicMode) ShowPublicBrowse(lastOutcome ?? buildings.Error ?? buildings.Status);
             else if (notice) notice.text = "Network operation finished. Realign before using the community.";
         }
         private void SetPublicBusyControls()
@@ -194,8 +200,10 @@ namespace CityBuilder
             if (publicViewsRoot && existing != null)
             { var original = publicViewsRoot.Find(existing.id); if (original) original.gameObject.SetActive(false); }
             lockButton = Button(existing == null ? "LOCK POSITION" : "MOVE AGAIN", .04f, .245f, .49f, .32f, () => {
+                if (!Ready) return;
                 if (draftPositionLocked) { draftPositionLocked = false; lockButton.GetComponentInChildren<Text>().text = "LOCK POSITION"; }
-                else if (draftValid) { draftPositionLocked = true; lockButton.GetComponentInChildren<Text>().text = "MOVE AGAIN"; }
+                else if (DraftPositionFree()) { draftPositionLocked = true; lockButton.GetComponentInChildren<Text>().text = "MOVE AGAIN"; }
+                UpdatePublicMode();
             });
             Button("CHANGE COLOR", .51f, .245f, .96f, .32f, () => {
                 if (draft == null) return;
@@ -210,13 +218,21 @@ namespace CityBuilder
             caption.text = existing?.caption ?? "";
             publishButton = Button(existing == null ? "PUBLISH BUILDING" : "SAVE CHANGES", .04f, .07f, .65f, .145f, PublishDraft);
             Button("CANCEL", .68f, .07f, .96f, .145f, () => { CancelPublicDraft(); ShowPublicBrowse(); });
-            ApplyDraftView();
+            // Do not expose an enabled publish button or an overlapping model for one frame.
+            nextPublicRefresh = Time.unscaledTime + 10;
+            UpdatePublicMode();
         }
+
+        private bool DraftPositionFree() => draft != null && draftValid && buildings.State != null &&
+            CommunityBuildingRules.InBounds(draft.position, buildings.State.place) &&
+            !CommunityBuildingRules.Occupied(buildings.State.buildings, draft.position, buildings.State.place.grid_spacing, editing?.id);
 
         private void UpdatePublicMode()
         {
             if (publicViewsRoot) publicViewsRoot.gameObject.SetActive(Ready);
             if (publicBusy) { SetPublicBusyControls(); return; }
+            if ((publicScreen == "browse" || publicScreen == "draft") && Time.unscaledTime >= nextPublicRefresh)
+            { BeginPublicRefresh(); return; }
             if (draft != null)
             {
                 if (!draftPositionLocked)
@@ -224,17 +240,16 @@ namespace CityBuilder
                     draftValid = TryAimPublic(out var point);
                     if (draftValid) draft.position = point;
                 }
-                bool free = draftValid && buildings.State != null && CommunityBuildingRules.InBounds(draft.position, buildings.State.place) &&
-                    !CommunityBuildingRules.Occupied(buildings.State.buildings, draft.position, buildings.State.place.grid_spacing, editing?.id);
-                if (draftView) draftView.SetActive(draftValid && Ready);
+                bool free = DraftPositionFree();
                 ApplyDraftView();
+                // Occupied/out-of-bounds aims keep the existing contribution visible, not a second solid model on top.
+                if (draftView) draftView.SetActive(free && Ready);
                 if (publishButton) publishButton.interactable = CanWrite && free && draftPositionLocked;
                 if (lockButton) lockButton.interactable = Ready && (draftPositionLocked || free);
-                if (notice) notice.text = !draftValid ? "Aim the + at the marked horizontal surface." : !free ? "That cell is occupied or outside the community area." :
+                if (notice) notice.text = buildings.Error != null ? buildings.Error : !draftValid ? "Aim the + at the marked horizontal surface." : !free ? "That cell is occupied or outside the community area." :
                     "Public position: " + draft.position.ToString("F2") + (draftPositionLocked ? " · locked, ready to publish" : " · tap LOCK POSITION");
                 return;
             }
-            if (publicScreen == "browse" && Time.unscaledTime >= nextPublicRefresh) BeginPublicRefresh();
         }
 
         private bool TryAimPublic(out Vector3 point)
@@ -252,14 +267,24 @@ namespace CityBuilder
 
         private void PublishDraft()
         {
-            if (!CanWrite || draft == null || !draftPositionLocked || !draftValid) return;
+            if (!CanWrite || !draftPositionLocked || !DraftPositionFree()) return;
             try { CommunityBuildingRules.ValidateData(draft, buildings.State.place); }
             catch (Exception e) { notice.text = e.Message; return; }
-            if (CommunityBuildingRules.Occupied(buildings.State.buildings, draft.position, buildings.State.place.grid_spacing, editing?.id)) return;
             var operation = new CommunityMutation { place_id = Place.id, action = editing == null ? "create" : "update",
                 building_id = editing?.id ?? Guid.NewGuid().ToString(), expected_revision = editing?.revision ?? 0,
                 data = draft.Copy(), caption = caption.text.Trim() };
-            RunPublic(SubmitAndRefresh(operation));
+            RunPublic(PublishFreshDraft(operation));
+        }
+
+        private IEnumerator PublishFreshDraft(CommunityMutation operation)
+        {
+            // Drafts can outlive the snapshot used to start them. Check current server state before journaling/submitting.
+            // The server's place lock and unique cell constraint still decide simultaneous publications atomically.
+            yield return RefreshPublic();
+            if (!Ready || buildings.Error != null || !DraftPositionFree()) yield break;
+            try { CommunityBuildingRules.ValidateData(operation.data, buildings.State.place); }
+            catch (Exception e) { if (notice) notice.text = e.Message; yield break; }
+            yield return SubmitAndRefresh(operation);
         }
 
         private void ApplyDraftView()
@@ -301,6 +326,9 @@ namespace CityBuilder
             int missing = 0;
             foreach (var row in buildings.State.buildings)
                 if (!TryCreateBuildingView(row.building_data, publicViewsRoot, row.id, out _)) missing++;
+            // A draft refresh replaces the displayed snapshot; keep only the draft visible for the edited row.
+            if (editing != null)
+            { var original = publicViewsRoot.Find(editing.id); if (original) original.gameObject.SetActive(false); }
             publicViewsRoot.gameObject.SetActive(Ready);
             if (missing > 0) lastOutcome = missing + " shared building models are missing. Update the app; the records have been retained.";
         }

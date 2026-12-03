@@ -1,0 +1,847 @@
+{
+  "source": "V7建筑类型与模型类别映射.xlsx",
+  "sha256": "151b4641adfcef260f45909a6821698d2aea3d18b0a0abe79cf029d0ff8f46ce",
+  "retainedStableIds": [
+    "monument.bin-altar/plot-01",
+    "monument.black-cat/plot-01",
+    "monument.bookshelf/plot-01",
+    "monument.brick-hall/plot-01",
+    "monument.brick-hall/batch-plot",
+    "monument.brick-hall/batch-flat",
+    "monument.desk-lamp/plot-01",
+    "monument.floor-tile/plot-01",
+    "monument.hydrant-house/plot-01",
+    "monument.leaf/plot-01",
+    "monument.manhole-pavilion/plot-01",
+    "monument.manhole-pavilion/batch-plot",
+    "monument.manhole-pavilion/batch-flat",
+    "monument.pebble-house/plot-01",
+    "monument.planter/batch-plot",
+    "monument.planter/batch-flat",
+    "monument.plastic-wall/plot-01",
+    "monument.rail-4/plot-01",
+    "monument.red-flower-park/plot-01",
+    "monument.stone-step/batch-plot",
+    "monument.stone-step/batch-flat",
+    "monument.track/batch-plot",
+    "monument.track/batch-flat",
+    "monument.tree-fence/plot-01",
+    "monument.tree-park/plot-01",
+    "monument.wood-floor/plot-01",
+    "monument.playground-chair/plot-01",
+    "monument.plastic-wall/plot-02",
+    "monument.leaf/plot-02",
+    "jhyx40.bookshelf/v7",
+    "jhyx40.manhole/v7",
+    "jhyx40.vehicle/v7",
+    "jhyx40.sports/v7",
+    "jhyx40.scissors/v7",
+    "jhyx40.lamp/v7",
+    "jhyx40.vending-machine/v7",
+    "jhyx40.storefront/v7",
+    "jhyx40.carpet/v7",
+    "jhyx40.bin/v7",
+    "jhyx40.indoor-floor/v7",
+    "jhyx40.floor-sign/v7",
+    "jhyx40.chair/v7",
+    "jhyx40.lifebuoy/v7",
+    "jhyx40.flag/v7",
+    "jhyx40.stump/v7",
+    "jhyx40.railing/v7",
+    "jhyx40.tree/v7",
+    "jhyx40.table/v7",
+    "jhyx40.cement-road/v7",
+    "jhyx40.water/v7",
+    "jhyx40.hydrant/v7",
+    "jhyx40.shrub/v7",
+    "jhyx40.stone-paving/v7",
+    "jhyx40.stone/v7",
+    "jhyx40.stone-ground/v7",
+    "jhyx40.bollard/v7",
+    "jhyx40.pipe/v7",
+    "jhyx40.ribbon-grass/v7",
+    "jhyx40.plants/v7",
+    "jhyx40.flower/v7",
+    "jhyx40.grass/v7",
+    "jhyx40.street-lamp/v7",
+    "jhyx40.signpost/v7",
+    "jhyx40.barrier/v7",
+    "jhyx40.keyboard/v7",
+    "jhyx40.stairs/v7"
+  ],
+  "labels": [
+    {
+      "index": 0,
+      "label": "书架",
+      "pool": "indoor-props",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 81,
+          "name": "Bookshelf",
+          "sourceGuid": "8763cf87cd6f2dc40928e63da0b2f7fc"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "label": "井盖",
+      "pool": "utility",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 84,
+          "name": "Manhole",
+          "sourceGuid": "26363673150ba8d4aa763315342328e3"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "label": "交通工具",
+      "pool": "vehicles",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 23,
+          "name": "交通工具",
+          "sourceGuid": "7c4b3d7b15f0a1042aef1ca6f62f7172"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "label": "健身器材",
+      "pool": "sports",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 21,
+          "name": "健身器材",
+          "sourceGuid": "9ab6196b59cbe2f4cb99a81a47bc90fb"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "label": "剪刀",
+      "pool": "indoor-props",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 20,
+          "name": "剪刀",
+          "sourceGuid": "491590e7b77d67443bf81e59ab6cc81f"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "label": "台灯",
+      "pool": "indoor-props",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 70,
+          "name": "台灯 蒋介石办公室",
+          "sourceGuid": "380bb83953e56dc4982ba8ebc871660b"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "label": "售卖机",
+      "pool": "indoor-props",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 78,
+          "name": "自动贩卖机",
+          "sourceGuid": "dd39f53e7bb4e65409a1aecf34031daa"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "label": "商铺",
+      "pool": "storefront",
+      "status": "扩展归并",
+      "note": "PebbleHouse 作为小型建筑类资产使用",
+      "assets": [
+        {
+          "number": 48,
+          "name": "商铺",
+          "sourceGuid": "ababe5c08cb7fd5459a0dd71b4bd47d7"
+        },
+        {
+          "number": 85,
+          "name": "PebbleHouse",
+          "sourceGuid": "6bec17c3ec1c9994f81bc66f46373cca"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "label": "地毯",
+      "pool": "gray-floor",
+      "status": "扩展归并",
+      "note": "不同颜色与场景的地毯共用该检测类别",
+      "assets": [
+        {
+          "number": 6,
+          "name": "电梯地毯",
+          "sourceGuid": "7c79bbc6eedaa984bba0a6c3f5e2f6ce"
+        },
+        {
+          "number": 10,
+          "name": "红地毯",
+          "sourceGuid": "48100c07792578946aefc7c59e3aea2f"
+        },
+        {
+          "number": 19,
+          "name": "灰地毯",
+          "sourceGuid": "c9c7d1a3ef99bd044b79d05920b8748c"
+        },
+        {
+          "number": 45,
+          "name": "浅棕灰色地毯",
+          "sourceGuid": "58bfd527d5eedcc4d8c2abd2769e0602"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "label": "垃圾桶",
+      "pool": "outdoor-props",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 29,
+          "name": "蓝色垃圾桶",
+          "sourceGuid": "3e67a226954bf97418460398dbb7d00d"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "label": "天",
+      "pool": "",
+      "status": "暂无资产",
+      "note": "暂无具有天空特征的 V7 类别",
+      "assets": []
+    },
+    {
+      "index": 11,
+      "label": "室内地面",
+      "pool": "gray-floor",
+      "status": "扩展归并",
+      "note": "均为可通行的室内地面",
+      "assets": [
+        {
+          "number": 4,
+          "name": "地砖",
+          "sourceGuid": "0935ec769c74c8d4ca5bf51417ddae8d"
+        },
+        {
+          "number": 38,
+          "name": "木地板",
+          "sourceGuid": "fcb37156006423840b4fa68bee2e31d6"
+        },
+        {
+          "number": 68,
+          "name": "宿舍走廊地",
+          "sourceGuid": "410ba136014d39147a8de4dfc3db4d96"
+        },
+        {
+          "number": 72,
+          "name": "体育馆木地板",
+          "sourceGuid": "f9692011336b69a40a9da619216a6585"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "label": "室内地面指示",
+      "pool": "gray-floor",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 57,
+          "name": "室内地面指示",
+          "sourceGuid": "aa48f29d34d653846b70e95721e6c818"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "label": "座椅",
+      "pool": "chairs",
+      "status": "扩展归并",
+      "note": "不同外观均保留座椅的核心特征",
+      "assets": [
+        {
+          "number": 1,
+          "name": "操场椅子",
+          "sourceGuid": "1daa1a2607e78c34cbb159cdea6749ea"
+        },
+        {
+          "number": 30,
+          "name": "蓝塑料椅",
+          "sourceGuid": "b4a0212474ab9ba43996eabee35b2e22"
+        },
+        {
+          "number": 46,
+          "name": "软椅子蓝",
+          "sourceGuid": "1a828aefe1849d94abac85ba9ea1514c"
+        },
+        {
+          "number": 47,
+          "name": "沙发蓝",
+          "sourceGuid": "a3b7c2caa23140049bcb92ad956b27da"
+        },
+        {
+          "number": 75,
+          "name": "硬椅子红",
+          "sourceGuid": "ad0ae8c0d32e9ee43808b0472c776112"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "label": "救生圈",
+      "pool": "utility",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 24,
+          "name": "救生圈",
+          "sourceGuid": "285ce678fcaad2549a9ca3e746112a00"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "label": "旗子",
+      "pool": "indoor-props",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 42,
+          "name": "旗子",
+          "sourceGuid": "386a7ec0ab9e9584a8d40e27d84f9746"
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "label": "木桩",
+      "pool": "trees",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 40,
+          "name": "木桩栅栏",
+          "sourceGuid": "7d5b7d302d6bae148b665647684af196"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "label": "栏杆",
+      "pool": "utility",
+      "status": "扩展归并",
+      "note": "均具有围挡或栏杆外观",
+      "assets": [
+        {
+          "number": 25,
+          "name": "栏杆1",
+          "sourceGuid": "57a50e77b6da0534fbf655bc79510215"
+        },
+        {
+          "number": 26,
+          "name": "栏杆2",
+          "sourceGuid": "88f750ea292cea04a826f9535e5f7160"
+        },
+        {
+          "number": 27,
+          "name": "栏杆3",
+          "sourceGuid": "111ad8df12f745e4bbaddd2729845290"
+        },
+        {
+          "number": 28,
+          "name": "栏杆4",
+          "sourceGuid": "732d9da8903105b49ae8295acf474ac2"
+        },
+        {
+          "number": 62,
+          "name": "树底白栅栏",
+          "sourceGuid": "01c164b6c3d4b2346bbe5821a5901496"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "label": "树",
+      "pool": "trees",
+      "status": "扩展归并",
+      "note": "树的不同部位和完整树资产",
+      "assets": [
+        {
+          "number": 58,
+          "name": "树底1",
+          "sourceGuid": "5a3a8d09bceacef49a5ab0315e431f94"
+        },
+        {
+          "number": 59,
+          "name": "树底2",
+          "sourceGuid": "e5bc4b45f6c6f024082bd18005f5d1d5"
+        },
+        {
+          "number": 60,
+          "name": "树底3",
+          "sourceGuid": "6bc7d3e53f3890a4d83fc1c171a1b96a"
+        },
+        {
+          "number": 61,
+          "name": "树底4",
+          "sourceGuid": "ade9a4189ee013944a7cb79c6b488006"
+        },
+        {
+          "number": 63,
+          "name": "树干",
+          "sourceGuid": "ac79382939b60ef4f8362f55bb4d0532"
+        },
+        {
+          "number": 87,
+          "name": "TreePark",
+          "sourceGuid": "38c56a4c7b12cfe4d94f1d55d67decfa"
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "label": "桌",
+      "pool": "wood",
+      "status": "扩展归并",
+      "note": "不同形状、材质的桌子",
+      "assets": [
+        {
+          "number": 11,
+          "name": "红木桌",
+          "sourceGuid": "a4bbd4ffb2372cd498a60cea0f90f467"
+        },
+        {
+          "number": 17,
+          "name": "饭桌",
+          "sourceGuid": "bec05b818cbffe54dad79ee8c4c6cf53"
+        },
+        {
+          "number": 39,
+          "name": "木纹餐桌",
+          "sourceGuid": "5ebbb247f374c5f4faec5b6424e73e28"
+        },
+        {
+          "number": 43,
+          "name": "浅木纹方桌",
+          "sourceGuid": "1d4907b156b3df94d8f133830784f83d"
+        },
+        {
+          "number": 44,
+          "name": "浅木纹椭圆桌",
+          "sourceGuid": "62456f8ca00beb040bdca4673bad72a6"
+        },
+        {
+          "number": 71,
+          "name": "梯形浅木纹方桌",
+          "sourceGuid": "ebee4fcf5a0994d469d80ce704577cc6"
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "label": "水泥路",
+      "pool": "stone-path",
+      "status": "扩展归并",
+      "note": "均用作硬质可通行路面",
+      "assets": [
+        {
+          "number": 18,
+          "name": "灰地",
+          "sourceGuid": "6c0ae0743526754418e1558b8035f59a"
+        },
+        {
+          "number": 32,
+          "name": "路面",
+          "sourceGuid": "fb28bce05e658114b8456cedc967c072"
+        },
+        {
+          "number": 66,
+          "name": "宿舍门口路",
+          "sourceGuid": "43c3ce958fb70b34594c77f0e7aad1ae"
+        },
+        {
+          "number": 77,
+          "name": "砖路",
+          "sourceGuid": "275a4f4f88e04e04cacf8ba47c05c5b4"
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "label": "水面",
+      "pool": "water",
+      "status": "扩展归并",
+      "note": "仅在视觉上作为液体表面使用",
+      "assets": [
+        {
+          "number": 64,
+          "name": "水",
+          "sourceGuid": "fa93d58471f3d5145a456403193c0c5b"
+        },
+        {
+          "number": 65,
+          "name": "水（红豆汤）",
+          "sourceGuid": "be8c06d02dd3f954a8eff40ef251ac00"
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "label": "消防栓",
+      "pool": "utility",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 83,
+          "name": "HydrantHouse",
+          "sourceGuid": "dbf6530b955a69442af509358c7ff211"
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "label": "灌木丛",
+      "pool": "plants",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 9,
+          "name": "灌木",
+          "sourceGuid": "85e9fa3529a1f474b9ea8ab32341864e"
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "label": "物质塔",
+      "pool": "utility",
+      "status": "待确认",
+      "note": "请根据 BinAltar 的实际模型外观确认",
+      "assets": [
+        {
+          "number": 79,
+          "name": "BinAltar",
+          "sourceGuid": "847dc7bdb842a594e84e20276f46d067"
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "label": "石块地面",
+      "pool": "stone-path",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 56,
+          "name": "石头纹路地面",
+          "sourceGuid": "fe99d78d599116d4a987d3d80e665b5e"
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "label": "石头",
+      "pool": "stone",
+      "status": "扩展归并",
+      "note": "石材、石块和砖块类资产",
+      "assets": [
+        {
+          "number": 50,
+          "name": "石头",
+          "sourceGuid": "2e869f3ee0614544cb6124ea7f99707e"
+        },
+        {
+          "number": 51,
+          "name": "石头2",
+          "sourceGuid": "b5cc93a767eda784b82f06d748f77ba6"
+        },
+        {
+          "number": 52,
+          "name": "石头横阶",
+          "sourceGuid": "8e1b31062ddffa648bc1692ad1929b79"
+        },
+        {
+          "number": 55,
+          "name": "石头墙面",
+          "sourceGuid": "9479816cf306b924199a916379da27ec"
+        },
+        {
+          "number": 67,
+          "name": "宿舍门口石头",
+          "sourceGuid": "45f9e9f4239c0654b9141b4d7c7f787c"
+        },
+        {
+          "number": 82,
+          "name": "Brick",
+          "sourceGuid": "be03610ee30892f46abf72a2e9b27394"
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "label": "石头地面",
+      "pool": "stone-path",
+      "status": "扩展归并",
+      "note": "石材铺装的地面",
+      "assets": [
+        {
+          "number": 53,
+          "name": "石头路",
+          "sourceGuid": "5abef33b02ebb82439304a6f97d8cdc2"
+        },
+        {
+          "number": 54,
+          "name": "石头路2",
+          "sourceGuid": "57fcef16086e5ba4588b5d22d068a4bb"
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "label": "石礅",
+      "pool": "stone",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 49,
+          "name": "石墩",
+          "sourceGuid": "52974621f48bea14b8b4dce42b42d689"
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "label": "管道",
+      "pool": "utility",
+      "status": "扩展归并",
+      "note": null,
+      "assets": [
+        {
+          "number": 7,
+          "name": "管道1",
+          "sourceGuid": "96f19a1a6fed0ed498a442f4f41a2cbe"
+        },
+        {
+          "number": 8,
+          "name": "管道2",
+          "sourceGuid": "ac7fe3e7f6bfbe648b1c13a856ee58f8"
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "label": "细长草地",
+      "pool": "plants",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 73,
+          "name": "细长草地",
+          "sourceGuid": "bbbeaab4a6f1df9478ca61704ef82d87"
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "label": "绿植",
+      "pool": "plants",
+      "status": "扩展归并",
+      "note": "叶子和不同绿植资产共用植被类别",
+      "assets": [
+        {
+          "number": 35,
+          "name": "绿植 蒋介石办公室",
+          "sourceGuid": "f2472a73dca5d2d44b63c081147063ed"
+        },
+        {
+          "number": 36,
+          "name": "绿植2",
+          "sourceGuid": "45f2568c1b6cf3c458ccfb28752ecebb"
+        },
+        {
+          "number": 37,
+          "name": "绿植块",
+          "sourceGuid": "b1e42deb9348adb4eba3b2f5a799099c"
+        },
+        {
+          "number": 74,
+          "name": "叶子",
+          "sourceGuid": "0bad726919ac57341860411aadc555b8"
+        }
+      ]
+    },
+    {
+      "index": 32,
+      "label": "花",
+      "pool": "flowers",
+      "status": "扩展归并",
+      "note": "不同颜色或外观的花卉",
+      "assets": [
+        {
+          "number": 13,
+          "name": "花2",
+          "sourceGuid": "6ce9c6a2eff46a141a1bd42966ad5311"
+        },
+        {
+          "number": 14,
+          "name": "花3",
+          "sourceGuid": "5a5d028ca4a25614e83172dbdc03e0fc"
+        },
+        {
+          "number": 15,
+          "name": "花4",
+          "sourceGuid": "9d915ad008b2423449790c3a70c068ed"
+        },
+        {
+          "number": 16,
+          "name": "花5",
+          "sourceGuid": "f71505c438906a54ca27245e048f0893"
+        },
+        {
+          "number": 86,
+          "name": "RedFlowerPark",
+          "sourceGuid": "429f93b1b97519246a17a55f7d3da896"
+        }
+      ]
+    },
+    {
+      "index": 33,
+      "label": "草地",
+      "pool": "plants",
+      "status": "扩展归并",
+      "note": null,
+      "assets": [
+        {
+          "number": 2,
+          "name": "草地",
+          "sourceGuid": "8c10c1f6d19197946af977482d1f98a0"
+        },
+        {
+          "number": 3,
+          "name": "草地2",
+          "sourceGuid": "fe9e15c0d2df7a647bef52e0e4620606"
+        }
+      ]
+    },
+    {
+      "index": 34,
+      "label": "跑道",
+      "pool": "track",
+      "status": "扩展归并",
+      "note": "补齐原先未映射的跑道类别",
+      "assets": [
+        {
+          "number": 12,
+          "name": "红色跑道",
+          "sourceGuid": "dabcb49baa7506d4f959f6abd97135c8"
+        }
+      ]
+    },
+    {
+      "index": 35,
+      "label": "路灯",
+      "pool": "outdoor-props",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 31,
+          "name": "路灯",
+          "sourceGuid": "34e784aee13e3a646b2fd0388a6df2a9"
+        }
+      ]
+    },
+    {
+      "index": 36,
+      "label": "路牌",
+      "pool": "utility",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 33,
+          "name": "路牌",
+          "sourceGuid": "88060f617caf5ba4d824426b558e6dfb"
+        }
+      ]
+    },
+    {
+      "index": 37,
+      "label": "路障",
+      "pool": "utility",
+      "status": "已映射",
+      "note": null,
+      "assets": [
+        {
+          "number": 34,
+          "name": "路障",
+          "sourceGuid": "7973f5617f12c9d40b4019ac2e3a169d"
+        }
+      ]
+    },
+    {
+      "index": 38,
+      "label": "键盘",
+      "pool": "indoor-props",
+      "status": "扩展归并",
+      "note": "按键面板与键盘仅作为按钮/按键类近似资产",
+      "assets": [
+        {
+          "number": 5,
+          "name": "电梯按键",
+          "sourceGuid": "66d8d11547c5cbc428300a33519e11ee"
+        },
+        {
+          "number": 22,
+          "name": "键盘",
+          "sourceGuid": "23dc54d068016aa4e8d871ecb7e5de7d"
+        }
+      ]
+    },
+    {
+      "index": 39,
+      "label": "黑天鹅",
+      "pool": "",
+      "status": "暂无资产",
+      "note": "BlackCat 不应归为黑天鹅",
+      "assets": []
+    }
+  ]
+}

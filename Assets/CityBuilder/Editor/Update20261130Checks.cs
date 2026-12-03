@@ -11,6 +11,17 @@ namespace CityBuilder.Editor
 {
     public static class Update20261130Checks
     {
+        [Serializable] private sealed class Mapping { public string[] retainedStableIds; public MappingLabel[] labels; }
+        [Serializable] private sealed class MappingLabel { public int index; public string label, pool; public MappingAsset[] assets; }
+        [Serializable] private sealed class MappingAsset { public int number; public string name, sourceGuid; }
+
+        [MenuItem("Tools/City Builder/Buildings/Apply V7 Mapping and Validate")]
+        public static void ApplyMappingAndValidate()
+        {
+            BuildingCatalogGenerator.GenerateMissing();
+            Run();
+        }
+
         private static int assertions;
         private static void Check(bool value, string detail)
         {
@@ -31,21 +42,37 @@ namespace CityBuilder.Editor
             string[] expected = {
                 "indoor-props", "utility", "vehicles", "sports", "indoor-props", "indoor-props", "indoor-props", "storefront",
                 "gray-floor", "outdoor-props", "", "gray-floor", "gray-floor", "chairs", "utility", "indoor-props", "trees",
-                "utility", "trees", "wood", "stone-path", "water", "utility", "plants", "", "stone-path", "stone",
-                "stone-path", "stone", "utility", "plants", "plants", "flowers", "plants", "", "outdoor-props", "utility",
+                "utility", "trees", "wood", "stone-path", "water", "utility", "plants", "utility", "stone-path", "stone",
+                "stone-path", "stone", "utility", "plants", "plants", "flowers", "plants", "track", "outdoor-props", "utility",
                 "utility", "indoor-props", ""
             };
-            Check(profile.labels.Count(rule => !string.IsNullOrEmpty(rule.pool)) == 36 &&
-                profile.labels.Where(rule => !string.IsNullOrEmpty(rule.pool)).Select(rule => rule.pool).Distinct().Count() == 15,
-                "36 summonable labels, 15 trained pools, stairs reserved");
+            Check(profile.labels.Count(rule => !string.IsNullOrEmpty(rule.pool)) == 38 &&
+                profile.labels.Where(rule => !string.IsNullOrEmpty(rule.pool)).Select(rule => rule.pool).Distinct().Count() == 16,
+                "38 summonable labels, 16 trained pools, stairs reserved");
             var catalog = Resources.Load<CityBuildingCatalog>("CityBuilderBuildings/Catalog");
-            Check(catalog && catalog.Entries.Length == 69, "original 32 slots plus 37 V7 wrappers");
+            Check(catalog && catalog.Entries.Length == 116, "69 retained slots plus 47 new V7 variants");
             Check(catalog.Entries.Select(e => e.StableId).Distinct().Count() == catalog.Entries.Length, "stable IDs unique");
+            var mapping = JsonUtility.FromJson<Mapping>(File.ReadAllText("Assets/CityBuilder/Editor/V7BuildingMapping.json"));
+            Check(mapping.labels.Length == 40 && mapping.labels.Sum(row => row.assets.Length) == 83, "Excel mapping: 40 classes / 83 assets");
+            Check(catalog.Entries.Skip(3).Take(mapping.retainedStableIds.Length).Select(e => e.StableId)
+                .SequenceEqual(mapping.retainedStableIds), "all previous catalog slots and stable IDs retained");
             var bag = new EnvironmentBuildingPool(catalog, 42);
             var report = new List<string>();
             for (int i = 0; i < 40; i++)
             {
                 var rule = profile.labels[i];
+                var mapped = mapping.labels[i];
+                Check(mapped.index == i && mapped.label == rule.label && mapped.pool == rule.pool, "Excel class identity " + rule.label);
+                var eligible = catalog.Entries.Where(e => e.RecognitionLabels.Contains(rule.label)).ToArray();
+                Check(eligible.Length == mapped.assets.Length && eligible.All(e => e.Prefab && e.BelongsToPool(rule.pool)) &&
+                    eligible.Select(e => e.SourceGuid).OrderBy(guid => guid).SequenceEqual(mapped.assets.Select(a => a.sourceGuid).OrderBy(guid => guid)),
+                    "exact Excel candidate set " + rule.label);
+                foreach (var entry in eligible)
+                {
+                    var sourceMetadata = entry.Prefab.GetComponent<NormalizedBuilding>();
+                    Check(sourceMetadata && sourceMetadata.SourceGuid == entry.SourceGuid && sourceMetadata.Ground.Length > 0 &&
+                        entry.Prefab.GetComponent<BoxCollider>(), "every mapped wrapper resolves to its V7 source " + entry.StableId);
+                }
                 Check(rule.pool == expected[i], "document pool for " + rule.label);
                 Check(JHYXMultiModelClassifier.GetBuildingPool(rule.label) == (expected[i] == "" ? "disabled" : expected[i]),
                     "public mapping API for " + rule.label);
@@ -74,7 +101,8 @@ namespace CityBuilder.Editor
                     Check(bounds.size.x <= 1.025f && bounds.size.y <= 1.025f && bounds.size.z <= 1.025f && Mathf.Abs(bounds.min.y) < .001f,
                         "one-cell size and bottom pivot " + rule.label);
                 }
-                report.Add(i + " " + rule.label + " -> " + CompanionProfile.PoolName(rule.pool) + " -> " + draws[0].StableId);
+                report.Add(i + " " + rule.label + " -> " + CompanionProfile.PoolName(rule.pool) + " -> " + draws[0].StableId +
+                    "; candidates=" + string.Join("; ", mapped.assets.Select(a => a.number + " " + a.name)));
                 Check(history.Freeze(12, profile, true).Samples == 0 && history.Freeze(10, profile, false).Samples == 0,
                     "stale or unavailable input never awards");
             }
@@ -100,7 +128,7 @@ namespace CityBuilder.Editor
             }
             CitySnapshotChecks.Run();
             report.Insert(0, "PASS " + assertions + " assertions; synthetic frames, no physical camera/GPS/device.");
-            File.WriteAllLines("Docs/Validation/Update20261130-Checks.txt", report);
+            File.WriteAllLines("Docs/Validation/V7BuildingMapping-Checks.txt", report);
             Debug.Log("[Update20261130Checks] " + report[0]);
         }
 

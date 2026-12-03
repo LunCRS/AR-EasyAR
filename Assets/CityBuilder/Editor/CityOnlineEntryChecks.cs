@@ -25,8 +25,8 @@ namespace CityBuilder.Editor
                 check(typeof(CityBackendClient).GetMethod(method)!=null,"Backend interface present: "+method);
             check(File.ReadAllText("Assets/CityBuilder/Runtime/Onboarding/CityCloudSaveService.cs").Contains("pendingSnapshotJson"),"Cloud metadata null-class compatibility fix retained.");
             var catalog=Resources.Load<CityBuildingCatalog>("CityBuilderBuildings/Catalog");
-            check(catalog && catalog.Entries.Length==69 && catalog.Entries.All(e=>e!=null && e.Prefab),"All 69 original/V7 catalog entries resolve to prefabs.");
-            check(catalog.Entries.Select(e=>e.StableId).Distinct().Count()==69,"Stable shape IDs remain unique.");
+            check(catalog && catalog.Entries.Length==116 && catalog.Entries.All(e=>e!=null && e.Prefab),"All 116 original/V7 catalog entries resolve to prefabs.");
+            check(catalog.Entries.Select(e=>e.StableId).Distinct().Count()==catalog.Entries.Length,"Stable shape IDs remain unique.");
             var recognition=CompanionProfile.Load();
             check(recognition.id=="jhyx40-v1" && recognition.labels.Length==40,"40-class recognition retained alongside online integration.");
             var flags=BindingFlags.Instance|BindingFlags.NonPublic;

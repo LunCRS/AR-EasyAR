@@ -21,6 +21,23 @@ namespace CityBuilder.Editor
         [MenuItem("Tools/City Builder/Buildings/Regenerate Normalized Catalog (Preserve Art)")]
         public static void Generate()
         {
+            Generate(false);
+        }
+
+        // Mapping updates append wrappers without rewriting already shipped prefab assets.
+        public static void GenerateMissing()
+        {
+            Generate(true);
+        }
+
+        private static CityBuildingEntry CatalogEntry(Entry item, GameObject prefab)
+        {
+            return new CityBuildingEntry {BuildingId=item.buildingId,VariantId=item.variantId,DisplayName=item.displayName,
+                PoolId=item.poolId,PoolIds=item.poolIds ?? Array.Empty<string>(),RecognitionLabels=item.recognitionLabels ?? Array.Empty<string>(),SourceGuid=item.sourceGuid,Prefab=prefab};
+        }
+
+        private static void Generate(bool preserveExisting)
+        {
             var seed=JsonUtility.FromJson<Seed>(File.ReadAllText("Assets/CityBuilder/Editor/BuildingNormalizationSeed.json"));
             const string catalogPath="Assets/CityBuilder/Resources/CityBuilderBuildings/Catalog.asset";
             Directory.CreateDirectory(Path.GetDirectoryName(catalogPath));
@@ -33,6 +50,13 @@ namespace CityBuilder.Editor
             var report=new List<string>();
             foreach(var item in seed.entries)
             {
+                var existing = preserveExisting ? AssetDatabase.LoadAssetAtPath<GameObject>(item.output) : null;
+                if (existing)
+                {
+                    entries.Add(CatalogEntry(item, existing));
+                    report.Add(item.buildingId+"/"+item.variantId+" preserved existing wrapper");
+                    continue;
+                }
                 var source=AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(item.sourceGuid));
                 if(!source) throw new InvalidOperationException("Missing source GUID: "+item.sourceGuid);
                 var wrapper=new GameObject(item.buildingId+"-"+item.variantId);
@@ -69,8 +93,7 @@ namespace CityBuilder.Editor
                     var collider=wrapper.AddComponent<BoxCollider>();collider.center=new Vector3(0,.5f,0);collider.size=Vector3.one;
                     Directory.CreateDirectory(Path.GetDirectoryName(item.output));
                     var prefab=PrefabUtility.SaveAsPrefabAsset(wrapper,item.output);
-                    entries.Add(new CityBuildingEntry {BuildingId=item.buildingId,VariantId=item.variantId,DisplayName=item.displayName,
-                        PoolId=item.poolId,PoolIds=item.poolIds ?? Array.Empty<string>(),RecognitionLabels=item.recognitionLabels ?? Array.Empty<string>(),SourceGuid=item.sourceGuid,Prefab=prefab});
+                    entries.Add(CatalogEntry(item, prefab));
                     report.Add(item.buildingId+"/"+item.variantId+" size="+bounds.size+" scale="+scale+" ground="+ground.Count);
                 }
                 finally {UnityEngine.Object.DestroyImmediate(wrapper);}

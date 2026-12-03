@@ -70,8 +70,33 @@ namespace CityBuilder.Editor
             modeDataType.GetField("collaboration_mode").SetValue(modeData,"open");
             modeType.GetField("p_data").SetValue(mode,modeData);
             check(JsonUtility.ToJson(mode).Contains("\"p_data\":{\"collaboration_mode\":\"open\"}"), "Mode mutation serializes the correct p_data shape.");
+            Footprints(place,check);
             Lifecycle(local,state,visitor,check);
             Debug.Log("[CommunityBuildingChecks] PASS: " + checks + " assertions (permissions, copy/seed/color, grid ownership, DTO, durable retries and RPC serialization).");
+        }
+
+        private static void Footprints(CommunityServerPlace place, Action<bool,string> check)
+        {
+            var catalog = Resources.Load<CityBuildingCatalog>("CityBuilderBuildings/Catalog");
+            check(catalog && catalog.Entries.Length > 0, "Public model catalog is installed.");
+            foreach (var entry in catalog.Entries)
+            {
+                var view = UnityEngine.Object.Instantiate(entry.Prefab);
+                try
+                {
+                    view.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                    view.transform.localScale = Vector3.one * place.building_scale;
+                    var renderers = view.GetComponentsInChildren<Renderer>(true);
+                    check(renderers.Length > 0, entry.StableId + " has visible geometry.");
+                    var bounds = renderers[0].bounds;
+                    foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+                    float halfCell = place.grid_spacing * .5f;
+                    check(bounds.min.x >= -halfCell && bounds.max.x <= halfCell &&
+                        bounds.min.z >= -halfCell && bounds.max.z <= halfCell,
+                        entry.StableId + " must fit its public cell without overlapping neighbouring cells: " + bounds);
+                }
+                finally { UnityEngine.Object.DestroyImmediate(view); }
+            }
         }
 
         private static void Lifecycle(CommunityPlace local, CommunityPlaceState state, string user, Action<bool,string> check)
@@ -110,6 +135,40 @@ namespace CityBuilder.Editor
                 foreach (var button in host.GetComponentsInChildren<Button>(true))
                 { if (button.name == "EDIT / MOVE / RECOLOR") foundEdit = true; if (button.name == "DELETE...") foundDelete = true; }
                 check(foundEdit && foundDelete,"Author details expose edit and confirmed-delete actions.");
+                // Exercise the actual draft UI with a server snapshot that changes while the player edits.
+                game.Settings = AssetDatabase.LoadAssetAtPath<CityBuilderSettings>(CityBuilderSetup.SettingsPath);
+                var type = typeof(CommunityPlaceController);
+                var draft = state.buildings[0].building_data.Copy();
+                type.GetField("draft",flags).SetValue(controller,draft);
+                type.GetField("draftValid",flags).SetValue(controller,true);
+                type.GetField("draftPositionLocked",flags).SetValue(controller,true);
+                type.GetField("nextPublicRefresh",flags).SetValue(controller,float.MaxValue);
+                type.GetField("publicMode",flags).SetValue(controller,true);
+                type.GetField("publicScreen",flags).SetValue(controller,"draft");
+                var free = type.GetMethod("DraftPositionFree",flags);
+                check(!(bool)free.Invoke(controller,null), "New draft cannot occupy an existing contribution's cell.");
+                type.GetField("editing",flags).SetValue(controller,state.buildings[0]);
+                check((bool)free.Invoke(controller,null), "Editing excludes only the original contribution.");
+                draft.position = Vector3.zero;
+                check((bool)free.Invoke(controller,null), "An empty cell is valid for moving a contribution.");
+                var originalRows = state.buildings;
+                state.buildings = new[] { originalRows[0], new CommunityBuilding {
+                    id = Guid.NewGuid().ToString(), cell_x = 0, cell_z = 0 } };
+                check(!(bool)free.Invoke(controller,null), "A refreshed snapshot invalidates a cell taken by another player.");
+                var preview = new GameObject("Occupied draft preview"); preview.transform.SetParent(host.transform);
+                type.GetField("draftView",flags).SetValue(controller,preview);
+                type.GetMethod("UpdatePublicMode",flags).Invoke(controller,null);
+                check(!preview.activeSelf, "An invalid draft does not render on top of an existing building.");
+                var refresh = (System.Collections.IEnumerator)type.GetMethod("RunPublicRoutine",flags).Invoke(controller,
+                    new object[] { Array.Empty<object>().GetEnumerator() });
+                check(refresh.MoveNext() && !refresh.MoveNext() && ReferenceEquals(type.GetField("draft",flags).GetValue(controller),draft),
+                    "Refreshing during editing preserves the draft and stays in the draft screen.");
+                state.buildings = originalRows;
+                type.GetMethod("RebuildPublicViews",flags).Invoke(controller,null);
+                var views = (Transform)type.GetField("publicViewsRoot",flags).GetValue(controller);
+                check(!views.Find(originalRows[0].id).gameObject.activeSelf, "Refreshing does not show a second copy of the contribution being edited.");
+                type.GetMethod("CancelPublicDraft",flags).Invoke(controller,null);
+                check(views.Find(originalRows[0].id).gameObject.activeSelf, "Cancelling editing restores the original contribution.");
                 controller.Close();
                 check(!controller.Active && !placement.CommunityMode && !game.UIOverlayOpen,"Returning restores the private interaction mode.");
             }
