@@ -306,13 +306,18 @@ namespace CityBuilder
         {
             if (Resources.Load<Texture2D>(FigmaResource("community")))
             {
-                NewArt("world_icon", new Vector2(.5f, 1), new Vector2(0, -510), new Vector2(150, 150));
-                Label("BUILD A PLACE TOGETHER", new Vector2(.5f, 1), new Vector2(0, -700), new Vector2(900, 90), 48, Ink);
-                Label("Scan a place code, align your city and share a building.", new Vector2(.5f, 1), new Vector2(0, -840), new Vector2(850, 110), 30, Ink);
-                var enter = RoundedButton("Places", "ENTER COMMUNITY PLACE", new Vector2(0, -1030), new Vector2(820, 120), Teal, OpenCommunityPlace);
+                // A single calm, rounded entry card matches the onboarding and
+                // profile pages better than the former loose stack of elements.
+                var card = Rect("Community place card", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -740), new Vector2(880, 760));
+                RoundedImage(card, new Color(1f, 1f, 1f, .96f));
+                NewArt("world_icon", new Vector2(.5f, 1), new Vector2(0, -445), new Vector2(150, 150));
+                var heading = Label("BUILD A PLACE TOGETHER", new Vector2(.5f, 1), new Vector2(0, -625), new Vector2(820, 90), 48, Ink);
+                heading.fontStyle = FontStyle.Bold;
+                Label("Scan a place code or enter one to visit a shared space.", new Vector2(.5f, 1), new Vector2(0, -755), new Vector2(780, 96), 30, Ink);
+                var enter = RoundedButton("Places", "SCAN PLACE CODE", new Vector2(0, -910), new Vector2(760, 116), Teal, OpenCommunityPlace);
                 enter.interactable = CityBackendClient.Instance.HasSession && CityBackendClient.Instance.SelectedCity != null && bridge.Game.Model != null;
                 if (!enter.interactable)
-                    Label("Sign in and select a city in MY CITIES first.", new Vector2(.5f, 1), new Vector2(0, -1160), new Vector2(850, 70), 26, Ink);
+                    Label("Sign in and select a city in MY CITIES first.", new Vector2(.5f, 1), new Vector2(0, -1015), new Vector2(760, 62), 24, Ink);
                 FigmaProfileMenuArrow("Others' Creations", new Vector2(395, -1455), () => Open("others-creations"));
                 return;
             }
