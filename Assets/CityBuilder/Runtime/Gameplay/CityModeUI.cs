@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ namespace CityBuilder
         private EasyARCityBridge bridge;
         private RectTransform safe, canvasRoot;
         private RawImage card;
-        private GameObject tutorial, modeSelection, modeSelectionBackground, topNavigation, inventoryControl;
+        private GameObject tutorial, modeSelection, modeSelectionBackground, topNavigation, inventoryControl, guide;
         private RawImage modeSwitch;
         private Text counter, inventory;
         private Button collectionButton, buildButton;
@@ -91,10 +92,18 @@ namespace CityBuilder
             modeSwitch.raycastTarget = false;
             collectionButton = ModeSwitchButton("Loot mode", topBar, new Vector2(-125, -35), () => bridge.QuickCollection.SetActive(true));
             buildButton = ModeSwitchButton("Build mode", topBar, new Vector2(125, -35), () => bridge.QuickCollection.SetActive(false));
-            var inventoryButton = CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(85, 220),
-                new Vector2(112, 112), () => pages.Open("inventory"));
+            // The Figma lightbulb is the entry point to the in-game quick guide.
+            // It intentionally belongs to the persistent top bar, so it remains
+            // available in both Loot and Build modes.
+            var guideButton = GuideButton(topBar);
+            guideButton.onClick.AddListener(ShowGuide);
+            // Align the lower-left inventory control with the Figma collection
+            // screen: it sits clear of the edge and is large enough to match the
+            // shutter control's visual weight.
+            var inventoryButton = CityInterfaceArt.Button("inventory_button", safe, new Vector2(0, 0), new Vector2(145, 280),
+                new Vector2(150, 150), () => pages.Open("inventory"));
             inventoryControl = inventoryButton.gameObject;
-            inventory = Label("Inventory count", safe, new Vector2(0, 0), new Vector2(185, 220), new Vector2(90, 56), 30);
+            inventory = Label("Inventory count", safe, new Vector2(0, 0), new Vector2(255, 280), new Vector2(90, 56), 30);
             inventory.alignment = TextAnchor.MiddleLeft;
             tutorial = new GameObject("Mode tutorial", typeof(RectTransform)); tutorial.transform.SetParent(safe, false);
             var tutorialRect = (RectTransform)tutorial.transform; tutorialRect.anchorMin = Vector2.zero; tutorialRect.anchorMax = Vector2.one;
@@ -130,6 +139,32 @@ namespace CityBuilder
             if (modeSelectionBackground) modeSelectionBackground.SetActive(true);
             modeSelection.SetActive(true); modeSelection.transform.SetAsLastSibling();
             bridge.Interaction?.CancelAll(); bridge.Game.CancelDrag(); bridge.Game.UIOverlayOpen = true;
+        }
+
+        private void ShowGuide()
+        {
+            if (guide) { guide.SetActive(true); return; }
+            guide = new GameObject("Gameplay guide", typeof(RectTransform));
+            guide.transform.SetParent(canvasRoot, false);
+            var guideRect = (RectTransform)guide.transform;
+            guideRect.anchorMin = Vector2.zero; guideRect.anchorMax = Vector2.one;
+            // Keep an invisible full-screen hit layer while the guide is open.
+            // The header remains visible, but cannot receive a swipe's end event
+            // and accidentally change between Loot and Build.
+            guideRect.offsetMin = guideRect.offsetMax = Vector2.zero;
+
+            var pager = guide.AddComponent<CityGuidePager>();
+            pager.Initialize(new[] {
+                "说明书界面/Group 614", "说明书界面/Group 613", "说明书界面/Group 612"
+            });
+            pager.OnClose = CloseGuide;
+            bridge.Game.UIOverlayOpen = true;
+        }
+
+        private void CloseGuide()
+        {
+            if (guide) guide.SetActive(false);
+            if (bridge && bridge.Game) bridge.Game.UIOverlayOpen = false;
         }
         private void ChooseMode(bool collection)
         {
@@ -169,8 +204,11 @@ namespace CityBuilder
             }
             bool collection = bridge.QuickCollection.Active;
             bool selectingMode = modeSelection && modeSelection.activeSelf;
-            if (inventoryControl) inventoryControl.SetActive(!selectingMode);
-            if (inventory) inventory.gameObject.SetActive(!selectingMode);
+            // Inventory belongs to Loot only; the Build/Place view must remain
+            // focused on the placement action without the backpack affordance.
+            bool showInventory = !selectingMode && bridge.QuickCollection.Active;
+            if (inventoryControl) inventoryControl.SetActive(showInventory);
+            if (inventory) inventory.gameObject.SetActive(showInventory);
             if (!initialized || collection != lastCollection) RefreshMode(collection);
             if (bridge.Placement && bridge.Placement.PlaceButton && bridge.Placement.ButtonLabel)
             {
@@ -250,6 +288,15 @@ namespace CityBuilder
             button.onClick.AddListener(action);
             return button;
         }
+        private static Button GuideButton(Transform parent)
+        {
+            var rect = Rect("Guide", parent, new Vector2(1, .5f), new Vector2(1, .5f), new Vector2(-90, -35), new Vector2(70, 84));
+            var image = rect.gameObject.AddComponent<RawImage>();
+            image.texture = Resources.Load<Texture2D>("说明书界面/Group 402");
+            image.color = Color.white; image.raycastTarget = true;
+            var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image;
+            return button;
+        }
 
         private static RectTransform Rect(string name, Transform parent, Vector2 min, Vector2 max, Vector2 pos, Vector2 size)
         {
@@ -283,5 +330,66 @@ namespace CityBuilder
             return button;
         }
         private void OnDestroy() { if (placeSprite) BuildingFeedbackGeometry.Dispose(placeSprite); }
+    }
+
+    // The three guide exports are imported PNGs.  RawImage draws each page as a
+    // complete full-screen composition, preserving its Figma typography and art.
+    internal sealed class CityGuidePager : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    {
+        private string[] resources;
+        private RawImage image;
+        private Vector2 pointerDown;
+        private int index;
+        public Action OnClose;
+
+        public void Initialize(string[] resourcePaths)
+        {
+            resources = resourcePaths;
+            // This transparent graphic owns every pointer gesture, including
+            // gestures whose finger ends over the visible gameplay header.
+            var backdrop = gameObject.AddComponent<Image>();
+            backdrop.color = Color.clear;
+            backdrop.raycastTarget = true;
+            image = new GameObject("Guide page", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            image.transform.SetParent(transform, false);
+            var rect = image.rectTransform;
+            rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+            // The source PNG is content-only.  Leave the 290-unit gameplay bar
+            // visible above it while the parent continues to block its input.
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = new Vector2(0, -290);
+            image.raycastTarget = false;
+            Show(0);
+
+            var close = new GameObject("Close guide", typeof(RectTransform), typeof(Image), typeof(Button));
+            close.transform.SetParent(transform, false);
+            var closeRect = close.GetComponent<RectTransform>();
+            closeRect.anchorMin = closeRect.anchorMax = new Vector2(1, 1);
+            closeRect.anchoredPosition = new Vector2(-70, -395);
+            closeRect.sizeDelta = new Vector2(110, 110);
+            var closeImage = close.GetComponent<Image>();
+            closeImage.color = Color.clear;
+            var closeButton = close.GetComponent<Button>();
+            closeButton.targetGraphic = closeImage;
+            closeButton.onClick.AddListener(() => OnClose?.Invoke());
+        }
+
+        public void OnPointerDown(PointerEventData eventData) { pointerDown = eventData.position; }
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            float horizontal = eventData.position.x - pointerDown.x;
+            if (Mathf.Abs(horizontal) < Screen.width * .07f) return;
+            if (horizontal < 0 && index < resources.Length - 1) Show(index + 1);
+            else if (horizontal > 0 && index > 0) Show(index - 1);
+        }
+
+        private void Show(int pageIndex)
+        {
+            index = pageIndex;
+            var texture = Resources.Load<Texture2D>(resources[index]);
+            if (!texture) return;
+            image.texture = texture;
+            image.color = Color.white;
+        }
     }
 }

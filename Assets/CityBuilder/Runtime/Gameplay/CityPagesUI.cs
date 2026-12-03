@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,7 +38,7 @@ namespace CityBuilder
             bridge.Interaction?.CancelAll();
             bridge.Game.UIOverlayOpen = true;
             string figmaResource = FigmaResource(kind);
-            bool figmaPage = !string.IsNullOrEmpty(figmaResource) && Resources.Load<Texture2D>(figmaResource);
+            bool figmaPage = !string.IsNullOrEmpty(figmaResource) && LoadPageTexture(figmaResource);
             // Figma exports are artwork meant to reach under the system insets.
             // Backpack is the exception: it is a content panel below the persistent
             // Home/Loot/Build header, rather than a page that replaces that header.
@@ -60,7 +62,7 @@ namespace CityBuilder
                     inventoryContent.offsetMin = new Vector2(0, 80);
                     inventoryContent.offsetMax = new Vector2(0, -290);
                     var foreground = inventoryContent.gameObject.AddComponent<RawImage>();
-                    foreground.texture = Resources.Load<Texture2D>(figmaResource);
+                    foreground.texture = LoadPageTexture(figmaResource);
                     foreground.color = Color.white;
                     foreground.raycastTarget = false;
                 }
@@ -88,7 +90,7 @@ namespace CityBuilder
                 else
                 {
                     var background = page.gameObject.AddComponent<RawImage>();
-                    background.texture = Resources.Load<Texture2D>(figmaResource);
+                    background.texture = LoadPageTexture(figmaResource);
                     background.color = Color.white;
                     background.raycastTarget = false;
                 }
@@ -97,7 +99,7 @@ namespace CityBuilder
                     var foreground = Rect(kind + " foreground", page, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
                     foreground.offsetMin = foreground.offsetMax = Vector2.zero;
                     var foregroundImage = foreground.gameObject.AddComponent<RawImage>();
-                    foregroundImage.texture = Resources.Load<Texture2D>(figmaResource);
+                    foregroundImage.texture = LoadPageTexture(figmaResource);
                     foregroundImage.color = Color.white;
                     foregroundImage.raycastTarget = false;
                 }
@@ -115,6 +117,10 @@ namespace CityBuilder
             else if (kind == "community") BuildCommunity();
             else if (kind == "npc-log") BuildNpcLog();
             else if (kind == "settings") BuildSettings();
+            // These pages are complete Figma exports.  They must not fall
+            // through to BuildProgress(), which otherwise overlays progress
+            // rings/cards and achievement UI on top of their artwork.
+            else if (kind == "album" || kind == "others-creations") { }
             else BuildProgress();
         }
 
@@ -149,6 +155,16 @@ namespace CityBuilder
                 BuildInventoryCloseButton();
                 return;
             }
+            if (activePage == "album")
+            {
+                BuildDetailBackButton(() => Open("profile"));
+                return;
+            }
+            if (activePage == "others-creations")
+            {
+                BuildDetailBackButton(() => Open("community"));
+                return;
+            }
             // This header stays identical as the user switches among the three
             // Figma pages; only its underline and the page content change.
             // The exported artwork has no reusable header behind the controls.
@@ -163,13 +179,15 @@ namespace CityBuilder
             // Keep every control inside the header.  CityModeUI uses this same
             // centre line for its Home/Build/Loot controls, preventing a visual
             // jump when the player changes between gameplay and these pages.
-            var back = Rect("Back", header, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(115, -35), new Vector2(140, 130));
+            // Match the compact arrow in the Citizen Log header.  The old 76 px
+            // artwork was visibly larger than the detail-page back affordance.
+            var back = Rect("Back", header, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(105, -35), new Vector2(120, 110));
             var backImage = back.gameObject.AddComponent<Image>();
             backImage.color = Color.clear;
             var backButton = back.gameObject.AddComponent<Button>();
             backButton.targetGraphic = backImage;
             backButton.onClick.AddListener(Close);
-            var backIcon = Rect("Back icon", back, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(76, 76));
+            var backIcon = Rect("Back icon", back, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(56, 56));
             var backIconImage = backIcon.gameObject.AddComponent<RawImage>();
             backIconImage.texture = Resources.Load<Texture2D>("社区界面/Vector 45");
             backIconImage.color = Color.white;
@@ -196,13 +214,15 @@ namespace CityBuilder
             headerImage.color = Color.white;
             headerImage.raycastTarget = false;
 
-            var back = Rect("Back to profile", header, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(115, -35), new Vector2(140, 130));
+            // Keep this detail-page arrow identical to Citizen Log and the
+            // top-level pages: same touch target, icon scale and left inset.
+            var back = Rect("Back to profile", header, new Vector2(0, .5f), new Vector2(0, .5f), new Vector2(105, -35), new Vector2(120, 110));
             var backImage = back.gameObject.AddComponent<Image>();
             backImage.color = Color.clear;
             var backButton = back.gameObject.AddComponent<Button>();
             backButton.targetGraphic = backImage;
             backButton.onClick.AddListener(() => Open("profile"));
-            var backIcon = Rect("Back icon", back, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(76, 76));
+            var backIcon = Rect("Back icon", back, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(56, 56));
             var backIconImage = backIcon.gameObject.AddComponent<RawImage>();
             backIconImage.texture = Resources.Load<Texture2D>("社区界面/Vector 45");
             backIconImage.color = Color.white;
@@ -251,6 +271,8 @@ namespace CityBuilder
             if (kind == "settings") return "设置页面/iPhone 17 - 246";
             if (kind == "npc-log") return "NPC Log 界面/iPhone 17 - 251";
             if (kind == "inventory") return "背包界面/Group 611";
+            if (kind == "album") return "Album界面/iPhone 17 - 249";
+            if (kind == "others-creations") return "其他人的创造/iPhone 17 - 245";
             return null;
         }
 
@@ -273,7 +295,7 @@ namespace CityBuilder
             player.onEndEdit.AddListener(_ => SaveProfileValues());
             FigmaProfileMenuArrow("Citizen Log", new Vector2(365, -1420), () => Open("npc-log"));
             FigmaProfileMenuArrow("My Cities", new Vector2(365, -1625));
-            FigmaProfileMenuArrow("Album", new Vector2(365, -1850));
+            FigmaProfileMenuArrow("Album", new Vector2(365, -1850), () => Open("album"));
             FigmaProfileMenuArrow("Settings", new Vector2(365, -2070), () => Open("settings"));
         }
 
@@ -304,7 +326,14 @@ namespace CityBuilder
         private void BuildCommunity()
         {
             // When the Figma export is present, it is the complete page artwork.
-            if (Resources.Load<Texture2D>("社区界面/iPhone 17 - 250")) return;
+            if (Resources.Load<Texture2D>("社区界面/iPhone 17 - 250"))
+            {
+                // Reuse the turquoise circular arrow used by the Updates row.
+                // Same right-edge alignment as the Updates arrow baked into the
+                // community export.
+                FigmaProfileMenuArrow("Others' Creations", new Vector2(395, -1455), () => Open("others-creations"));
+                return;
+            }
             Label("COMMUNITY", new Vector2(.5f, 1), new Vector2(0, -175), new Vector2(800, 80), 58, Color.white);
             NewArt("others_creations", new Vector2(.5f, 1), new Vector2(0, -320), new Vector2(780, 64));
             NewArt("community_creation", new Vector2(.5f, .52f), Vector2.zero, new Vector2(650, 730));
@@ -411,6 +440,35 @@ namespace CityBuilder
             Label("The iPhone 17-246 settings design has not been exported to Resources.",
                 new Vector2(.5f, 1), new Vector2(0, -340), new Vector2(900, 120), 30,
                 new Color(.78f, .86f, .88f));
+        }
+
+        private void BuildDetailBackButton(UnityEngine.Events.UnityAction action)
+        {
+            // These full-page exports already draw their own header/back glyph.
+            // Only add the interaction target, leaving the artwork untouched.
+            var back = Rect("Detail back", page, new Vector2(0, 1), new Vector2(0, 1), new Vector2(105, -185), new Vector2(140, 130));
+            var image = back.gameObject.AddComponent<Image>();
+            image.color = Color.clear;
+            var button = back.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(action);
+        }
+
+        private static readonly Regex EmbeddedPng = new Regex("data:image/png;base64,([^\"]+)", RegexOptions.Compiled);
+        private static readonly Dictionary<string, Texture2D> DecodedPageTextures = new Dictionary<string, Texture2D>();
+        private static Texture2D LoadPageTexture(string resourcePath)
+        {
+            var texture = Resources.Load<Texture2D>(resourcePath);
+            if (texture) return texture;
+            if (DecodedPageTextures.TryGetValue(resourcePath, out texture)) return texture;
+            var svg = Resources.Load<TextAsset>(resourcePath);
+            if (!svg) return null;
+            var match = EmbeddedPng.Match(svg.text);
+            if (!match.Success) return null;
+            texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            if (!texture.LoadImage(Convert.FromBase64String(match.Groups[1].Value))) return null;
+            DecodedPageTextures[resourcePath] = texture;
+            return texture;
         }
 
         private InputField Field(Vector2 position, string value)

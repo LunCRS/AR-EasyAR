@@ -75,7 +75,14 @@ namespace CityBuilder
             if (loading && loadingCharacters != null)
                 for (int i = 0; i < loadingCharacters.Length; i++)
                     if (loadingCharacters[i])
-                        loadingCharacters[i].anchoredPosition = new Vector2(0, Mathf.Sin(Time.unscaledTime * 3.5f - i * .9f) * 22f);
+                    {
+                        // One capsule steps at a time.  The staggered positive
+                        // hop keeps their baseline fixed, instead of sending the
+                        // three characters up and down through one another.
+                        float phase = Mathf.Repeat(Time.unscaledTime * 1.45f - i * .33f, 1f);
+                        float hop = Mathf.Sin(phase * Mathf.PI) * 32f;
+                        loadingCharacters[i].anchoredPosition = new Vector2(0, hop);
+                    }
         }
 
         private void SetBackground(string asset)
@@ -176,9 +183,10 @@ if (backgroundTexture)
     backgroundImage.raycastTarget = false;
 }
             Back(ShowRegister);
-            player = Field(page.transform, "Enter your name", PlayerPrefs.GetString(PlayerNameKey, ""), .15f, .53f, .85f, .605f, false);
-            error = Label(page.transform, "", .12f, .46f, .88f, .51f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .33f, .40f, .67f, .51f, () => {
+            // Align the live field and confirm control with the exported naming page.
+            player = Field(page.transform, "Enter your name", PlayerPrefs.GetString(PlayerNameKey, ""), .15f, .63f, .85f, .705f, false);
+            error = Label(page.transform, "", .12f, .56f, .88f, .61f, 26, new Color(1f, .55f, .65f), TextAnchor.MiddleCenter);
+            ImageButton(page.transform, "confirm", .33f, .50f, .67f, .61f, () => {
                 string value = player.text.Trim();
                 if (string.IsNullOrEmpty(value)) { error.text = "Please enter your name."; return; }
                 PlayerPrefs.SetString(PlayerNameKey, value); PlayerPrefs.Save(); ShowWorldName();
@@ -262,13 +270,12 @@ if (backgroundTexture)
             background.texture = loadingBackground ? loadingBackground : Resources.Load<Texture2D>(AssetRoot + "loading_background");
             background.color = background.texture ? Color.white : Ink;
             NewPage("Preparing your world");
-            // Match the supplied loading-motion composition: three larger
-            // characters sit together around the centre and retain their live
-            // bobbing animation from Update().
+            // Keep the original capsule proportions, with a narrow overlap and
+            // a shared baseline like the supplied loading animation.
             loadingCharacters = new[] {
-                Picture(page.transform, "loading_white", .18f, .37f, .40f, .62f).rectTransform,
-                Picture(page.transform, "loading_teal", .39f, .35f, .63f, .62f).rectTransform,
-                Picture(page.transform, "loading_pink", .60f, .37f, .84f, .65f).rectTransform
+                Picture(page.transform, "loading_white", .23f, .39f, .43f, .62f).rectTransform,
+                Picture(page.transform, "loading_teal", .40f, .39f, .60f, .60f).rectTransform,
+                Picture(page.transform, "loading_pink", .57f, .39f, .77f, .68f).rectTransform
             };
             Label(page.transform, "PREPARING YOUR WORLD", .13f, .27f, .87f, .34f, 35, Ink, TextAnchor.MiddleCenter);
             loadingStatus = Label(page.transform, "Starting...", .10f, .19f, .90f, .25f, 27, Ink, TextAnchor.MiddleCenter);
