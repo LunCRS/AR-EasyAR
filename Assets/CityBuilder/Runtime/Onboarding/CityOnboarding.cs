@@ -171,10 +171,10 @@ namespace CityBuilder
             email.characterLimit = 254; email.keyboardType = TouchScreenKeyboardType.EmailAddress;
             password = Field(page.transform, "Enter Password", "", .12f, .50f, .88f, .57f, false);
             password.characterLimit = 128; password.contentType = InputField.ContentType.Password;
-            Label(page.transform, "By signing up, you agree to the\nUser Agreement & Privacy Policy", .21f, .42f, .88f, .48f, 27, Ink, TextAnchor.MiddleLeft);
-            error = Label(page.transform, "", .08f, .37f, .92f, .42f, 26, Ink, TextAnchor.MiddleCenter);
-            TextButton(page.transform, "SIGN IN", .13f, .32f, .48f, .39f, () => Authenticate(false), 32);
-            TextButton(page.transform, "REGISTER", .52f, .32f, .87f, .39f, () => Authenticate(true), 32);
+            Label(page.transform, "By signing up, you agree to the\nUser Agreement & Privacy Policy", .21f, .46f, .88f, .52f, 27, Ink, TextAnchor.MiddleLeft);
+            error = Label(page.transform, "", .08f, .41f, .92f, .45f, 26, Ink, TextAnchor.MiddleCenter);
+            TextButton(page.transform, "SIGN IN", .13f, .37f, .48f, .44f, () => Authenticate(false), 32);
+            TextButton(page.transform, "REGISTER", .52f, .37f, .87f, .44f, () => Authenticate(true), 32);
             var characters = ResourceImage(page.transform, "注册界面/Group 572", 0f, .04f, 1f, .34f);
             characters.raycastTarget = false;
         }
@@ -221,12 +221,12 @@ namespace CityBuilder
             Back(ShowAccountMenu);
             background.texture = Resources.Load<Texture2D>("命名世界界面/iPhone 17 - 250");
             if (!background.texture) Picture(page.transform, "world_title", .10f, .72f, .90f, .86f);
-            world = Field(page.transform, "Enter your world name", "", .15f, .63f, .85f, .70f, false);
-            slug = Field(page.transform, "City URL", "city-" + Guid.NewGuid().ToString("N").Substring(0, 12), .15f, .52f, .85f, .59f, false);
+            world = Field(page.transform, "Enter your world name", "", .15f, .67f, .85f, .74f, false);
+            slug = Field(page.transform, "City URL", "city-" + Guid.NewGuid().ToString("N").Substring(0, 12), .15f, .56f, .85f, .63f, false);
             slug.characterLimit = 80;
-            Label(page.transform, "City URL: lowercase letters, numbers and hyphens", .10f, .475f, .90f, .51f, 25, Ink, TextAnchor.MiddleCenter);
-            error = Label(page.transform, "", .08f, .592f, .92f, .628f, 26, new Color(.8f, .12f, .26f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .33f, .39f, .67f, .47f,
+            Label(page.transform, "City URL: lowercase letters, numbers and hyphens", .10f, .515f, .90f, .55f, 25, Ink, TextAnchor.MiddleCenter);
+            error = Label(page.transform, "", .08f, .635f, .92f, .665f, 26, new Color(.8f, .12f, .26f), TextAnchor.MiddleCenter);
+            ImageButton(page.transform, "confirm", .33f, .43f, .67f, .51f,
                 () => Run(Backend.CreateCity(world.text, slug.text), () => { cityPage = 0; ShowCities(); }));
 
         }
@@ -243,7 +243,9 @@ namespace CityBuilder
         private void ShowCities()
         {
             NewPage("My cities");
-            Label(page.transform, "MY CITIES", .10f, .84f, .90f, .91f, 48, Ink, TextAnchor.MiddleCenter);
+            var title = ResourceImage(page.transform, "新建世界/My Cities", .28f, .84f, .72f, .89f);
+            if (title.sprite) title.color = Ink;
+            else Label(page.transform, "MY CITIES", .10f, .84f, .90f, .91f, 48, Ink, TextAnchor.MiddleCenter);
 
             // The Figma design uses visual city slots rather than exposing account
             // identifiers or URLs. It scrolls vertically instead of paging.
@@ -266,6 +268,7 @@ namespace CityBuilder
                 BackendCity city = Backend.Cities[i];
                 CitySlot(content, city, i + 1, i);
             }
+            error = Label(page.transform, "", .10f, .185f, .90f, .205f, 22, Ink, TextAnchor.MiddleCenter);
 
             // The plus is the only new-city affordance in the Figma layout.
             var newSlotImage = Picture(page.transform, "field", .13f, .075f, .87f, .185f);
@@ -302,11 +305,12 @@ namespace CityBuilder
 
             // Group 596 is the supplied city preview. Cover its baked sample
             // caption so every real city is presented as a numbered Figma slot.
-            var caption = NewRect("Slot caption", card.transform, new Vector2(.04f, .08f), new Vector2(.43f, .31f));
+            var caption = NewRect("Slot caption", card.transform, new Vector2(.04f, .08f), new Vector2(.80f, .31f));
             var captionBackground = caption.gameObject.AddComponent<Image>();
             captionBackground.color = new Color(.38f, .24f, .45f, 1f);
             captionBackground.raycastTarget = false;
-            Label(caption, "SLOT " + slot, .06f, .05f, .94f, .95f, 34, Color.white, TextAnchor.MiddleCenter);
+            string worldName = string.IsNullOrWhiteSpace(city.name) ? "WORLD " + slot : city.name;
+            Label(caption, worldName, .06f, .05f, .94f, .95f, 34, Color.white, TextAnchor.MiddleLeft);
         }
 
         private void Run(IEnumerator operation, Action success)
@@ -330,14 +334,14 @@ namespace CityBuilder
         private IEnumerator OpenCity(BackendCity city)
         {
             SetBusy(true);
-            error.text = "Loading city save...";
+            if (error) error.text = "Loading city save...";
             var cloud = CityCloudSaveService.Instance;
             yield return cloud.PrepareCity(city);
             SetBusy(false);
             if (cloud.Conflict) ShowSaveConflict();
             else if (cloud.Error != null)
             {
-                error.text = cloud.Status;
+                if (error) error.text = cloud.Status;
                 if (cloud.CanEnter)
                     TextButton(page.transform, "CONTINUE WITH LOCAL SAVE", .12f, .265f, .88f, .32f, EnterGame, 28);
             }
