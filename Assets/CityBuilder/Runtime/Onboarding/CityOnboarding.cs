@@ -241,24 +241,57 @@ namespace CityBuilder
         {
             NewPage("My cities");
             Back(ShowAccountMenu);
-            Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Ink, TextAnchor.MiddleCenter);
-            TextButton(page.transform, "Edit player name", .12f, .70f, .52f, .76f, ShowPlayerName);
-            TextButton(page.transform, "Refresh", .58f, .70f, .88f, .76f, () => Run(Backend.LoadAccount(), RouteAccount));
-            const int perPage = 5;
+            var title = ResourceImage(page.transform, "新建世界/My Cities", .25f, .80f, .75f, .85f);
+            if (!title.sprite) Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Ink, TextAnchor.MiddleCenter);
+
+            // The Figma design uses visual city slots rather than exposing account
+            // identifiers or URLs. Each card still opens its matching cloud city.
+            const int perPage = 3;
             int pages = Mathf.Max(1, (Backend.Cities.Length + perPage - 1) / perPage);
             cityPage = Mathf.Clamp(cityPage, 0, pages - 1);
             for (int i = cityPage * perPage; i < Mathf.Min(Backend.Cities.Length, (cityPage + 1) * perPage); i++)
             {
                 BackendCity city = Backend.Cities[i];
-                float top = .68f - (i % perPage) * .083f;
-                TextButton(page.transform, city.name + "  /" + city.slug, .10f, top - .07f, .90f, top,
-                    () => { if (!busy) StartCoroutine(OpenCity(city)); }, 34);
+                int slot = i % perPage + 1;
+                float top = .75f - (slot - 1) * .19f;
+                CitySlot(page.transform, city, slot, .13f, top - .155f, .87f, top);
             }
-            error = Label(page.transform, Backend.SessionStorageNotice ?? "", .07f, .19f, .93f, .27f, 26, Ink, TextAnchor.MiddleCenter);
-            TextButton(page.transform, "+ NEW CITY", .20f, .11f, .80f, .18f, ShowWorldName, 36);
-            if (cityPage > 0) TextButton(page.transform, "Previous", .08f, .035f, .35f, .09f, () => { cityPage--; ShowCities(); });
-            Label(page.transform, (cityPage + 1) + " / " + pages, .38f, .035f, .62f, .09f, 26, Ink, TextAnchor.MiddleCenter);
-            if (cityPage + 1 < pages) TextButton(page.transform, "Next", .65f, .035f, .92f, .09f, () => { cityPage++; ShowCities(); });
+            error = Label(page.transform, Backend.SessionStorageNotice ?? "", .07f, .145f, .93f, .19f, 22, Ink, TextAnchor.MiddleCenter);
+
+            // The plus is the only new-city affordance in the Figma layout.
+            var newSlot = NewRect("New city slot", page.transform, new Vector2(.13f, .055f), new Vector2(.87f, .175f));
+            var newSlotImage = newSlot.gameObject.AddComponent<Image>();
+            newSlotImage.color = new Color(1f, 1f, 1f, .46f);
+            var newSlotButton = newSlot.gameObject.AddComponent<Button>();
+            newSlotButton.targetGraphic = newSlotImage;
+            newSlotButton.onClick.AddListener(ShowWorldName);
+            Label(newSlot, "NEW SLOT", .08f, .16f, .62f, .84f, 34, new Color(.42f, .42f, .45f), TextAnchor.MiddleLeft);
+            var plus = ResourceImage(newSlot, "新建世界/Group 568", .42f, -.34f, .58f, .84f);
+            plus.raycastTarget = true;
+            var plusButton = plus.gameObject.AddComponent<Button>();
+            plusButton.targetGraphic = plus;
+            plusButton.onClick.AddListener(ShowWorldName);
+
+            if (cityPage > 0) TextButton(page.transform, "Previous", .08f, .015f, .35f, .05f, () => { cityPage--; ShowCities(); });
+            if (cityPage + 1 < pages) TextButton(page.transform, "Next", .65f, .015f, .92f, .05f, () => { cityPage++; ShowCities(); });
+        }
+
+        private void CitySlot(Transform parent, BackendCity city, int slot, float x1, float y1, float x2, float y2)
+        {
+            var card = ResourceImage(parent, "新建世界/Group 596", x1, y1, x2, y2);
+            if (!card.sprite) card.color = new Color(.58f, .58f, .60f);
+            card.raycastTarget = true;
+            var button = card.gameObject.AddComponent<Button>();
+            button.targetGraphic = card;
+            button.onClick.AddListener(() => { if (!busy) StartCoroutine(OpenCity(city)); });
+
+            // Group 596 is the supplied city preview. Cover its baked sample
+            // caption so every real city is presented as a numbered Figma slot.
+            var caption = NewRect("Slot caption", card.transform, new Vector2(.04f, .08f), new Vector2(.43f, .31f));
+            var captionBackground = caption.gameObject.AddComponent<Image>();
+            captionBackground.color = new Color(.38f, .24f, .45f, .78f);
+            captionBackground.raycastTarget = false;
+            Label(caption, "SLOT " + slot, .06f, .05f, .94f, .95f, 34, Color.white, TextAnchor.MiddleCenter);
         }
 
         private void Run(IEnumerator operation, Action success)
@@ -477,6 +510,17 @@ namespace CityBuilder
             var texture = Resources.Load<Texture2D>(AssetRoot + name);
             if (texture) image.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f));
             image.preserveAspect = true; image.raycastTarget = false; return image;
+        }
+
+        private static Image ResourceImage(Transform parent, string resourcePath, float x1, float y1, float x2, float y2)
+        {
+            var rect = NewRect(resourcePath, parent, new Vector2(x1, y1), new Vector2(x2, y2));
+            var image = rect.gameObject.AddComponent<Image>();
+            var texture = Resources.Load<Texture2D>(resourcePath);
+            if (texture) image.sprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f));
+            image.preserveAspect = false;
+            image.raycastTarget = false;
+            return image;
         }
 
         private static void ImageButton(Transform parent, string asset, float x1, float y1, float x2, float y2, UnityEngine.Events.UnityAction action)
