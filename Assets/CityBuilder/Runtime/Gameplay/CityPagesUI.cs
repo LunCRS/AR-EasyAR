@@ -74,10 +74,28 @@ namespace CityBuilder
                 }
                 else
                 {
-                    var background = page.gameObject.AddComponent<RawImage>();
-                    background.texture = Resources.Load<Texture2D>(figmaResource);
-                    background.color = Color.white;
-                    background.raycastTarget = false;
+                    // The settings PNG has transparent regions. Put the supplied
+                    // page background behind it so the AR camera never leaks through.
+                    if (kind == "settings")
+                    {
+                        var baseLayer = page.gameObject.AddComponent<RawImage>();
+                        baseLayer.texture = Resources.Load<Texture2D>("背景界面/iPhone 17 - 253");
+                        baseLayer.color = Color.white;
+                        baseLayer.raycastTarget = false;
+                        var foreground = Rect("Settings artwork", page, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                        foreground.offsetMin = foreground.offsetMax = Vector2.zero;
+                        var artwork = foreground.gameObject.AddComponent<RawImage>();
+                        artwork.texture = Resources.Load<Texture2D>(figmaResource);
+                        artwork.color = Color.white;
+                        artwork.raycastTarget = false;
+                    }
+                    else
+                    {
+                        var background = page.gameObject.AddComponent<RawImage>();
+                        background.texture = Resources.Load<Texture2D>(figmaResource);
+                        background.color = Color.white;
+                        background.raycastTarget = false;
+                    }
                 }
                 BuildFigmaNavigation(kind);
             }
@@ -115,7 +133,12 @@ namespace CityBuilder
         {
             if (activePage == "inventory") { BuildInventoryCloseButton(); return; }
             if (activePage == "npc-log") { BuildDetailBackButton(() => Open("profile")); return; }
-            if (activePage == "settings") { BuildDetailBackButton(() => Open("profile")); return; }
+            if (activePage == "settings")
+            {
+                BuildDetailBackButton(() => Open("profile"));
+                BuildSettingsLogoutButton();
+                return;
+            }
             if (activePage == "album") { BuildDetailBackButton(() => Open("profile")); return; }
             if (activePage == "others-creations") { BuildDetailBackButton(() => Open("community")); return; }
             // This header stays identical as the user switches among the three
@@ -414,6 +437,18 @@ namespace CityBuilder
         {
             if (Resources.Load<Texture2D>(FigmaResource("settings"))) return;
             Label("SETTINGS", new Vector2(.5f, 1), new Vector2(0, -175), new Vector2(900, 80), 52, Color.white);
+        }
+
+        private void BuildSettingsLogoutButton()
+        {
+            // The button is baked into the Figma export; this transparent target
+            // supplies its live behavior and clears the cloud account session.
+            var logout = Rect("Log out", page, new Vector2(.13f, .07f), new Vector2(.87f, .15f), Vector2.zero, Vector2.zero);
+            var image = logout.gameObject.AddComponent<Image>();
+            image.color = Color.clear;
+            var button = logout.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(() => { if (!accountBusy) StartCoroutine(ReturnToCities(true)); });
         }
 
         private void BuildInventoryCloseButton()

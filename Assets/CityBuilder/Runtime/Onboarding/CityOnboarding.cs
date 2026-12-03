@@ -241,8 +241,7 @@ namespace CityBuilder
         {
             NewPage("My cities");
             Back(ShowAccountMenu);
-            var title = ResourceImage(page.transform, "新建世界/My Cities", .25f, .80f, .75f, .85f);
-            if (!title.sprite) Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Ink, TextAnchor.MiddleCenter);
+            Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Ink, TextAnchor.MiddleCenter);
 
             // The Figma design uses visual city slots rather than exposing account
             // identifiers or URLs. Each card still opens its matching cloud city.
@@ -259,14 +258,16 @@ namespace CityBuilder
             error = Label(page.transform, Backend.SessionStorageNotice ?? "", .07f, .145f, .93f, .19f, 22, Ink, TextAnchor.MiddleCenter);
 
             // The plus is the only new-city affordance in the Figma layout.
-            var newSlot = NewRect("New city slot", page.transform, new Vector2(.13f, .055f), new Vector2(.87f, .175f));
-            var newSlotImage = newSlot.gameObject.AddComponent<Image>();
+            var newSlotImage = Picture(page.transform, "field", .13f, .055f, .87f, .175f);
+            newSlotImage.name = "New city slot";
+            newSlotImage.preserveAspect = false;
             newSlotImage.color = new Color(1f, 1f, 1f, .46f);
-            var newSlotButton = newSlot.gameObject.AddComponent<Button>();
+            var newSlotButton = newSlotImage.gameObject.AddComponent<Button>();
             newSlotButton.targetGraphic = newSlotImage;
             newSlotButton.onClick.AddListener(ShowWorldName);
-            Label(newSlot, "NEW SLOT", .08f, .16f, .62f, .84f, 34, new Color(.42f, .42f, .45f), TextAnchor.MiddleLeft);
-            var plus = ResourceImage(newSlot, "新建世界/Group 568", .42f, -.34f, .58f, .84f);
+            Label(newSlotImage.transform, "NEW SLOT", .08f, .16f, .62f, .84f, 34, new Color(.42f, .42f, .45f), TextAnchor.MiddleLeft);
+            var plus = ResourceImage(newSlotImage.transform, "新建世界/Group 568", .39f, -.80f, .61f, .98f);
+            plus.preserveAspect = true;
             plus.raycastTarget = true;
             var plusButton = plus.gameObject.AddComponent<Button>();
             plusButton.targetGraphic = plus;
@@ -289,7 +290,7 @@ namespace CityBuilder
             // caption so every real city is presented as a numbered Figma slot.
             var caption = NewRect("Slot caption", card.transform, new Vector2(.04f, .08f), new Vector2(.43f, .31f));
             var captionBackground = caption.gameObject.AddComponent<Image>();
-            captionBackground.color = new Color(.38f, .24f, .45f, .78f);
+            captionBackground.color = new Color(.38f, .24f, .45f, 1f);
             captionBackground.raycastTarget = false;
             Label(caption, "SLOT " + slot, .06f, .05f, .94f, .95f, 34, Color.white, TextAnchor.MiddleCenter);
         }
