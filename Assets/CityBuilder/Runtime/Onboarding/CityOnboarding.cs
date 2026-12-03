@@ -222,13 +222,13 @@ namespace CityBuilder
             Back(ShowAccountMenu);
             background.texture = Resources.Load<Texture2D>("命名世界界面/iPhone 17 - 250");
             if (!background.texture) Picture(page.transform, "world_title", .10f, .72f, .90f, .86f);
-            world = Field(page.transform, "Enter your world name", "", .15f, .67f, .85f, .74f, false);
-            slug = Field(page.transform, "City URL", "city-" + Guid.NewGuid().ToString("N").Substring(0, 12), .15f, .56f, .85f, .63f, false);
-            slug.characterLimit = 80;
-            Label(page.transform, "City URL: lowercase letters, numbers and hyphens", .10f, .515f, .90f, .55f, 25, Ink, TextAnchor.MiddleCenter);
-            error = Label(page.transform, "", .08f, .635f, .92f, .665f, 26, new Color(.8f, .12f, .26f), TextAnchor.MiddleCenter);
-            ImageButton(page.transform, "confirm", .33f, .43f, .67f, .51f,
-                () => Run(Backend.CreateCity(world.text, slug.text), () => { cityPage = 0; ShowCities(); }));
+            world = Field(page.transform, "Enter your world name", "", .15f, .63f, .85f, .705f, false);
+            // The server still requires a stable URL slug, but it is generated
+            // automatically so players only need to name their world.
+            string generatedSlug = "city-" + Guid.NewGuid().ToString("N").Substring(0, 12);
+            error = Label(page.transform, "", .08f, .56f, .92f, .61f, 26, new Color(.8f, .12f, .26f), TextAnchor.MiddleCenter);
+            ImageButton(page.transform, "confirm", .33f, .50f, .67f, .61f,
+                () => Run(Backend.CreateCity(world.text, generatedSlug), () => { cityPage = 0; ShowCities(); }));
 
         }
 
