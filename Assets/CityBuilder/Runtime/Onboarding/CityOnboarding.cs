@@ -243,8 +243,10 @@ namespace CityBuilder
         private void ShowCities()
         {
             NewPage("My cities");
-            var title = ResourceImage(page.transform, "新建世界/My Cities", .20f, .84f, .80f, .88f);
-            if (title.sprite) { title.color = Ink; title.preserveAspect = true; }
+            var title = ResourceImage(page.transform, "新建世界/My Cities", .15f, .84f, .85f, .88f);
+            // The exported title has generous transparent padding. Stretching it
+            // across the Figma heading width prevents the lettering looking narrow.
+            if (title.sprite) title.color = Ink;
             else Label(page.transform, "MY CITIES", .10f, .84f, .90f, .91f, 48, Ink, TextAnchor.MiddleCenter);
 
             // The Figma design uses visual city slots rather than exposing account
