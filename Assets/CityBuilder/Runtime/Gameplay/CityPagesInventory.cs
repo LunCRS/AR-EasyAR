@@ -19,18 +19,24 @@ namespace CityBuilder
         {
             ReleaseInventoryPreviews();
             discardId = 0;
-            var background = CityInterfaceArt.Art("backpack_background", page, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
-            background.preserveAspect = false;
-            background.rectTransform.anchorMin = Vector2.zero; background.rectTransform.anchorMax = Vector2.one;
-            background.rectTransform.offsetMin = background.rectTransform.offsetMax = Vector2.zero;
-            background.transform.SetAsFirstSibling();
-            NewArt("backpack_title", new Vector2(.5f, 1), new Vector2(0, -190), new Vector2(610, 96));
-            CityInterfaceArt.Button("close", page, new Vector2(1, 1), new Vector2(-85, -85), new Vector2(88, 88), Close);
+            bool figmaBackpack = Resources.Load<Texture2D>(FigmaResource("inventory"));
+            Transform inventoryParent = figmaBackpack && inventoryContent ? inventoryContent : page;
+            if (!figmaBackpack)
+            {
+                var background = CityInterfaceArt.Art("backpack_background", page, new Vector2(.5f, .5f), Vector2.zero, Vector2.zero);
+                background.preserveAspect = false;
+                background.rectTransform.anchorMin = Vector2.zero; background.rectTransform.anchorMax = Vector2.one;
+                background.rectTransform.offsetMin = background.rectTransform.offsetMax = Vector2.zero;
+                background.transform.SetAsFirstSibling();
+                NewArt("backpack_title", new Vector2(.5f, 1), new Vector2(0, -190), new Vector2(610, 96));
+                CityInterfaceArt.Button("close", page, new Vector2(1, 1), new Vector2(-85, -85), new Vector2(88, 88), Close);
+            }
             var model = bridge.Game.Model;
             if (model == null) return;
             inventoryRevision = InventorySignature(model);
-            Label("五个物品槽 · 等待队列 " + model.OverflowCount, new Vector2(.5f, 1), new Vector2(0, -295), new Vector2(850, 64), 30, Color.white);
-            var viewport = Rect("Inventory viewport", page, new Vector2(.05f, .18f), new Vector2(.95f, .78f), Vector2.zero, Vector2.zero);
+            if (!figmaBackpack)
+                Label("五个物品槽 · 等待队列 " + model.OverflowCount, new Vector2(.5f, 1), new Vector2(0, -295), new Vector2(850, 64), 30, Color.white);
+            var viewport = Rect("Inventory viewport", inventoryParent, new Vector2(.05f, .18f), new Vector2(.95f, .78f), Vector2.zero, Vector2.zero);
             viewport.offsetMin = viewport.offsetMax = Vector2.zero;
             viewport.gameObject.AddComponent<Image>().color = new Color(1, 1, 1, .015f);
             viewport.gameObject.AddComponent<RectMask2D>();
@@ -52,8 +58,8 @@ namespace CityBuilder
             }
             foreach (var record in model.Records.Values)
                 if (record.Location == BuildingLocation.Overflow) InventoryCard(content, record, "等待空槽");
-            Label("关闭背包后，在场景的背包区捏合建筑进行摆放。", new Vector2(.5f, 0), new Vector2(0, 210), new Vector2(930, 85), 28, Color.white);
-            Label("删除需要确认；空位会按原有队列顺序补入。", new Vector2(.5f, 0), new Vector2(0, 125), new Vector2(930, 70), 25, CityInterfaceArt.Teal);
+            Label("关闭背包后，在场景的背包区捏合建筑进行摆放。", new Vector2(.5f, 0), new Vector2(0, 210), new Vector2(930, 85), 28, Color.white, inventoryParent);
+            Label("删除需要确认；空位会按原有队列顺序补入。", new Vector2(.5f, 0), new Vector2(0, 125), new Vector2(930, 70), 25, CityInterfaceArt.Teal, inventoryParent);
         }
 
         private void InventoryCard(Transform parent, BuildingRecord record, string slot)

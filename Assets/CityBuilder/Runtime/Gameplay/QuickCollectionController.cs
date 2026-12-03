@@ -240,7 +240,11 @@ namespace CityBuilder
             root.transform.SetParent(transform,false);ui=root.GetComponent<Canvas>();ui.renderMode=RenderMode.ScreenSpaceOverlay;ui.sortingOrder=150;
             var scaler=root.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1080,1920);scaler.matchWidthOrHeight=.5f;
             var button=new GameObject("Capture previous second",typeof(RectTransform),typeof(Image),typeof(Button));button.transform.SetParent(root.transform,false);
-            var rect=button.GetComponent<RectTransform>();rect.anchorMin=rect.anchorMax=new Vector2(.5f,0);rect.pivot=new Vector2(.5f,0);rect.anchoredPosition=new Vector2(0,300);rect.sizeDelta=new Vector2(160,160);
+            // Match the Figma capture control: a prominent, bottom-centred shutter
+            // that occupies roughly one third of the phone width.
+            // Keep the shutter centred but match the smaller, lower Figma control
+            // so it does not overwhelm the capture view.
+            var rect=button.GetComponent<RectTransform>();rect.anchorMin=rect.anchorMax=new Vector2(.5f,0);rect.pivot=new Vector2(.5f,0);rect.anchoredPosition=new Vector2(0,180);rect.sizeDelta=new Vector2(270,270);
             var texture=Resources.Load<Texture2D>("CityModes/capture");
             if(texture) { circle=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),new Vector2(.5f,.5f));button.GetComponent<Image>().sprite=circle; }
             capture=button.GetComponent<Button>();capture.onClick.AddListener(Capture);
