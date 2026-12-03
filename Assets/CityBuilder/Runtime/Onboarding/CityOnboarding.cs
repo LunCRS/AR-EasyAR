@@ -165,7 +165,8 @@ namespace CityBuilder
             Back(ShowCover);
             // Use the exported Figma components while retaining live inputs and
             // the existing sign-in/sign-up backend flow.
-            var title = ResourceImage(page.transform, "注册界面/Group 571", .13f, .72f, .87f, .82f);
+            var title = ResourceImage(page.transform, "注册界面/Group 571", .15f, .72f, .85f, .82f);
+            title.preserveAspect = true;
             if (!title.sprite) Label(page.transform, "READY FOR CREATING?", .10f, .76f, .90f, .84f, 45, Ink, TextAnchor.MiddleCenter);
             email = Field(page.transform, "Enter Email", "", .12f, .61f, .88f, .68f, false);
             email.characterLimit = 254; email.keyboardType = TouchScreenKeyboardType.EmailAddress;
@@ -173,8 +174,8 @@ namespace CityBuilder
             password.characterLimit = 128; password.contentType = InputField.ContentType.Password;
             Label(page.transform, "By signing up, you agree to the\nUser Agreement & Privacy Policy", .21f, .46f, .88f, .52f, 27, Ink, TextAnchor.MiddleLeft);
             error = Label(page.transform, "", .08f, .41f, .92f, .45f, 26, Ink, TextAnchor.MiddleCenter);
-            TextButton(page.transform, "SIGN IN", .13f, .37f, .48f, .44f, () => Authenticate(false), 32);
-            TextButton(page.transform, "REGISTER", .52f, .37f, .87f, .44f, () => Authenticate(true), 32);
+            TextButton(page.transform, "SIGN IN", .12f, .39f, .88f, .46f, () => Authenticate(false), 32);
+            TextButton(page.transform, "REGISTER", .12f, .30f, .88f, .37f, () => Authenticate(true), 32);
             var characters = ResourceImage(page.transform, "注册界面/Group 572", 0f, .04f, 1f, .34f);
             characters.raycastTarget = false;
         }
@@ -243,8 +244,8 @@ namespace CityBuilder
         private void ShowCities()
         {
             NewPage("My cities");
-            var title = ResourceImage(page.transform, "新建世界/My Cities", .28f, .84f, .72f, .89f);
-            if (title.sprite) title.color = Ink;
+            var title = ResourceImage(page.transform, "新建世界/My Cities", .20f, .84f, .80f, .88f);
+            if (title.sprite) { title.color = Ink; title.preserveAspect = true; }
             else Label(page.transform, "MY CITIES", .10f, .84f, .90f, .91f, 48, Ink, TextAnchor.MiddleCenter);
 
             // The Figma design uses visual city slots rather than exposing account
@@ -269,22 +270,6 @@ namespace CityBuilder
                 CitySlot(content, city, i + 1, i);
             }
             error = Label(page.transform, "", .10f, .185f, .90f, .205f, 22, Ink, TextAnchor.MiddleCenter);
-
-            // The plus is the only new-city affordance in the Figma layout.
-            var newSlotImage = Picture(page.transform, "field", .13f, .075f, .87f, .185f);
-            newSlotImage.name = "New city slot";
-            newSlotImage.preserveAspect = false;
-            newSlotImage.color = new Color(1f, 1f, 1f, .46f);
-            var newSlotButton = newSlotImage.gameObject.AddComponent<Button>();
-            newSlotButton.targetGraphic = newSlotImage;
-            newSlotButton.onClick.AddListener(ShowWorldName);
-            Label(newSlotImage.transform, "NEW SLOT", .08f, .16f, .62f, .84f, 34, new Color(.42f, .42f, .45f), TextAnchor.MiddleLeft);
-            var plus = ResourceImage(newSlotImage.transform, "新建世界/Group 568", .39f, -.66f, .61f, 1.10f);
-            plus.preserveAspect = true;
-            plus.raycastTarget = true;
-            var plusButton = plus.gameObject.AddComponent<Button>();
-            plusButton.targetGraphic = plus;
-            plusButton.onClick.AddListener(ShowWorldName);
 
         }
 
