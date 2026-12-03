@@ -271,6 +271,15 @@ namespace CityBuilder
             }
             error = Label(page.transform, "", .10f, .185f, .90f, .205f, 22, Ink, TextAnchor.MiddleCenter);
 
+            // Keep the Figma red add affordance without restoring the removed
+            // New Slot panel. It opens the existing new-world flow directly.
+            var addCity = ResourceImage(page.transform, "新建世界/Group 568", .41f, .055f, .59f, .145f);
+            addCity.preserveAspect = true;
+            addCity.raycastTarget = true;
+            var addCityButton = addCity.gameObject.AddComponent<Button>();
+            addCityButton.targetGraphic = addCity;
+            addCityButton.onClick.AddListener(ShowWorldName);
+
         }
 
         private void CitySlot(RectTransform parent, BackendCity city, int slot, int index)
