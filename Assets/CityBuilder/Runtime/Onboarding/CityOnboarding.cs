@@ -115,7 +115,6 @@ namespace CityBuilder
                 background.texture = coverImage;
                 background.color = Color.white;
                 FigmaStartButton(page.transform);
-                TextButton(page.transform, "SIGN IN / SWITCH ACCOUNT", .15f, .075f, .85f, .125f, ShowRegister);
                 error = Label(page.transform, "", .08f, .015f, .92f, .075f, 26, Ink, TextAnchor.MiddleCenter);
                 return;
             }
@@ -129,7 +128,6 @@ namespace CityBuilder
             Picture(page.transform, "character_pink", .47f, .32f, .73f, .59f);
             Picture(page.transform, "character_smile", .70f, .32f, .94f, .51f);
             ImageButton(page.transform, "start", .23f, .16f, .77f, .255f, BeginAccount);
-            TextButton(page.transform, "SIGN IN / SWITCH ACCOUNT", .15f, .09f, .85f, .145f, ShowRegister);
             error = Label(page.transform, "", .08f, .015f, .92f, .085f, 26, Color.white, TextAnchor.MiddleCenter);
         }
 
@@ -165,15 +163,20 @@ namespace CityBuilder
         {
             NewPage("Email account");
             Back(ShowCover);
-            Label(page.transform, "YOUR WILDO ACCOUNT", .10f, .76f, .90f, .84f, 45, Ink, TextAnchor.MiddleCenter);
-            email = Field(page.transform, "Email", "", .12f, .62f, .88f, .69f, false);
+            // Use the exported Figma components while retaining live inputs and
+            // the existing sign-in/sign-up backend flow.
+            var title = ResourceImage(page.transform, "注册界面/Group 571", .13f, .72f, .87f, .82f);
+            if (!title.sprite) Label(page.transform, "READY FOR CREATING?", .10f, .76f, .90f, .84f, 45, Ink, TextAnchor.MiddleCenter);
+            email = Field(page.transform, "Enter Email", "", .12f, .61f, .88f, .68f, false);
             email.characterLimit = 254; email.keyboardType = TouchScreenKeyboardType.EmailAddress;
-            password = Field(page.transform, "Password", "", .12f, .51f, .88f, .58f, false);
+            password = Field(page.transform, "Enter Password", "", .12f, .50f, .88f, .57f, false);
             password.characterLimit = 128; password.contentType = InputField.ContentType.Password;
-            error = Label(page.transform, "", .08f, .35f, .92f, .48f, 28, Ink, TextAnchor.MiddleCenter);
-            TextButton(page.transform, "SIGN IN", .13f, .25f, .48f, .33f, () => Authenticate(false), 36);
-            TextButton(page.transform, "REGISTER", .52f, .25f, .87f, .33f, () => Authenticate(true), 36);
-            Label(page.transform, "New account? Confirm the email in your browser, then return here to sign in.", .10f, .13f, .90f, .22f, 27, Ink, TextAnchor.MiddleCenter);
+            Label(page.transform, "By signing up, you agree to the\nUser Agreement & Privacy Policy", .21f, .42f, .88f, .48f, 27, Ink, TextAnchor.MiddleLeft);
+            error = Label(page.transform, "", .08f, .37f, .92f, .42f, 26, Ink, TextAnchor.MiddleCenter);
+            TextButton(page.transform, "SIGN IN", .13f, .32f, .48f, .39f, () => Authenticate(false), 32);
+            TextButton(page.transform, "REGISTER", .52f, .32f, .87f, .39f, () => Authenticate(true), 32);
+            var characters = ResourceImage(page.transform, "注册界面/Group 572", 0f, .04f, 1f, .34f);
+            characters.raycastTarget = false;
         }
 
         private void Authenticate(bool register)
@@ -240,25 +243,32 @@ namespace CityBuilder
         private void ShowCities()
         {
             NewPage("My cities");
-            Back(ShowAccountMenu);
-            Label(page.transform, "MY CITIES", .10f, .78f, .90f, .86f, 48, Ink, TextAnchor.MiddleCenter);
+            Label(page.transform, "MY CITIES", .10f, .84f, .90f, .91f, 48, Ink, TextAnchor.MiddleCenter);
 
             // The Figma design uses visual city slots rather than exposing account
-            // identifiers or URLs. Each card still opens its matching cloud city.
-            const int perPage = 3;
-            int pages = Mathf.Max(1, (Backend.Cities.Length + perPage - 1) / perPage);
-            cityPage = Mathf.Clamp(cityPage, 0, pages - 1);
-            for (int i = cityPage * perPage; i < Mathf.Min(Backend.Cities.Length, (cityPage + 1) * perPage); i++)
+            // identifiers or URLs. It scrolls vertically instead of paging.
+            var viewport = NewRect("City slots viewport", page.transform, new Vector2(.08f, .20f), new Vector2(.92f, .80f));
+            var viewportImage = viewport.gameObject.AddComponent<Image>();
+            viewportImage.color = Color.clear;
+            viewport.gameObject.AddComponent<RectMask2D>();
+            var content = NewRect("City slots content", viewport, new Vector2(0, 1), new Vector2(1, 1));
+            content.pivot = new Vector2(.5f, 1f);
+            int cityCount = Backend.Cities.Length;
+            content.sizeDelta = new Vector2(0, Mathf.Max(1, cityCount) * 350 + 24);
+            var scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.viewport = viewport;
+            scroll.content = content;
+            scroll.horizontal = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+
+            for (int i = 0; i < cityCount; i++)
             {
                 BackendCity city = Backend.Cities[i];
-                int slot = i % perPage + 1;
-                float top = .75f - (slot - 1) * .19f;
-                CitySlot(page.transform, city, slot, .13f, top - .155f, .87f, top);
+                CitySlot(content, city, i + 1, i);
             }
-            error = Label(page.transform, Backend.SessionStorageNotice ?? "", .07f, .145f, .93f, .19f, 22, Ink, TextAnchor.MiddleCenter);
 
             // The plus is the only new-city affordance in the Figma layout.
-            var newSlotImage = Picture(page.transform, "field", .13f, .055f, .87f, .175f);
+            var newSlotImage = Picture(page.transform, "field", .13f, .075f, .87f, .185f);
             newSlotImage.name = "New city slot";
             newSlotImage.preserveAspect = false;
             newSlotImage.color = new Color(1f, 1f, 1f, .46f);
@@ -266,20 +276,24 @@ namespace CityBuilder
             newSlotButton.targetGraphic = newSlotImage;
             newSlotButton.onClick.AddListener(ShowWorldName);
             Label(newSlotImage.transform, "NEW SLOT", .08f, .16f, .62f, .84f, 34, new Color(.42f, .42f, .45f), TextAnchor.MiddleLeft);
-            var plus = ResourceImage(newSlotImage.transform, "新建世界/Group 568", .39f, -.80f, .61f, .98f);
+            var plus = ResourceImage(newSlotImage.transform, "新建世界/Group 568", .39f, -.66f, .61f, 1.10f);
             plus.preserveAspect = true;
             plus.raycastTarget = true;
             var plusButton = plus.gameObject.AddComponent<Button>();
             plusButton.targetGraphic = plus;
             plusButton.onClick.AddListener(ShowWorldName);
 
-            if (cityPage > 0) TextButton(page.transform, "Previous", .08f, .015f, .35f, .05f, () => { cityPage--; ShowCities(); });
-            if (cityPage + 1 < pages) TextButton(page.transform, "Next", .65f, .015f, .92f, .05f, () => { cityPage++; ShowCities(); });
         }
 
-        private void CitySlot(Transform parent, BackendCity city, int slot, float x1, float y1, float x2, float y2)
+        private void CitySlot(RectTransform parent, BackendCity city, int slot, int index)
         {
-            var card = ResourceImage(parent, "新建世界/Group 596", x1, y1, x2, y2);
+            var card = ResourceImage(parent, "新建世界/Group 596", 0, 0, 1, 1);
+            var cardRect = card.rectTransform;
+            cardRect.anchorMin = new Vector2(.05f, 1f);
+            cardRect.anchorMax = new Vector2(.95f, 1f);
+            cardRect.pivot = new Vector2(.5f, 1f);
+            cardRect.anchoredPosition = new Vector2(0, -24 - index * 350);
+            cardRect.sizeDelta = new Vector2(0, 310);
             if (!card.sprite) card.color = new Color(.58f, .58f, .60f);
             card.raycastTarget = true;
             var button = card.gameObject.AddComponent<Button>();
@@ -375,8 +389,8 @@ namespace CityBuilder
             hitArea.color = new Color(0, 0, 0, 0); hitArea.raycastTarget = true;
             swipeArea.gameObject.AddComponent<CityTransitionSwipe>().OnSwipeUp = BeginLoading;
 
-            Label(page.transform, "YOUR WORLD AWAITS", .17f, .71f, .83f, .78f, 44, Color.white, TextAnchor.MiddleCenter);
-            Label(page.transform, "Swipe up or tap to enter", .17f, .18f, .83f, .23f, 28, Color.white, TextAnchor.MiddleCenter);
+            Label(page.transform, "YOUR WORLD AWAITS", .17f, .71f, .83f, .78f, 44, Ink, TextAnchor.MiddleCenter);
+            Label(page.transform, "Swipe up or tap to enter", .17f, .18f, .83f, .23f, 28, Ink, TextAnchor.MiddleCenter);
             ImageButton(page.transform, "up_arrow", .35f, .26f, .65f, .43f, BeginLoading);
             Back(ShowCities);
         }
