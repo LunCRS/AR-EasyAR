@@ -306,6 +306,35 @@ namespace CityBuilder
         {
             if (Resources.Load<Texture2D>(FigmaResource("community")))
             {
+                // The supplied Community hero is a complete visual treatment,
+                // including its own ENTER artwork.  Keep its action as a separate
+                // transparent hit target so refreshing the art never changes the
+                // existing community-place flow.
+                var heroTexture = Resources.Load<Texture2D>("进入共建页面的第一步/Build places together · Hero");
+                if (heroTexture)
+                {
+                    var hero = Rect("Build places together hero", page, new Vector2(.5f, 1), new Vector2(.5f, 1),
+                        new Vector2(0, -330), new Vector2(980, 1148));
+                    var heroArtwork = hero.gameObject.AddComponent<RawImage>();
+                    heroArtwork.texture = heroTexture;
+                    heroArtwork.color = Color.white;
+                    heroArtwork.raycastTarget = false;
+
+                    // This is aligned to the button baked into the SVG (x=251,
+                    // y=1428, w=1059, h=245 in a 1562 x 1830 canvas).
+                    var enterHitArea = Rect("Enter community place", page, new Vector2(.5f, 1), new Vector2(.5f, 1),
+                        new Vector2(0, -1303), new Vector2(664, 154));
+                    var enterGraphic = enterHitArea.gameObject.AddComponent<Image>();
+                    enterGraphic.color = Color.clear;
+                    var enter = enterHitArea.gameObject.AddComponent<Button>();
+                    enter.targetGraphic = enterGraphic;
+                    enter.onClick.AddListener(OpenCommunityPlace);
+                    enter.interactable = CityBackendClient.Instance.HasSession && CityBackendClient.Instance.SelectedCity != null && bridge.Game.Model != null;
+
+                    FigmaProfileMenuArrow("Others' Creations", new Vector2(395, -1455), () => Open("others-creations"));
+                    return;
+                }
+
                 NewArt("world_icon", new Vector2(.5f, 1), new Vector2(0, -510), new Vector2(150, 150));
                 Label("BUILD A PLACE TOGETHER", new Vector2(.5f, 1), new Vector2(0, -700), new Vector2(900, 90), 48, Ink);
                 Label("Scan a place code, align your city and share a building.", new Vector2(.5f, 1), new Vector2(0, -840), new Vector2(850, 110), 30, Ink);
