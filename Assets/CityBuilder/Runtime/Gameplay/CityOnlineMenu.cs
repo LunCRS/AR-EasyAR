@@ -35,6 +35,9 @@ namespace CityBuilder
             var dockRect = Rect("Online entry", safe, new Vector2(.55f,.80f), new Vector2(.97f,.835f));
             dock = dockRect.gameObject;
             MakeButton(dockRect,"ONLINE  ·  ACCOUNT / CLOUD", Open);
+            // Account functions remain available through the profile and settings
+            // flows, but this legacy green floating entry is no longer shown.
+            dock.SetActive(false);
             var modalRect = Rect("Online services panel", safe, Vector2.zero, Vector2.one);
             modal = modalRect.gameObject;
             var background = modal.AddComponent<RawImage>();

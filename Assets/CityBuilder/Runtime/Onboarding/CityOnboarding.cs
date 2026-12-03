@@ -172,7 +172,6 @@ namespace CityBuilder
             email.characterLimit = 254; email.keyboardType = TouchScreenKeyboardType.EmailAddress;
             password = Field(page.transform, "Enter Password", "", .12f, .50f, .88f, .57f, false);
             password.characterLimit = 128; password.contentType = InputField.ContentType.Password;
-            Label(page.transform, "By signing up, you agree to the\nUser Agreement & Privacy Policy", .21f, .46f, .88f, .52f, 27, Ink, TextAnchor.MiddleLeft);
             error = Label(page.transform, "", .08f, .41f, .92f, .45f, 26, Ink, TextAnchor.MiddleCenter);
             TextButton(page.transform, "SIGN IN", .15f, .37f, .47f, .44f, () => Authenticate(false), 32);
             TextButton(page.transform, "REGISTER", .53f, .37f, .85f, .44f, () => Authenticate(true), 32);
