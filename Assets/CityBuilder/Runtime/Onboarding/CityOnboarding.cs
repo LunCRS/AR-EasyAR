@@ -174,8 +174,8 @@ namespace CityBuilder
             password.characterLimit = 128; password.contentType = InputField.ContentType.Password;
             Label(page.transform, "By signing up, you agree to the\nUser Agreement & Privacy Policy", .21f, .46f, .88f, .52f, 27, Ink, TextAnchor.MiddleLeft);
             error = Label(page.transform, "", .08f, .41f, .92f, .45f, 26, Ink, TextAnchor.MiddleCenter);
-            TextButton(page.transform, "SIGN IN", .12f, .39f, .88f, .46f, () => Authenticate(false), 32);
-            TextButton(page.transform, "REGISTER", .12f, .30f, .88f, .37f, () => Authenticate(true), 32);
+            TextButton(page.transform, "SIGN IN", .15f, .37f, .47f, .44f, () => Authenticate(false), 32);
+            TextButton(page.transform, "REGISTER", .53f, .37f, .85f, .44f, () => Authenticate(true), 32);
             var characters = ResourceImage(page.transform, "注册界面/Group 572", 0f, .04f, 1f, .34f);
             characters.raycastTarget = false;
         }
