@@ -151,7 +151,9 @@ namespace CityBuilder
             }
             canvas.enabled = !(bridge.Community && bridge.Community.Active);
             var pages = bridge.GetComponent<CityPagesUI>();
-            dock.SetActive(!IsOpen && !(pages && pages.IsOpen));
+            // The online services panel still supports programmatic account flows,
+            // but its legacy green floating launcher must never be displayed.
+            dock.SetActive(false);
             if (IsOpen) bridge.Game.UIOverlayOpen = true;
         }
 
