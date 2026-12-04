@@ -25,7 +25,10 @@ namespace CityBuilder
 
         private void ShowPublicBrowse(string message = null)
         {
-            publicScreen = "browse"; NewPanel();
+            publicScreen = "browse"; guideStep = 4;
+            NewPanel();
+            if (BuildGuideLayout()) return;
+            NewPanel();
             heading.text = Place.name + " / " + Place.code;
             var state = buildings.State;
             instructions.text = state == null ? "Load the shared space after aligning." :
@@ -193,7 +196,15 @@ namespace CityBuilder
             if (!CanWrite || (existing == null ? !CommunityBuildingRules.CanAdd(buildings.State.place, UserId) : !CommunityBuildingRules.CanEdit(buildings.State.place, existing, UserId))) return;
             CancelPublicDraft(); draft = data; editing = existing;
             draftPositionLocked = existing != null; draftValid = existing != null;
-            publicScreen = "draft"; NewPanel(); heading.text = existing == null ? "PLACE SHARED COPY" : "EDIT MY CONTRIBUTION";
+            publicScreen = "draft"; guideStep = 5; NewPanel();
+            if (BuildGuideLayout())
+            {
+                if (!TryCreateBuildingView(data, CommunityRoot, "Building draft", out draftView)) { CancelPublicDraft(); ShowPublicBrowse("This building model is not installed in this app."); return; }
+                nextPublicRefresh = Time.unscaledTime + 10;
+                UpdatePublicMode();
+                return;
+            }
+            heading.text = existing == null ? "PLACE SHARED COPY" : "EDIT MY CONTRIBUTION";
             instructions.text = "Aim at a free ground cell → LOCK POSITION → optional color/caption → PUBLISH. Positions snap to the public 10 cm grid.";
             if (!TryCreateBuildingView(data, CommunityRoot, "Building draft", out draftView))
             { CancelPublicDraft(); ShowPublicBrowse("This building model is not installed in this app."); return; }

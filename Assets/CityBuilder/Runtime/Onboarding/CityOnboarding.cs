@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 namespace CityBuilder
 {
@@ -15,6 +16,8 @@ namespace CityBuilder
     {
         public const string PlayerNameKey = "CityBuilder.Onboarding.PlayerName";
         public const string WorldNameKey = "CityBuilder.Onboarding.WorldName";
+        public static bool OpenCitiesOnNextLoad { get; set; }
+        public static bool ShowProfileBackOnNextLoad { get; set; }
         private const string AssetRoot = "CityOnboarding/";
         private const string CoverImageResourcePath = "开始界面/iPhone 17 - 252";
         private static readonly Color Ink = new Color(.09f, .10f, .18f);
@@ -29,6 +32,7 @@ namespace CityBuilder
         private Text error;
         private Text loadingStatus;
         private RectTransform[] loadingCharacters;
+        private VideoPlayer loadingVideo;
         private bool loading;
         private ARSession loadingSession;
         private float lastCameraFrame = -100f;
@@ -69,16 +73,33 @@ namespace CityBuilder
             RefreshSafeArea();
             CityCloudSaveService.Instance.Deactivate();
             CitySaveStorage.UseScope(null, null);
-            ShowCover();
+            bool openCities = OpenCitiesOnNextLoad;
+            OpenCitiesOnNextLoad = false;
+            if (openCities && Backend.HasSession) ShowCities();
+            else if (openCities) StartCoroutine(OpenCitiesAfterSceneLoad());
+            else ShowCover();
+        }
+
+        private IEnumerator OpenCitiesAfterSceneLoad()
+        {
+            yield return RestoreAccount();
+            if (Backend.HasSession) ShowCities();
+            else ShowCover();
         }
 
         private void Update()
         {
             if (Screen.safeArea != lastSafeArea || lastScreen.x != Screen.width || lastScreen.y != Screen.height) RefreshSafeArea();
-            if (loading && loadingCharacters != null)
-                for (int i = 0; i < loadingCharacters.Length; i++)
-                    if (loadingCharacters[i])
-                        loadingCharacters[i].anchoredPosition = new Vector2(0, Mathf.Sin(Time.unscaledTime * 3.5f - i * .9f) * 22f);
+            if (loading && loadingCharacters != null && loadingCharacters.Length == 3)
+            {
+                // The reference animation keeps the cyan and white characters
+                // still in a vertical column while only the pink centre one
+                // swings around its own centre.
+                if (loadingCharacters[0]) loadingCharacters[0].localRotation = Quaternion.identity;
+                if (loadingCharacters[2]) loadingCharacters[2].localRotation = Quaternion.identity;
+                if (loadingCharacters[1])
+                    loadingCharacters[1].localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.unscaledTime * 2.4f) * 28f);
+            }
         }
 
         private void SetBackground(string asset)
@@ -165,9 +186,12 @@ namespace CityBuilder
             Back(ShowCover);
             // Use the exported Figma components while retaining live inputs and
             // the existing sign-in/sign-up backend flow.
-            var title = ResourceImage(page.transform, "注册界面/Group 571", .15f, .72f, .85f, .82f);
+            // Use the supplied Figma title at its intended prominent scale.
+            // Its transparent artwork includes the underline and needs a taller
+            // placement box than a one-line heading.
+            var title = ResourceImage(page.transform, "注册界面/Group 571", .12f, .69f, 1.06f, .92f);
             title.preserveAspect = true;
-            if (!title.sprite) Label(page.transform, "READY FOR CREATING?", .10f, .76f, .90f, .84f, 45, Ink, TextAnchor.MiddleCenter);
+            if (!title.sprite) Label(page.transform, "READY FOR CREATING?", .10f, .68f, .90f, .84f, 45, Ink, TextAnchor.MiddleCenter);
             email = Field(page.transform, "Enter Email", "", .12f, .61f, .88f, .68f, false);
             email.characterLimit = 254; email.keyboardType = TouchScreenKeyboardType.EmailAddress;
             password = Field(page.transform, "Enter Password", "", .12f, .50f, .88f, .57f, false);
@@ -243,6 +267,9 @@ namespace CityBuilder
         private void ShowCities()
         {
             NewPage("My cities");
+            bool showProfileBack = ShowProfileBackOnNextLoad;
+            ShowProfileBackOnNextLoad = false;
+            if (showProfileBack) Back(ReturnToProfile);
             var title = ResourceImage(page.transform, "新建世界/My Cities", .15f, .84f, .85f, .88f);
             // The exported title has generous transparent padding. Stretching it
             // across the Figma heading width prevents the lettering looking narrow.
@@ -283,6 +310,12 @@ namespace CityBuilder
 
         }
 
+        private void ReturnToProfile()
+        {
+            CityModeUI.OpenProfileOnNextLoad = true;
+            SceneManager.LoadSceneAsync("EasyAR_CityBuilder");
+        }
+
         private void CitySlot(RectTransform parent, BackendCity city, int slot, int index)
         {
             var card = ResourceImage(parent, "新建世界/Group 596", 0, 0, 1, 1);
@@ -306,6 +339,21 @@ namespace CityBuilder
             captionBackground.raycastTarget = false;
             string worldName = string.IsNullOrWhiteSpace(city.name) ? "WORLD " + slot : city.name;
             Label(caption, worldName, .06f, .05f, .94f, .95f, 34, Color.white, TextAnchor.MiddleLeft);
+
+            // Keep delete above every other card child.  This is deliberately a
+            // solid, separate target rather than part of the preview artwork.
+            var delete = NewRect("Delete city", card.transform, new Vector2(.74f, .70f), new Vector2(.96f, .93f));
+            var deleteImage = delete.gameObject.AddComponent<Image>();
+            deleteImage.color = new Color(.99f, .22f, .37f, 1f);
+            var deleteButton = delete.gameObject.AddComponent<Button>();
+            deleteButton.targetGraphic = deleteImage;
+            deleteButton.onClick.AddListener(() =>
+            {
+                if (busy) return;
+                if (error) error.text = "Deleting...";
+                Run(Backend.DeleteCity(city), ShowCities);
+            });
+            Label(delete, "DELETE", .04f, .08f, .96f, .92f, 22, Color.white, TextAnchor.MiddleCenter);
         }
 
         private void Run(IEnumerator operation, Action success)
@@ -383,13 +431,13 @@ namespace CityBuilder
             NewPage("Journey to the real world");
             var transition = Resources.Load<Texture2D>("到真实世界的界面/iPhone 17 - 250");
             background.texture = transition ? transition : Resources.Load<Texture2D>(AssetRoot + "transition_background");
-            var swipeArea = NewRect("Swipe up", page.transform, Vector2.zero, Vector2.one);
+            // Keep the gesture target below the navigation bar so it cannot
+            // intercept taps intended for the back button.
+            var swipeArea = NewRect("Swipe up", page.transform, Vector2.zero, new Vector2(1f, .88f));
             var hitArea = swipeArea.gameObject.AddComponent<Image>();
             hitArea.color = new Color(0, 0, 0, 0); hitArea.raycastTarget = true;
             swipeArea.gameObject.AddComponent<CityTransitionSwipe>().OnSwipeUp = BeginLoading;
 
-            Label(page.transform, "YOUR WORLD AWAITS", .17f, .71f, .83f, .78f, 44, Ink, TextAnchor.MiddleCenter);
-            Label(page.transform, "Swipe up or tap to enter", .17f, .18f, .83f, .23f, 28, Ink, TextAnchor.MiddleCenter);
             ImageButton(page.transform, "up_arrow", .35f, .26f, .65f, .43f, BeginLoading);
             Back(ShowCities);
         }
@@ -404,16 +452,42 @@ namespace CityBuilder
             NewPage("Preparing your world");
             background.texture = loadingBackground ? loadingBackground : Resources.Load<Texture2D>(AssetRoot + "loading_background");
             background.color = background.texture ? Color.white : Ink;
-            // Match the supplied loading-motion composition: three larger
-            // characters sit together around the centre and retain their live
-            // bobbing animation from Update().
-            loadingCharacters = new[] {
-                Picture(page.transform, "loading_white", .18f, .37f, .40f, .62f).rectTransform,
-                Picture(page.transform, "loading_teal", .39f, .35f, .63f, .62f).rectTransform,
-                Picture(page.transform, "loading_pink", .60f, .37f, .84f, .65f).rectTransform
-            };
-            Label(page.transform, "PREPARING YOUR WORLD", .13f, .27f, .87f, .34f, 35, Ink, TextAnchor.MiddleCenter);
-            loadingStatus = Label(page.transform, "Starting...", .10f, .19f, .90f, .25f, 27, Ink, TextAnchor.MiddleCenter);
+            var loadingClip = Resources.Load<VideoClip>(AssetRoot + "loading_animation");
+            if (loadingClip)
+            {
+                // Phone recordings are stored as landscape frames plus a
+                // rotation tag, which Unity's VideoPlayer does not apply.
+                // Render that native landscape frame, then rotate its UI layer
+                // to cover the portrait 1080 x 2340 reference canvas.
+                var videoRect = NewRect("Loading animation", page.transform, new Vector2(.5f, .5f), new Vector2(.5f, .5f));
+                videoRect.sizeDelta = new Vector2(2340, 1080);
+                videoRect.localRotation = Quaternion.Euler(0, 0, 90);
+                var videoImage = videoRect.gameObject.AddComponent<RawImage>();
+                var videoTexture = new RenderTexture(2340, 1080, 0);
+                videoTexture.Create();
+                videoImage.texture = videoTexture;
+                videoImage.raycastTarget = false;
+                loadingVideo = videoRect.gameObject.AddComponent<VideoPlayer>();
+                loadingVideo.playOnAwake = false;
+                loadingVideo.source = VideoSource.VideoClip;
+                loadingVideo.clip = loadingClip;
+                loadingVideo.renderMode = VideoRenderMode.RenderTexture;
+                loadingVideo.targetTexture = videoTexture;
+                loadingVideo.isLooping = true;
+                loadingVideo.audioOutputMode = VideoAudioOutputMode.None;
+                loadingVideo.Play();
+                loadingCharacters = null;
+            }
+            else
+            {
+                // Fallback for builds where the optional video asset is absent.
+                loadingCharacters = new[] {
+                    Picture(page.transform, "loading_teal", .43f, .60f, .57f, .69f).rectTransform,
+                    Picture(page.transform, "loading_pink", .39f, .43f, .61f, .57f).rectTransform,
+                    Picture(page.transform, "loading_white", .43f, .27f, .57f, .36f).rectTransform
+                };
+            }
+            loadingStatus = Label(page.transform, "", .10f, .10f, .90f, .16f, 27, Ink, TextAnchor.MiddleCenter);
             StartCoroutine(RequestCameraAndLoad());
         }
 

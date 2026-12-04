@@ -13,7 +13,8 @@ namespace CityBuilder
         private CommunityPlaceCatalog catalog;
         private CommunityQrScanner scanner;
         private Canvas canvas;
-        private RectTransform safe, panel;
+        private RectTransform canvasRoot, safe, panel;
+        private RectTransform guideHeaderBleed;
         private Text heading, instructions, notice, tracking, crosshair;
         private InputField code;
         private Button captureOrigin, captureForward, confirm;
@@ -24,6 +25,7 @@ namespace CityBuilder
         private bool previousModeEnabled;
         private CityModeUI modeUi;
         private int revision;
+        private int guideStep;
         private float trackingLostAt = -1;
         private Rect lastSafe;
         private Vector2Int lastScreen;
@@ -83,9 +85,12 @@ namespace CityBuilder
             if (canvas) return;
             var root = new GameObject("Community alignment interface", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             root.transform.SetParent(transform, false);
+            canvasRoot = root.GetComponent<RectTransform>();
             canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 31000;
             var scale = root.GetComponent<CanvasScaler>(); scale.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scale.referenceResolution = new Vector2(1080, 1920); scale.matchWidthOrHeight = .5f;
+            // Match the supplied Community Places artboard so the visual and its
+            // transparent interaction targets stay aligned on phone screens.
+            scale.referenceResolution = new Vector2(2010, 4370); scale.matchWidthOrHeight = .5f;
             safe = Rect("Safe area", root.transform, Vector2.zero, Vector2.one);
             RefreshSafeArea();
         }
@@ -100,8 +105,13 @@ namespace CityBuilder
 
         private void NewPanel()
         {
+            if (guideHeaderBleed) { BuildingFeedbackGeometry.Dispose(guideHeaderBleed.gameObject); guideHeaderBleed = null; }
             if (panel) { panel.gameObject.SetActive(false); BuildingFeedbackGeometry.Dispose(panel.gameObject); }
-            panel = Rect("Community panel", safe, Vector2.zero, Vector2.one);
+            // The supplied Figma layout includes its own header and bottom
+            // treatment, so render it against the complete canvas.  Using the
+            // safe area here leaves visible camera/black bands above and below
+            // the composition on notched phones.
+            panel = Rect("Community panel", canvasRoot, Vector2.zero, Vector2.one);
             var top = Rect("Header background", panel, new Vector2(0, .78f), Vector2.one);
             top.gameObject.AddComponent<Image>().color = new Color(.035f, .08f, .12f, .90f);
             heading = Label("COMMUNITY PLACES", .04f, .88f, .96f, .97f, 38);
@@ -120,6 +130,7 @@ namespace CityBuilder
             scanner.SetScanning(false); Alignment.Invalidate(); Place = null;
             if (CommunityRoot) CommunityRoot.gameObject.SetActive(false);
             NewPanel();
+            if (BuildFigmaPicker()) return;
             instructions.text = "Scan the printed marker, choose the demo place, or enter its place code.";
             crosshair.text = "";
             Button("SCAN QR", .06f, .65f, .94f, .73f, () => {
@@ -141,7 +152,106 @@ namespace CityBuilder
                 float y = .22f - shown++ * .085f;
                 Button(entry.code + "  ·  " + entry.name, .06f, y, .94f, y + .07f, () => Select(entry.code));
             }
-            Button("RETURN TO MY CITY", .15f, .015f, .85f, .075f, Close);
+        }
+
+        // The artwork contains the visual treatment for each picker control.
+        // These invisible controls retain the existing scanner/place-selection
+        // behavior without drawing the legacy dark interface over the design.
+        private bool BuildFigmaPicker()
+        {
+            var backgroundTexture = Resources.Load<Texture2D>("背景界面/iPhone 17 - 253");
+            var headerTexture = Resources.Load<Texture2D>("进入共建社区的第二部/iPhone 17 - 251");
+            var placeCardTexture = Resources.Load<Texture2D>("进入共建社区的第二部/Group 619");
+            var scanTexture = Resources.Load<Texture2D>("进入共建社区的第二部/Group 616");
+            var codeTexture = Resources.Load<Texture2D>("进入共建社区的第二部/Group 617");
+            var joinTexture = Resources.Load<Texture2D>("进入共建社区的第二部/Group 618");
+            var communityTexture = Resources.Load<Texture2D>("进入共建社区的第二部/My Co-Built Community");
+            var demoCardTexture = Resources.Load<Texture2D>("进入共建社区的第二部/Rectangle 2155");
+            var demoTexture = Resources.Load<Texture2D>("进入共建社区的第二部/Demo 01");
+            if (!backgroundTexture || !headerTexture || !placeCardTexture || !scanTexture || !codeTexture || !joinTexture || !communityTexture || !demoCardTexture || !demoTexture) return false;
+
+            // Recompose the page from the freshly imported Figma PNG layers.
+            // The anchor values are the original 2010 x 4370 artboard bounds.
+            foreach (Transform child in panel) child.gameObject.SetActive(false);
+            FigmaImage("Co-build blush background", backgroundTexture, 0f, 0f, 1f, 1f);
+            FigmaArtworkSlice("Co-build header", headerTexture,
+                new Vector2(0f, .8725f), Vector2.one,
+                new UnityEngine.Rect(0f, .8725f, 1f, .1275f));
+            FigmaImage("Build places card", placeCardTexture, .11045f, .31648f, .88955f, .83089f);
+            FigmaImage("Scan place code artwork", scanTexture, .16468f, .42769f, .83731f, .48650f);
+            FigmaImage("Place code artwork", codeTexture, .16219f, .34874f, .62189f, .40755f);
+            FigmaImage("Join artwork", joinTexture, .65970f, .34874f, .83731f, .40755f);
+            FigmaImage("Community heading artwork", communityTexture, .12935f, .26041f, .72388f, .27689f);
+            FigmaImage("Demo card", demoCardTexture, .11045f, .07895f, .88955f, .23570f);
+            FigmaImage("Demo 01 artwork", demoTexture, .19254f, .09817f, .38109f, .11442f);
+
+            FigmaHitButton("Scan place code", .165f, .428f, .835f, .486f, () => {
+                scanner.SetScanning(true);
+                crosshair.text = "+";
+                instructions.text = "Point the camera at the QR code. Scanning selects a place; alignment comes next.";
+            });
+
+            var inputRoot = Rect("Place code", panel, new Vector2(.162f, .349f), new Vector2(.622f, .408f));
+            var inputGraphic = inputRoot.gameObject.AddComponent<Image>();
+            inputGraphic.color = Color.clear;
+            code = inputRoot.gameObject.AddComponent<InputField>();
+            code.targetGraphic = inputGraphic;
+            code.characterLimit = 256;
+            var text = LabelAt(inputRoot, "", 54, new Color(.20f, .15f, .29f));
+            text.alignment = TextAnchor.MiddleLeft;
+            text.rectTransform.offsetMin = new Vector2(70f, 0f);
+            code.textComponent = text;
+
+            FigmaHitButton("Join place", .66f, .349f, .837f, .408f, () => Select(code.text));
+            var demo = catalog != null && catalog.places != null
+                ? Array.Find(catalog.places, place => place != null && place.code == "DEMO-01")
+                : null;
+            if (demo != null)
+                FigmaHitButton("DEMO 01", .11f, .079f, .89f, .236f, () => Select(demo.code));
+
+            // Keep Back last in the sibling order: it is now the guaranteed
+            // top-most hit target, independent of the full-page artwork and
+            // picker controls created above.
+            FigmaHitButton("Back", .05f, .84f, .22f, .97f, ReturnToCommunityHome);
+            return true;
+        }
+
+        private RawImage FigmaImage(string name, Texture2D texture, float left, float bottom, float right, float top)
+        {
+            var imageRoot = Rect(name, panel, new Vector2(left, bottom), new Vector2(right, top));
+            var image = imageRoot.gameObject.AddComponent<RawImage>();
+            image.texture = texture;
+            image.color = Color.white;
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private void ReturnToCommunityHome()
+        {
+            Close();
+            var pages = FindObjectOfType<CityPagesUI>();
+            if (pages) pages.Open("community");
+        }
+
+        private void FigmaArtworkSlice(string name, Texture2D texture, Vector2 anchorMin, Vector2 anchorMax, UnityEngine.Rect uvRect)
+        {
+            var slice = Rect(name, panel, anchorMin, anchorMax);
+            var image = slice.gameObject.AddComponent<RawImage>();
+            image.texture = texture;
+            image.uvRect = uvRect;
+            image.color = Color.white;
+            image.raycastTarget = false;
+        }
+
+        private Button FigmaHitButton(string name, float left, float bottom, float right, float top, UnityEngine.Events.UnityAction action)
+        {
+            var hit = Rect(name, panel, new Vector2(left, bottom), new Vector2(right, top));
+            var graphic = hit.gameObject.AddComponent<Image>();
+            graphic.color = Color.clear;
+            var button = hit.gameObject.AddComponent<Button>();
+            button.targetGraphic = graphic;
+            button.onClick.AddListener(action);
+            return button;
         }
 
         private void Select(string payload)
@@ -200,6 +310,8 @@ namespace CityBuilder
         {
             publicMode = false;
             NewPanel();
+            guideStep = Alignment.HasDirection ? 3 : Alignment.HasOrigin ? 2 : 1;
+            if (BuildGuideLayout()) return;
             heading.text = Place.name + " / " + Place.code;
             instructions.text = Place.originInstructions;
             captureOrigin = Button("1. SET ORIGIN", .04f, .245f, .49f, .32f, SetOrigin);
@@ -218,13 +330,107 @@ namespace CityBuilder
             notice.text = "Grid: " + (Place.gridSpacing * 100).ToString("0.#") + " cm. Cyan: +Z forward. Red: +X right. Size is fixed in metres.";
         }
 
+        // The supplied PNGs are intentionally used as the visible controls so
+        // the in-game pages exactly follow the exported phone layouts.  Buttons
+        // beneath them remain normal Unity controls and keep the AR behaviour.
+        private bool BuildGuideLayout()
+        {
+            string folder = guideStep == 1 ? "步骤一" : guideStep == 2 ? "步骤二" : guideStep == 3 ? "步骤三" : guideStep == 4 ? "步骤四" : "步骤五";
+            string card = guideStep == 1 ? "Group 627" : guideStep == 2 ? "Group 626" : guideStep == 3 ? "Group 625" : guideStep == 4 ? "Group 628" : "Group 629";
+            var header = Resources.Load<Texture2D>("进入社区共建的Demo了/Group 610");
+            var cardTexture = Resources.Load<Texture2D>("进入社区共建的Demo了/" + folder + "/" + card);
+            var primary = Resources.Load<Texture2D>("进入社区共建的Demo了/" + folder + "/Group 620");
+            var reset = Resources.Load<Texture2D>("进入社区共建的Demo了/" + folder + "/Group 621");
+            if (!header || !cardTexture || !primary || !reset) return false;
+
+            foreach (Transform child in panel) child.gameObject.SetActive(false);
+            // Screen.safeArea starts below an iPhone notch.  Extend the white
+            // header into that inset so no black strip remains above DEMO 01.
+            guideHeaderBleed = Rect("Guide header safe-area fill", canvas.transform,
+                new Vector2(0, safe.anchorMax.y), Vector2.one);
+            guideHeaderBleed.gameObject.AddComponent<Image>().color = Color.white;
+            guideHeaderBleed.SetAsFirstSibling();
+            FigmaImage("Demo header", header, 0f, .8725f, 1f, 1f);
+            // Keep the exported artwork at its native aspect ratio.  The old
+            // anchor heights stretched the marker card and both buttons.
+            FigmaImage("Guide card", cardTexture, .045f, .700f, .955f, .845f);
+            FigmaImage("Primary artwork", primary, .195f, .237f, .805f, .297f);
+            FigmaImage("Reset artwork", reset, .291f, .167f, .709f, .222f);
+
+            if (guideStep == 1)
+            {
+                captureOrigin = FigmaHitButton("Set origin", .195f, .237f, .805f, .297f, SetOrigin);
+                FigmaHitButton("Reset alignment", .291f, .167f, .709f, .222f, ResetGuide);
+            }
+            else if (guideStep == 2)
+            {
+                captureForward = FigmaHitButton("Align direction", .195f, .237f, .805f, .297f, SetForward);
+                FigmaHitButton("Reset alignment", .291f, .167f, .709f, .222f, ResetGuide);
+            }
+            else if (guideStep == 3)
+            {
+                confirm = FigmaHitButton("Confirm alignment", .195f, .237f, .805f, .297f, Confirm);
+                FigmaHitButton("Reset alignment", .291f, .167f, .709f, .222f, ResetGuide);
+            }
+            else if (guideStep == 4)
+            {
+                FigmaHitButton("Add building", .195f, .237f, .805f, .297f, OpenCommunityBackpack);
+                FigmaHitButton("Realign", .291f, .167f, .709f, .222f, Realign);
+            }
+            else
+            {
+                lockButton = FigmaHitButton("Lock position", .195f, .237f, .805f, .297f, ToggleDraftLock);
+                publishButton = FigmaHitButton("Publish building", .291f, .167f, .709f, .222f, PublishDraft);
+            }
+            // The header artwork contains the arrow but no interaction.  Add
+            // its hit target after every other control so it is always on top.
+            FigmaHitButton("Back", .05f, .84f, .22f, .97f, ReturnToCommunityHome);
+            return true;
+        }
+
+        private void ResetGuide()
+        {
+            Alignment.Invalidate();
+            if (CommunityRoot) CommunityRoot.gameObject.SetActive(false);
+            ShowAlignment();
+        }
+
+        private void ToggleDraftLock()
+        {
+            if (!Ready) return;
+            if (draftPositionLocked) draftPositionLocked = false;
+            else if (DraftPositionFree()) draftPositionLocked = true;
+            UpdatePublicMode();
+        }
+
+        private void OpenCommunityBackpack()
+        {
+            var pages = FindObjectOfType<CityPagesUI>();
+            if (!pages) { ShowBuildingSources(); return; }
+            pages.OpenInventoryForCommunity(ChooseCommunityBuilding, () => ShowPublicBrowse());
+        }
+
+        private void ChooseCommunityBuilding(BuildingRecord item)
+        {
+            if (item == null || !CanWrite) { ShowPublicBrowse(); return; }
+            string key = item.StableDefinition;
+            if (string.IsNullOrEmpty(key) && bridge.Game.Settings.BuildingCatalog && item.Definition < bridge.Game.Settings.BuildingCatalog.Entries.Length)
+                key = bridge.Game.Settings.BuildingCatalog.Entries[item.Definition].StableId;
+            BeginDraft(new CommunityBuildingData {
+                coordinate_version = Place.coordinateVersion, prefab_key = key, color = item.Color,
+                scale = buildings.State.place.building_scale, has_generation_seed = item.HasGenerationSeed,
+                generation_seed = item.GenerationSeed, generator_version = item.GeneratorVersion
+            }, null);
+        }
+
         private void SetOrigin()
         {
             if (!bridge.Placement.TryCommunityGround(CentreViewport(), out var origin))
             { notice.text = "No horizontal plane at the centre. Slowly scan the marker's table or floor, then try again."; return; }
             Alignment.SetOrigin(origin); revision = bridge.Placement.SpaceRevision;
-            ApplyPose(); instructions.text = Place.directionInstructions;
-            notice.text = "Origin set. Now aim at the FORWARD target on the sheet.";
+            ApplyPose();
+            // A successful action advances to the next supplied guide layout.
+            ShowAlignment();
         }
 
         private Vector2 CentreViewport()
@@ -248,9 +454,10 @@ namespace CityBuilder
             Vector3 forwardPoint = space.InverseTransformPoint(ray.GetPoint(distance));
             if (!Alignment.SetDirection(forwardPoint))
             { notice.text = "Aim at a point at least 10 cm from the origin on the same surface."; return; }
-            ApplyPose(); instructions.text = "Check the grid against the sheet. Adjust the whole frame if needed, then confirm.";
-            notice.text = "Target distance: " + (Vector3.Distance(Alignment.Origin, forwardPoint) * 100).ToString("0.#") +
-                " cm (printed: " + (Place.directionDistance * 100).ToString("0.#") + " cm). Check the grid, then confirm.";
+            ApplyPose();
+            // The confirmation artwork replaces the direction artwork only
+            // after a valid forward point has actually been captured.
+            ShowAlignment();
         }
 
         private void Adjust(Vector3 movement, float yaw)
@@ -295,9 +502,9 @@ namespace CityBuilder
                 UpdatePublicMode();
                 return;
             }
-            captureOrigin.interactable = tracked;
-            captureForward.interactable = tracked && Alignment.HasOrigin;
-            confirm.interactable = tracked && Alignment.HasDirection && !Alignment.Confirmed;
+            if (captureOrigin) captureOrigin.interactable = tracked;
+            if (captureForward) captureForward.interactable = tracked && Alignment.HasOrigin;
+            if (confirm) confirm.interactable = tracked && Alignment.HasDirection && !Alignment.Confirmed;
             tracking.text = tracked ? (Alignment.Confirmed ? "Community frame confirmed" : "Tracking ready — aim with the centre +") : "Tracking unavailable — scan the surface slowly";
         }
 

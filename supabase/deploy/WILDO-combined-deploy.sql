@@ -23,6 +23,11 @@ grant update (display_name) on table public.profiles to authenticated;
 grant select on table public.cities to authenticated;
 grant insert (owner_id, name, slug, description) on table public.cities to authenticated;
 grant update (name, description, cover_url, collaboration_mode) on table public.cities to authenticated;
+grant delete on table public.cities to authenticated;
+
+drop policy if exists cities_owner_delete on public.cities;
+create policy cities_owner_delete on public.cities for delete to authenticated
+using (owner_id = auth.uid());
 
 -- PART 2: private city snapshots
 -- Backend owner applies this migration after the WILDO profiles/cities schema.

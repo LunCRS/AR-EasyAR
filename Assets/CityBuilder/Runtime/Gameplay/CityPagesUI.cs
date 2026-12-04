@@ -3,6 +3,7 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System;
 
 namespace CityBuilder
 {
@@ -17,6 +18,11 @@ namespace CityBuilder
         private InputField player, world;
         private Text accountStatus;
         private bool accountBusy;
+        // Set only while Community Place is asking the existing backpack page to
+        // pick a building.  Keeping this here lets that page remain the single
+        // source of truth for inventory previews and discard behaviour.
+        private Action<BuildingRecord> inventorySelection;
+        private Action inventorySelectionCancelled;
         public bool AccountBusy => accountBusy;
         public bool IsOpen => page;
         // Shared with CityPagesInventory.cs (this class is split across partial files).
@@ -114,6 +120,22 @@ namespace CityBuilder
             else BuildProgress();
         }
 
+        public void OpenInventoryForCommunity(Action<BuildingRecord> selected, Action cancelled)
+        {
+            inventorySelection = selected;
+            inventorySelectionCancelled = cancelled;
+            Open("inventory");
+        }
+
+        private void SelectInventoryForCommunity(BuildingRecord record)
+        {
+            var selected = inventorySelection;
+            inventorySelection = null;
+            inventorySelectionCancelled = null;
+            Close();
+            selected?.Invoke(record);
+        }
+
         private void Close()
         {
             if (accountBusy) return;
@@ -123,6 +145,10 @@ namespace CityBuilder
             ReleaseInventoryPreviews();
             inventoryRevision = null;
             if (bridge && bridge.Game) bridge.Game.UIOverlayOpen = false;
+            var cancelled = inventorySelectionCancelled;
+            inventorySelection = null;
+            inventorySelectionCancelled = null;
+            cancelled?.Invoke();
         }
 
         // Used by the persistent Home control in the gameplay navigation bar.
@@ -298,6 +324,11 @@ namespace CityBuilder
                 yield return CityBackendClient.Instance.SignOut();
                 CityBackendClient.Instance.UserOperationActive = false;
             }
+            else
+            {
+                CityOnboarding.OpenCitiesOnNextLoad = true;
+                CityOnboarding.ShowProfileBackOnNextLoad = true;
+            }
             // Keep the old save scope until the outgoing scene has completed its final saves.
             yield return SceneManager.LoadSceneAsync("City_Onboarding");
         }
@@ -313,23 +344,38 @@ namespace CityBuilder
                 var heroTexture = Resources.Load<Texture2D>("进入共建页面的第一步/Build places together · Hero");
                 if (heroTexture)
                 {
-                    var hero = Rect("Build places together hero", page, new Vector2(.5f, 1), new Vector2(.5f, 1),
-                        new Vector2(0, -330), new Vector2(980, 1148));
-                    var heroArtwork = hero.gameObject.AddComponent<RawImage>();
+                    // This region is the exact 1562:1830 aspect ratio of the
+                    // supplied hero.  Anchors keep it between the fixed header
+                    // and the already-designed Others' Creations content on
+                    // every supported phone aspect ratio.
+                    var hero = Rect("Build places together hero", page,
+                        new Vector2(.12f, .42f), new Vector2(.88f, .85f), Vector2.zero, Vector2.zero);
+                    // BuildFigmaNavigation has already created the permanent
+                    // header.  Keep this artwork beneath it so the existing
+                    // back control and the three navigation icons remain intact.
+                    hero.SetAsFirstSibling();
+                    var heroMaskGraphic = RoundedImage(hero, Color.white);
+                    heroMaskGraphic.raycastTarget = false;
+                    var heroMask = hero.gameObject.AddComponent<Mask>();
+                    heroMask.showMaskGraphic = false;
+                    var heroArtworkRect = Rect("Build places together artwork", hero,
+                        Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+                    var heroArtwork = heroArtworkRect.gameObject.AddComponent<RawImage>();
                     heroArtwork.texture = heroTexture;
                     heroArtwork.color = Color.white;
                     heroArtwork.raycastTarget = false;
 
                     // This is aligned to the button baked into the SVG (x=251,
-                    // y=1428, w=1059, h=245 in a 1562 x 1830 canvas).
-                    var enterHitArea = Rect("Enter community place", page, new Vector2(.5f, 1), new Vector2(.5f, 1),
-                        new Vector2(0, -1303), new Vector2(664, 154));
+                    // y=1428, w=1059, h=245 in a 1562 x 1830 canvas). Keeping
+                    // it relative to Hero means it stays clickable after scaling.
+                    var enterHitArea = Rect("Enter community place", hero,
+                        new Vector2(.161f, .085f), new Vector2(.839f, .220f), Vector2.zero, Vector2.zero);
                     var enterGraphic = enterHitArea.gameObject.AddComponent<Image>();
                     enterGraphic.color = Color.clear;
-                    var enter = enterHitArea.gameObject.AddComponent<Button>();
-                    enter.targetGraphic = enterGraphic;
-                    enter.onClick.AddListener(OpenCommunityPlace);
-                    enter.interactable = CityBackendClient.Instance.HasSession && CityBackendClient.Instance.SelectedCity != null && bridge.Game.Model != null;
+                    var heroEnterButton = enterHitArea.gameObject.AddComponent<Button>();
+                    heroEnterButton.targetGraphic = enterGraphic;
+                    heroEnterButton.onClick.AddListener(OpenCommunityPlace);
+                    heroEnterButton.interactable = CityBackendClient.Instance.HasSession && CityBackendClient.Instance.SelectedCity != null && bridge.Game.Model != null;
 
                     FigmaProfileMenuArrow("Others' Creations", new Vector2(395, -1455), () => Open("others-creations"));
                     return;
@@ -399,14 +445,10 @@ namespace CityBuilder
 
                 // The reference layout uses cards, rather than a vertical list of
                 // labels.  Keep each card driven by the live game values.
-                FigmaProgressCard("Structure type", new Vector2(0, -1510),
-                    "STRUCTURE TYPE : " + ownedDefinitions.Count + "/" + totalTypes, completion, Teal);
-                float residentProgress = figmaResidents <= 0 ? 0 : Mathf.Clamp01(figmaResidents / 8f);
-                FigmaProgressCard("Residents", new Vector2(0, -1740),
-                    "RESIDENTS : " + figmaResidents, residentProgress, Teal);
-                float placedProgress = figmaPlaced <= 0 ? 0 : Mathf.Clamp01(figmaPlaced / 8f);
-                FigmaProgressCard("Buildings placed", new Vector2(0, -1970),
-                    "BUILDINGS PLACED : " + figmaPlaced, placedProgress, Pink);
+                FigmaProgressCard("收集进度界面/Group 454", new Vector2(0, -1510),
+                    ownedDefinitions.Count + "/" + totalTypes);
+                FigmaProgressCard("收集进度界面/Group 455", new Vector2(0, -1740), figmaResidents.ToString());
+                FigmaProgressCard("收集进度界面/Group 456", new Vector2(0, -1970), figmaPlaced.ToString());
                 return;
             }
             Art("progress_title", new Vector2(.5f, 1), new Vector2(0, -190), new Vector2(720, 49));
@@ -587,21 +629,16 @@ namespace CityBuilder
             Label(Mathf.RoundToInt(progress * 100) + "%", new Vector2(.5f, .5f), Vector2.zero, new Vector2(390, 170), 128, Teal, ring);
         }
 
-        private void FigmaProgressCard(string name, Vector2 position, string caption, float progress, Color accent)
+        private void FigmaProgressCard(string artworkResource, Vector2 position, string value)
         {
-            var card = Rect(name, page, new Vector2(.5f, 1), new Vector2(.5f, 1), position, new Vector2(820, 150));
-            var baseImage = card.gameObject.AddComponent<RawImage>();
-            baseImage.texture = RoundedRectTexture(Color.white);
-            baseImage.raycastTarget = false;
-            var fill = Rect("Fill", card, Vector2.zero, new Vector2(Mathf.Clamp01(progress), 1), Vector2.zero, Vector2.zero);
-            fill.offsetMin = new Vector2(8, 8); fill.offsetMax = new Vector2(-8, -8);
-            var fillImage = fill.gameObject.AddComponent<RawImage>();
-            fillImage.texture = RoundedRectTexture(accent);
-            fillImage.raycastTarget = false;
-            var text = Label(caption, new Vector2(.5f, .5f), new Vector2(-18, 0), new Vector2(660, 92), 34, Ink, card);
-            text.alignment = TextAnchor.MiddleLeft; text.fontStyle = FontStyle.Bold;
-            var arrow = Label(">", new Vector2(1, .5f), new Vector2(-62, 0), new Vector2(70, 90), 76, Ink, card);
-            arrow.fontStyle = FontStyle.Bold;
+            var card = Rect("Progress metric", page, new Vector2(.5f, 1), new Vector2(.5f, 1), position, new Vector2(820, 178));
+            var artwork = card.gameObject.AddComponent<RawImage>();
+            artwork.texture = Resources.Load<Texture2D>(artworkResource);
+            artwork.color = Color.white;
+            artwork.raycastTarget = false;
+            var valueLabel = Label(value, new Vector2(.5f, .5f), new Vector2(208, 0), new Vector2(230, 96), 38, Ink, card);
+            valueLabel.alignment = TextAnchor.MiddleLeft;
+            valueLabel.fontStyle = FontStyle.Bold;
         }
 
         private static Texture2D RoundedRectTexture(Color color)

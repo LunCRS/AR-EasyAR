@@ -8,6 +8,7 @@ namespace CityBuilder
     // Screen-space controls for the existing collection and city-building flows.
     public sealed class CityModeUI : MonoBehaviour
     {
+        public static bool OpenProfileOnNextLoad { get; set; }
         private EasyARCityBridge bridge;
         private RectTransform safe, canvasRoot;
         private RawImage card;
@@ -44,12 +45,21 @@ namespace CityBuilder
         private void Start()
         {
             if (!bridge || !bridge.Game || !bridge.QuickCollection) return;
+            bool openProfile = OpenProfileOnNextLoad;
+            OpenProfileOnNextLoad = false;
             CreateUI();
             StylePlacementButton();
             // Initialise controls without consuming a tutorial behind mode selection.
             RefreshMode(false, false);
             tutorial.SetActive(false);
-            ShowModeSelection();
+            if (openProfile)
+            {
+                modeSelection.SetActive(false);
+                if (modeSelectionBackground) modeSelectionBackground.SetActive(false);
+                if (topNavigation) topNavigation.SetActive(true);
+                pages.Open("profile");
+            }
+            else ShowModeSelection();
         }
 
         private void CreateUI()

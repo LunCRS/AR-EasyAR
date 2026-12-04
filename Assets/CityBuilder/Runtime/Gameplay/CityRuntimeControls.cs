@@ -39,9 +39,6 @@ namespace CityBuilder
             safeArea.SetParent(root.transform, false);
             UpdateSafeArea();
 
-            resetButton = MakeButton(safeArea, "Reset save", "重置存档", new Vector2(1, 0),
-                new Vector2(1, 0), new Vector2(-32, 34), new Vector2(210, 82), new Color(.12f, .22f, .30f, .94f));
-            resetButton.onClick.AddListener(OpenResetMenu);
             scaleResetButton = MakeButton(safeArea, "Reset city scale", "恢复默认缩放", new Vector2(1, 1),
                 new Vector2(1, 1), new Vector2(-32, -126), new Vector2(230, 82), new Color(.17f, .34f, .36f, .96f));
             scaleResetButton.onClick.AddListener(() =>
@@ -63,7 +60,6 @@ namespace CityBuilder
             revealText.rectTransform.offsetMin = new Vector2(20, 12); revealText.rectTransform.offsetMax = new Vector2(-20, -12);
             revealText.resizeTextForBestFit = true; revealText.resizeTextMinSize = 22; revealText.resizeTextMaxSize = 34;
 
-            BuildResetModal(root.transform);
             Refresh();
         }
 
@@ -201,7 +197,8 @@ namespace CityBuilder
         {
             if (canvas && bridge && bridge.Game) canvas.gameObject.SetActive(!bridge.Game.QuickCollectionActive && !(bridge.Community && bridge.Community.Active));
             if (!canvas || !bridge || !bridge.Game || !bridge.Placement) return;
-            resetButton.gameObject.SetActive(!bridge.Placement.IsPlaced);
+            // Save resetting is intentionally not exposed in the player UI.
+            if (resetButton) resetButton.gameObject.SetActive(false);
             scaleResetButton.gameObject.SetActive(bridge.Game.CanInteractWithCity && bridge.Game.HasCustomAreaScale);
             bool showScaleJoystick = bridge.Game.CanInteractWithCity && !bridge.Game.QuickCollectionActive && !resetOpen;
             scaleJoystick.SetActive(showScaleJoystick);

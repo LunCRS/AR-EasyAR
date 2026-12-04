@@ -234,6 +234,30 @@ namespace CityBuilder
             PlayerPrefs.Save();
         }
 
+        public IEnumerator DeleteCity(BackendCity city)
+        {
+            Error = null;
+            if (city == null || !HasSession || city.owner_id != Session.user.id)
+            { Error = "Select one of your cities first."; yield break; }
+            yield return AuthRequest("DELETE", "/rest/v1/cities?id=eq." + Uri.EscapeDataString(city.id) +
+                "&owner_id=eq." + Uri.EscapeDataString(Session.user.id));
+            if (Error != null) yield break;
+            var deleted = JsonUtility.FromJson<CitiesBody>("{\"items\":" + response + "}").items;
+            if (deleted == null || deleted.Length != 1)
+            {
+                Error = "The server did not delete this city. Apply the cities owner-delete policy, then try again.";
+                yield break;
+            }
+            if (SelectedCity != null && SelectedCity.id == city.id)
+            {
+                SelectedCity = null;
+                CitySaveStorage.UseScope(null, null);
+                PlayerPrefs.DeleteKey(CityOnboarding.WorldNameKey);
+                PlayerPrefs.Save();
+            }
+            yield return LoadAccount();
+        }
+
         public void SelectCity(BackendCity city)
         {
             if (!HasSession || city == null || city.owner_id != Session.user.id) throw new InvalidOperationException("Select an owned city.");

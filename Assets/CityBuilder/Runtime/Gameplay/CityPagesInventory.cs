@@ -91,6 +91,15 @@ namespace CityBuilder
             var labelRect = CityInterfaceArt.Rect("Building name", card.transform, new Vector2(.5f, 0), new Vector2(-20, 36), new Vector2(310, 66));
             CityInterfaceArt.Text("Name", labelRect, bridge.Game.HintFont, 26, Color.white).text = name;
             int id = record.Id;
+            if (inventorySelection != null)
+            {
+                var select = CityInterfaceArt.Rect("Choose building", card.transform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(410, 290));
+                var selectGraphic = select.gameObject.AddComponent<Image>();
+                selectGraphic.color = Color.clear;
+                var selectButton = select.gameObject.AddComponent<Button>();
+                selectButton.targetGraphic = selectGraphic;
+                selectButton.onClick.AddListener(() => SelectInventoryForCommunity(record));
+            }
             var delete = CityInterfaceArt.Button("discard", card.transform, new Vector2(1, .5f), new Vector2(-42, -15), new Vector2(52, 64), () => ConfirmDiscard(id));
             delete.interactable = record.Location == BuildingLocation.Inventory || record.Location == BuildingLocation.Overflow;
         }
