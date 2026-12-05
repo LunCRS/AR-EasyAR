@@ -212,7 +212,9 @@ namespace CityBuilder
         {
             if (kind == "community") return "社区界面/iPhone 17 - 250";
             if (kind == "progress") return "收集进度界面/iPhone 17 - 250";
-            if (kind == "profile") return "个人主页界面/iPhone 17 - 250";
+            // Use the updated profile composition: unlike the previous export,
+            // it does not include the green pencil/edit affordance in the art.
+            if (kind == "profile") return "个人主页界面/iPhone 17 - 261";
             if (kind == "settings") return "设置页面/iPhone 17 - 246";
             if (kind == "npc-log") return "NPC Log 界面/iPhone 17 - 251";
             if (kind == "inventory") return "背包界面/Group 611";
@@ -236,7 +238,10 @@ namespace CityBuilder
         {
             player = FigmaNameField();
             accountStatus = Label("Edit your name, then tap SAVE", new Vector2(.5f, 1), new Vector2(0, -1285), new Vector2(900, 60), 26, Ink);
-            RoundedButton("Save name", "SAVE", new Vector2(330, -990), new Vector2(180, 88), Teal,
+            // SAVE and the menu arrows are already painted into the Figma
+            // composition.  These are click targets only, so they do not create
+            // a second, misaligned button on top of that artwork.
+            FigmaProfileHitArea("Save name", new Vector2(330, -990), new Vector2(180, 88),
                 () => { if (!accountBusy) StartCoroutine(SaveOnlineProfile(false)); });
             FigmaProfileMenuArrow("Citizen Log", new Vector2(365, -1420), () => Open("npc-log"));
             FigmaProfileMenuArrow("My Cities", new Vector2(365, -1625), () => StartCoroutine(ReturnToCities(false)));
@@ -570,11 +575,16 @@ namespace CityBuilder
         {
             var row = Rect(rowName + " navigation", page, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, position.y), new Vector2(900, 130));
             var hitArea = row.gameObject.AddComponent<Image>(); hitArea.color = Color.clear;
-            var rect = Rect("Arrow", row, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(position.x, 0), new Vector2(76, 76));
-            var image = rect.gameObject.AddComponent<RawImage>(); image.raycastTarget = false;
-            image.texture = Resources.Load<Texture2D>("个人主页界面/Group 454");
             var button = row.gameObject.AddComponent<Button>(); button.targetGraphic = hitArea;
             button.onClick.AddListener(() => { if (!accountBusy) action(); });
+        }
+
+        private void FigmaProfileHitArea(string name, Vector2 position, Vector2 size, UnityEngine.Events.UnityAction action)
+        {
+            var rect = Rect(name, page, new Vector2(.5f, 1), new Vector2(.5f, 1), position, size);
+            var hitArea = rect.gameObject.AddComponent<Image>(); hitArea.color = Color.clear;
+            var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = hitArea;
+            button.onClick.AddListener(action);
         }
 
         private Button RoundedButton(string name, string caption, Vector2 position, Vector2 size, Color color, UnityEngine.Events.UnityAction action)

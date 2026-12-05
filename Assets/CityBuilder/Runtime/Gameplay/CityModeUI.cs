@@ -22,7 +22,7 @@ namespace CityBuilder
         private long lastHand = -1;
         private float shownAt, holdingAt = -1;
         private Sprite placeSprite;
-        private Sprite originalPlaceSprite;
+        private Sprite replaceSprite;
         private static Color Ink => CityTheme.Ink;
         private static Color Pink => CityTheme.Accent;
         private static readonly string[] CollectionCards = { "collection_card1", "collection_card2", "collection_card3" };
@@ -194,13 +194,18 @@ namespace CityBuilder
             if (!bridge.Placement || !bridge.Placement.PlaceButton) return;
             var button = bridge.Placement.PlaceButton;
             var image = button.GetComponent<Image>();
-            var texture = Resources.Load<Texture2D>("CityModes/build_place");
-            if (image && texture)
+            var placeTexture = Resources.Load<Texture2D>("CityModes/build_place");
+            // The replacement artwork is intentionally loaded as a Texture2D: it
+            // stays usable even when the supplied PNG is imported as a default
+            // texture rather than a Unity Sprite.
+            var replaceTexture = Resources.Load<Texture2D>("build模式/Group 480");
+            if (image && placeTexture)
             {
-                originalPlaceSprite = image.sprite;
-                placeSprite = Sprite.Create(texture, new Rect(0, 0, texture.width, texture.height), new Vector2(.5f, .5f));
+                placeSprite = Sprite.Create(placeTexture, new Rect(0, 0, placeTexture.width, placeTexture.height), new Vector2(.5f, .5f));
                 image.sprite = placeSprite; image.type = UnityEngine.UI.Image.Type.Simple; image.preserveAspect = true; image.color = Color.white;
             }
+            if (replaceTexture)
+                replaceSprite = Sprite.Create(replaceTexture, new Rect(0, 0, replaceTexture.width, replaceTexture.height), new Vector2(.5f, .5f));
             if (bridge.Placement.ButtonLabel) bridge.Placement.ButtonLabel.gameObject.SetActive(false);
         }
 
@@ -224,9 +229,10 @@ namespace CityBuilder
             {
                 bool placed = bridge.Placement.IsPlaced;
                 var image = bridge.Placement.PlaceButton.GetComponent<Image>();
-                if (image) image.sprite = placed ? originalPlaceSprite : placeSprite;
-                bridge.Placement.ButtonLabel.gameObject.SetActive(placed);
-                if (placed) bridge.Placement.ButtonLabel.text = "REPOSITION";
+                if (image) image.sprite = placed && replaceSprite ? replaceSprite : placeSprite;
+                // REPLACE is part of the supplied artwork.  Keeping the legacy
+                // label hidden prevents it from being drawn over the new button.
+                bridge.Placement.ButtonLabel.gameObject.SetActive(false);
             }
             if (bridge.Game.Model != null)
             {
